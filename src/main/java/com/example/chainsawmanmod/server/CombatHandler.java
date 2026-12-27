@@ -1,6 +1,7 @@
 package com.example.chainsawmanmod.server;
 
 import com.example.chainsawmanmod.ChainsawManMod;
+import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.entity.BloodOrbEntity;
@@ -52,11 +53,6 @@ public final class CombatHandler {
             new DustParticleOptions(new Vector3f(0.7F, 0.0F, 0.02F), 1.2F);
 
     private CombatHandler() {
-    }
-
-    private static boolean isHybrid(Player player) {
-        return player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .map(PlayerDevilData::isHybrid).orElse(false);
     }
 
     /** В форме, либо посреди рывка (рывок мог потратить последнюю кровь). */
@@ -143,7 +139,7 @@ public final class CombatHandler {
                     SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 0.6F);
         }
         long now = victim.level().getGameTime();
-        if (isHybrid(player) && !bloodless(victim)
+        if (BloodRules.usesBlood(player) && !bloodless(victim)
                 && now - victim.getPersistentData().getLong(ORB_TAG) >= ORB_COOLDOWN) {
             victim.getPersistentData().putLong(ORB_TAG, now);
             BloodOrbEntity.spawn(victim, player);
@@ -155,7 +151,7 @@ public final class CombatHandler {
     public static void death(LivingDeathEvent event) {
         LivingEntity victim = event.getEntity();
         if (!victim.level().isClientSide && victim.getKillCredit() instanceof ServerPlayer player
-                && player != victim && isHybrid(player) && !bloodless(victim)) {
+                && player != victim && BloodRules.usesBlood(player) && !bloodless(victim)) {
             BloodOrbEntity.spawn(victim, player);
             BloodOrbEntity.spawn(victim, player);
         }

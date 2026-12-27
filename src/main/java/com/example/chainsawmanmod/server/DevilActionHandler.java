@@ -1,13 +1,12 @@
 package com.example.chainsawmanmod.server;
 
 import com.example.chainsawmanmod.ChainsawManMod;
-import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.network.DevilAction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Серверная логика клавиш. Контракты появятся на этапе 4. */
+/** Серверная логика клавиш. Способности и контракты. */
 public final class DevilActionHandler {
     private DevilActionHandler() {
     }
@@ -34,8 +33,7 @@ public final class DevilActionHandler {
                     }
                 }
                 case SLASH -> CombatHandler.slash(player);
-                case FOX_CONTRACT -> message(player,
-                        data.hasContract(DevilContract.FOX) ? "not_ready" : "no_contract");
+                case FOX_CONTRACT -> ContractHandler.foxKey(player, data);
             }
         });
     }

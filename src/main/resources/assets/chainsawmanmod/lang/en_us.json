@@ -20,5 +20,16 @@
   "item.chainsawmanmod.blood_pack": "Blood Pack",
   "entity.chainsawmanmod.blood_orb": "Blood Orb",
   "effect.chainsawmanmod.bleeding": "Bleeding",
-  "message.chainsawmanmod.no_target": "The chain caught nothing"
+  "message.chainsawmanmod.no_target": "The chain caught nothing",
+  "item.chainsawmanmod.jam_toast": "Jam Toast",
+  "item.chainsawmanmod.fox_contract": "Fox Devil Contract",
+  "item.chainsawmanmod.future_contract": "Future Devil Contract",
+  "item.chainsawmanmod.devil_pet_spawn_egg": "Devil Pet Spawn Egg",
+  "entity.chainsawmanmod.devil_pet": "Little Devil Pet",
+  "entity.chainsawmanmod.fox_maw": "Fox Maw",
+  "message.chainsawmanmod.fused": "The devil became your heart. You are a hybrid now!",
+  "message.chainsawmanmod.signed_fox_contract": "Fox contract signed",
+  "message.chainsawmanmod.signed_future_contract": "Future contract signed",
+  "message.chainsawmanmod.fox_cooldown": "The Fox has not returned its price yet",
+  "message.chainsawmanmod.fox_too_weak": "Not enough health to pay the price"
 }

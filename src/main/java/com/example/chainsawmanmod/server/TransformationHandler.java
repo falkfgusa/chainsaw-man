@@ -86,10 +86,11 @@ public final class TransformationHandler {
 
     /** Трата крови на приём: если кровь кончилась, наступает то же истощение. */
     static void spend(ServerPlayer player, PlayerDevilData data, int amount) {
+        boolean wasTransformed = data.isTransformed();
         if (!data.consumeBlood(amount)) {
             return;
         }
-        if (!data.isTransformed()) {
+        if (wasTransformed && !data.isTransformed()) {
             exhaust(player);
             updateModifiers(player, false);
         }

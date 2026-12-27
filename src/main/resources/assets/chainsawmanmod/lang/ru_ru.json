@@ -20,5 +20,16 @@
   "item.chainsawmanmod.blood_pack": "Пакет с кровью",
   "entity.chainsawmanmod.blood_orb": "Сфера крови",
   "effect.chainsawmanmod.bleeding": "Кровотечение",
-  "message.chainsawmanmod.no_target": "Цепь ни за что не зацепилась"
+  "message.chainsawmanmod.no_target": "Цепь ни за что не зацепилась",
+  "item.chainsawmanmod.jam_toast": "Тост с джемом",
+  "item.chainsawmanmod.fox_contract": "Контракт с Демоном Лисы",
+  "item.chainsawmanmod.future_contract": "Контракт с Демоном Будущего",
+  "item.chainsawmanmod.devil_pet_spawn_egg": "Яйцо призыва демона-питомца",
+  "entity.chainsawmanmod.devil_pet": "Малый демон-питомец",
+  "entity.chainsawmanmod.fox_maw": "Пасть Лисы",
+  "message.chainsawmanmod.fused": "Демон стал вашим сердцем. Теперь вы гибрид!",
+  "message.chainsawmanmod.signed_fox_contract": "Заключён контракт с Лисой",
+  "message.chainsawmanmod.signed_future_contract": "Заключён контракт с Будущим",
+  "message.chainsawmanmod.fox_cooldown": "Лиса ещё не вернула взятую плату",
+  "message.chainsawmanmod.fox_too_weak": "Слишком мало здоровья для платы"
 }

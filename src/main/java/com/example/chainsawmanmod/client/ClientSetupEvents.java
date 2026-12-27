@@ -3,6 +3,9 @@ package com.example.chainsawmanmod.client;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.client.render.BloodOrbRenderer;
 import com.example.chainsawmanmod.client.render.ChainsawLayer;
+import com.example.chainsawmanmod.client.render.DevilPetModel;
+import com.example.chainsawmanmod.client.render.DevilPetRenderer;
+import com.example.chainsawmanmod.client.render.FoxMawRenderer;
 import com.example.chainsawmanmod.registry.ModEntities;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -20,6 +23,13 @@ public final class ClientSetupEvents {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.BLOOD_ORB.get(), BloodOrbRenderer::new);
+        event.registerEntityRenderer(ModEntities.DEVIL_PET.get(), DevilPetRenderer::new);
+        event.registerEntityRenderer(ModEntities.FOX_MAW.get(), FoxMawRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void layerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(DevilPetModel.LAYER, DevilPetModel::createLayer);
     }
 
     @SubscribeEvent

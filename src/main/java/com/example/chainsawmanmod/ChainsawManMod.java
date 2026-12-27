@@ -34,6 +34,12 @@ public class ChainsawManMod {
     private void creativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModItems.BLOOD_PACK.get());
+            event.accept(ModItems.JAM_TOAST.get());
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.FOX_CONTRACT.get());
+            event.accept(ModItems.FUTURE_CONTRACT.get());
+        } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            event.accept(ModItems.DEVIL_PET_EGG.get());
         }
     }
 

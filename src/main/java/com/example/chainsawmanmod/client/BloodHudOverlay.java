@@ -1,6 +1,7 @@
 package com.example.chainsawmanmod.client;
 
 import com.example.chainsawmanmod.ChainsawManMod;
+import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import net.minecraft.client.Minecraft;
@@ -19,7 +20,7 @@ public final class BloodHudOverlay {
             return;
         }
         player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .filter(PlayerDevilData::isHybrid)
+                .filter(data -> BloodRules.usesBlood(player))
                 .ifPresent(data -> draw(graphics, mc, data, screenWidth / 2 + 98, screenHeight - 12));
     };
 

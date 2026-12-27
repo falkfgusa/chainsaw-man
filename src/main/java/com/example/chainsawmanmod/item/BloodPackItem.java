@@ -1,6 +1,7 @@
 package com.example.chainsawmanmod.item;
 
 import com.example.chainsawmanmod.ChainsawManMod;
+import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.network.ModNetwork;
@@ -29,8 +30,8 @@ public class BloodPackItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         PlayerDevilData data = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).orElse(null);
-        if (data == null || !data.isHybrid() || data.getBlood() >= PlayerDevilData.MAX_BLOOD) {
-            if (!level.isClientSide && data != null && !data.isHybrid()) {
+        if (data == null || !BloodRules.usesBlood(player) || data.getBlood() >= PlayerDevilData.MAX_BLOOD) {
+            if (!level.isClientSide && data != null && !BloodRules.usesBlood(player)) {
                 player.displayClientMessage(
                         Component.translatable("message." + ChainsawManMod.MOD_ID + ".not_hybrid"), true);
             }
