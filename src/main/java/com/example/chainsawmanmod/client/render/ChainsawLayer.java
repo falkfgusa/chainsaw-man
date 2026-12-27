@@ -3,7 +3,9 @@ package com.example.chainsawmanmod.client.render;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -24,21 +26,24 @@ public class ChainsawLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
             return;
         }
         PlayerModel<AbstractClientPlayer> model = getParentModel();
-        boolean slim = "slim".equals(player.getModelName());
+        float armCenter = "slim".equals(player.getModelName()) ? 0.5F : 1F;
 
         pose.pushPose();
         model.head.translateAndRotate(pose);
-        SawModels.renderHeadCrest(pose, buffers, light, ageInTicks);
+        pose.mulPose(Axis.ZP.rotationDegrees(180F));
+        DevilParts.head(pose, buffers, light);
         pose.popPose();
 
-        pose.pushPose();
-        model.rightArm.translateAndRotate(pose);
-        SawModels.renderArmSaw(pose, buffers, light, ageInTicks, -1, slim);
-        pose.popPose();
+        arm(pose, buffers, light, model.rightArm, -armCenter);
+        arm(pose, buffers, light, model.leftArm, armCenter);
+    }
 
+    private static void arm(PoseStack pose, MultiBufferSource buffers, int light, ModelPart part, float offset) {
         pose.pushPose();
-        model.leftArm.translateAndRotate(pose);
-        SawModels.renderArmSaw(pose, buffers, light, ageInTicks, 1, slim);
+        part.translateAndRotate(pose);
+        pose.translate(offset / 16F, 0F, 0F);
+        pose.mulPose(Axis.ZP.rotationDegrees(180F));
+        DevilParts.arm(pose, buffers, light);
         pose.popPose();
     }
 }
