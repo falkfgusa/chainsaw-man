@@ -84,6 +84,18 @@ public final class TransformationHandler {
         });
     }
 
+    /** Трата крови на приём: если кровь кончилась, наступает то же истощение. */
+    static void spend(ServerPlayer player, PlayerDevilData data, int amount) {
+        if (!data.consumeBlood(amount)) {
+            return;
+        }
+        if (!data.isTransformed()) {
+            exhaust(player);
+            updateModifiers(player, false);
+        }
+        ModNetwork.sync(player);
+    }
+
     private static void tickForm(ServerPlayer player, PlayerDevilData data) {
         MobEffectInstance jump = player.getEffect(MobEffects.JUMP);
         if (jump == null || jump.getDuration() <= 10) {

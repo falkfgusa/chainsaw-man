@@ -16,5 +16,9 @@
   "hud.chainsawmanmod.devil": "Chainsaw",
   "subtitles.chainsawmanmod.starter_pull": "Starter cord pulled",
   "subtitles.chainsawmanmod.engine_rev": "Chainsaw engine roars",
-  "subtitles.chainsawmanmod.engine_idle": "Chainsaw engine rumbles"
+  "subtitles.chainsawmanmod.engine_idle": "Chainsaw engine rumbles",
+  "item.chainsawmanmod.blood_pack": "Blood Pack",
+  "entity.chainsawmanmod.blood_orb": "Blood Orb",
+  "effect.chainsawmanmod.bleeding": "Bleeding",
+  "message.chainsawmanmod.no_target": "The chain caught nothing"
 }

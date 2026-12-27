@@ -16,5 +16,9 @@
   "hud.chainsawmanmod.devil": "Пила",
   "subtitles.chainsawmanmod.starter_pull": "Рывок стартера",
   "subtitles.chainsawmanmod.engine_rev": "Рёв мотора пилы",
-  "subtitles.chainsawmanmod.engine_idle": "Гул мотора пилы"
+  "subtitles.chainsawmanmod.engine_idle": "Гул мотора пилы",
+  "item.chainsawmanmod.blood_pack": "Пакет с кровью",
+  "entity.chainsawmanmod.blood_orb": "Сфера крови",
+  "effect.chainsawmanmod.bleeding": "Кровотечение",
+  "message.chainsawmanmod.no_target": "Цепь ни за что не зацепилась"
 }

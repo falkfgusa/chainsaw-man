@@ -1,7 +1,9 @@
 package com.example.chainsawmanmod.client;
 
 import com.example.chainsawmanmod.ChainsawManMod;
+import com.example.chainsawmanmod.client.render.BloodOrbRenderer;
 import com.example.chainsawmanmod.client.render.ChainsawLayer;
+import com.example.chainsawmanmod.registry.ModEntities;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -13,6 +15,11 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = ChainsawManMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetupEvents {
     private ClientSetupEvents() {
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.BLOOD_ORB.get(), BloodOrbRenderer::new);
     }
 
     @SubscribeEvent

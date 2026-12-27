@@ -7,7 +7,7 @@ import com.example.chainsawmanmod.network.DevilAction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Серверная логика клавиш. Спецприёмы и контракты появятся на этапах 3-4. */
+/** Серверная логика клавиш. Контракты появятся на этапе 4. */
 public final class DevilActionHandler {
     private DevilActionHandler() {
     }
@@ -19,7 +19,21 @@ public final class DevilActionHandler {
         player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).ifPresent(data -> {
             switch (action) {
                 case TRANSFORM -> TransformationHandler.toggle(player, data);
-                case DASH, GRAPPLE -> message(player, data.isTransformed() ? "not_ready" : "need_form");
+                case DASH -> {
+                    if (data.isTransformed()) {
+                        AbilityHandler.dash(player, data);
+                    } else {
+                        message(player, "need_form");
+                    }
+                }
+                case GRAPPLE -> {
+                    if (data.isTransformed()) {
+                        AbilityHandler.grapple(player, data);
+                    } else {
+                        message(player, "need_form");
+                    }
+                }
+                case SLASH -> CombatHandler.slash(player);
                 case FOX_CONTRACT -> message(player,
                         data.hasContract(DevilContract.FOX) ? "not_ready" : "no_contract");
             }
