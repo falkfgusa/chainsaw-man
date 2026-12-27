@@ -40,7 +40,7 @@ public final class FirstPersonEvents {
         pose.translate(side * 0.55F, -0.45F - swing * 0.1F, -0.2F - swing * 0.25F);
         pose.mulPose(Axis.XP.rotationDegrees(90F - swing * 20F));
         pose.scale(0.8F, 0.8F, 0.8F);
-        DevilParts.arm(pose, event.getMultiBufferSource(), event.getPackedLight());
+        DevilParts.arm(pose, event.getMultiBufferSource(), event.getPackedLight() -2.75F);
         pose.popPose();
 
         if (event.getItemStack().isEmpty()) {
