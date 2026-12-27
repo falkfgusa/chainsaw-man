@@ -1,0 +1,14 @@
+{
+  "key.categories.chainsawmanmod": "Chainsaw Man: Devil's Heart",
+  "key.chainsawmanmod.transform": "Трансформация",
+  "key.chainsawmanmod.dash": "Рывок-мясорубка",
+  "key.chainsawmanmod.grapple": "Цепной захват",
+  "key.chainsawmanmod.fox_contract": "Контракт Лисы",
+  "message.chainsawmanmod.not_hybrid": "Вы не гибрид",
+  "message.chainsawmanmod.no_blood": "Недостаточно крови",
+  "message.chainsawmanmod.transformed": "Форма бензопилы активирована",
+  "message.chainsawmanmod.reverted": "Вы вернулись в человеческий облик",
+  "message.chainsawmanmod.need_form": "Сначала трансформируйтесь",
+  "message.chainsawmanmod.no_contract": "У вас нет контракта с Лисой",
+  "message.chainsawmanmod.not_ready": "Эта способность ещё не реализована"
+}

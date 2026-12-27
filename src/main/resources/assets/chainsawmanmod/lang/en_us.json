@@ -1,0 +1,14 @@
+{
+  "key.categories.chainsawmanmod": "Chainsaw Man: Devil's Heart",
+  "key.chainsawmanmod.transform": "Transform",
+  "key.chainsawmanmod.dash": "Shredder Dash",
+  "key.chainsawmanmod.grapple": "Chain Grapple",
+  "key.chainsawmanmod.fox_contract": "Fox Contract",
+  "message.chainsawmanmod.not_hybrid": "You are not a hybrid",
+  "message.chainsawmanmod.no_blood": "Not enough blood",
+  "message.chainsawmanmod.transformed": "Chainsaw form activated",
+  "message.chainsawmanmod.reverted": "You returned to human form",
+  "message.chainsawmanmod.need_form": "Transform first",
+  "message.chainsawmanmod.no_contract": "You have no Fox contract",
+  "message.chainsawmanmod.not_ready": "This ability is not implemented yet"
+}

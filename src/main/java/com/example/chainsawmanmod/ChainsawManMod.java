@@ -1,9 +1,25 @@
 package com.example.chainsawmanmod;
 
+import com.example.chainsawmanmod.network.ModNetwork;
+import com.mojang.logging.LogUtils;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.slf4j.Logger;
 
-/** Временная заглушка этапа 0, чтобы мод загружался. Расширяется на этапе 1. */
 @Mod(ChainsawManMod.MOD_ID)
 public class ChainsawManMod {
     public static final String MOD_ID = "chainsawmanmod";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public ChainsawManMod(FMLJavaModLoadingContext context) {
+        IEventBus modBus = context.getModEventBus();
+        modBus.addListener(this::commonSetup);
+        // События Forge подписываются классами с @Mod.EventBusSubscriber
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(ModNetwork::register);
+    }
 }
