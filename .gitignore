@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+bin/
+.vscode/
+
+# Forge
+run/
+run-data/
+logs/
+mcmodsrepo/
+src/generated/resources/.cache/
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
