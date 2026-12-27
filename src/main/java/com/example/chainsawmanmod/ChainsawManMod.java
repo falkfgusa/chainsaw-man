@@ -1,6 +1,7 @@
 package com.example.chainsawmanmod;
 
 import com.example.chainsawmanmod.network.ModNetwork;
+import com.example.chainsawmanmod.registry.ModSounds;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -16,6 +17,7 @@ public class ChainsawManMod {
     public ChainsawManMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         modBus.addListener(this::commonSetup);
+        ModSounds.SOUNDS.register(modBus);
         // События Forge подписываются классами с @Mod.EventBusSubscriber
     }
 

@@ -10,5 +10,11 @@
   "message.chainsawmanmod.reverted": "You returned to human form",
   "message.chainsawmanmod.need_form": "Transform first",
   "message.chainsawmanmod.no_contract": "You have no Fox contract",
-  "message.chainsawmanmod.not_ready": "This ability is not implemented yet"
+  "message.chainsawmanmod.not_ready": "This ability is not implemented yet",
+  "message.chainsawmanmod.exhausted": "Out of blood: exhaustion",
+  "hud.chainsawmanmod.human": "Human",
+  "hud.chainsawmanmod.devil": "Chainsaw",
+  "subtitles.chainsawmanmod.starter_pull": "Starter cord pulled",
+  "subtitles.chainsawmanmod.engine_rev": "Chainsaw engine roars",
+  "subtitles.chainsawmanmod.engine_idle": "Chainsaw engine rumbles"
 }

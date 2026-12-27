@@ -1,0 +1,32 @@
+{
+  "starter_pull": {
+    "subtitle": "subtitles.chainsawmanmod.starter_pull",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.loading_start",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "engine_rev": {
+    "subtitle": "subtitles.chainsawmanmod.engine_rev",
+    "sounds": [
+      {
+        "name": "minecraft:block.grindstone.use",
+        "type": "event",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "engine_idle": {
+    "subtitle": "subtitles.chainsawmanmod.engine_idle",
+    "sounds": [
+      {
+        "name": "minecraft:entity.minecart.riding",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  }
+}

@@ -10,5 +10,11 @@
   "message.chainsawmanmod.reverted": "Вы вернулись в человеческий облик",
   "message.chainsawmanmod.need_form": "Сначала трансформируйтесь",
   "message.chainsawmanmod.no_contract": "У вас нет контракта с Лисой",
-  "message.chainsawmanmod.not_ready": "Эта способность ещё не реализована"
+  "message.chainsawmanmod.not_ready": "Эта способность ещё не реализована",
+  "message.chainsawmanmod.exhausted": "Кровь закончилась: истощение",
+  "hud.chainsawmanmod.human": "Человек",
+  "hud.chainsawmanmod.devil": "Пила",
+  "subtitles.chainsawmanmod.starter_pull": "Рывок стартера",
+  "subtitles.chainsawmanmod.engine_rev": "Рёв мотора пилы",
+  "subtitles.chainsawmanmod.engine_idle": "Гул мотора пилы"
 }
