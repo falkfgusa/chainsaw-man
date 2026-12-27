@@ -43,7 +43,8 @@ public class ChainsawLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
         part.translateAndRotate(pose);
         pose.translate(offset / 16F, 0F, 0F);
         pose.mulPose(Axis.ZP.rotationDegrees(180F));
-        DevilParts.arm(pose, buffers, light);
+        // Внешняя грань руки: 2 px от центра (1.5 px у slim) + зазор под рукав
+        DevilParts.arm(pose, buffers, light, Math.signum(offset) * (Math.abs(offset) + 1.75F));
         pose.popPose();
     }
 }
