@@ -6,6 +6,7 @@ import com.example.chainsawmanmod.item.BloodPackItem;
 import com.example.chainsawmanmod.item.ContractItem;
 import com.example.chainsawmanmod.item.HunterKnifeItem;
 import com.example.chainsawmanmod.item.VeteranFlaskItem;
+import com.example.chainsawmanmod.armor.BureauArmorItem;
 import com.example.chainsawmanmod.armor.BureauArmorMaterial;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.resources.ResourceLocation;
@@ -53,10 +54,10 @@ public final class ModItems {
     public static final RegistryObject<Item> HUNTER_KNIFE = ITEMS.register("hunter_knife", HunterKnifeItem::new);
     public static final RegistryObject<Item> VETERAN_FLASK = ITEMS.register("veteran_flask", VeteranFlaskItem::new);
     private static final BureauArmorMaterial BUREAU = new BureauArmorMaterial();
-    public static final RegistryObject<Item> BUREAU_HELMET = ITEMS.register("bureau_helmet", () -> new ArmorItem(BUREAU, ArmorItem.Type.HELMET, new Item.Properties()));
-    public static final RegistryObject<Item> BUREAU_CHESTPLATE = ITEMS.register("bureau_chestplate", () -> new ArmorItem(BUREAU, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
-    public static final RegistryObject<Item> BUREAU_LEGGINGS = ITEMS.register("bureau_leggings", () -> new ArmorItem(BUREAU, ArmorItem.Type.LEGGINGS, new Item.Properties()));
-    public static final RegistryObject<Item> BUREAU_BOOTS = ITEMS.register("bureau_boots", () -> new ArmorItem(BUREAU, ArmorItem.Type.BOOTS, new Item.Properties()));
+    public static final RegistryObject<Item> BUREAU_HELMET = ITEMS.register("bureau_helmet", () -> new BureauArmorItem(BUREAU, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> BUREAU_CHESTPLATE = ITEMS.register("bureau_chestplate", () -> new BureauArmorItem(BUREAU, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> BUREAU_LEGGINGS = ITEMS.register("bureau_leggings", () -> new BureauArmorItem(BUREAU, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> BUREAU_BOOTS = ITEMS.register("bureau_boots", () -> new BureauArmorItem(BUREAU, ArmorItem.Type.BOOTS, new Item.Properties()));
 
     public static final RegistryObject<Item> MASTER_HUNTER_EGG = ITEMS.register("master_hunter_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MASTER_HUNTER, 0x242326, 0xA6A6A6, new Item.Properties()));
 
