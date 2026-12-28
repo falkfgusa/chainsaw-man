@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "chainsawmanmod:blood_pack"
+    },
+    "title": {
+      "translate": "advancements.chainsawmanmod.root.title"
+    },
+    "description": {
+      "translate": "advancements.chainsawmanmod.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/nether_wart_block.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

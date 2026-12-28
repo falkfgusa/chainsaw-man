@@ -22,7 +22,7 @@ import net.minecraft.util.Mth;
 /** Полупрозрачная белая лисья пасть, поднимается и смыкает челюсти. */
 public class FoxMawRenderer extends EntityRenderer<FoxMawEntity> {
     private static final ResourceLocation WHITE =
-            new ResourceLocation(ChainsawManMod.MOD_ID, "textures/entity/white.png");
+            new ResourceLocation(ChainsawManMod.MOD_ID, "textures/entity/fox_maw.png");
     private static final int FULL_BRIGHT = 0xF000F0;
 
     private final ModelPart maw = createMaw();
@@ -51,7 +51,7 @@ public class FoxMawRenderer extends EntityRenderer<FoxMawEntity> {
         }
         root.addOrReplaceChild("upper", upper, PartPose.offset(0F, -8F, 10F));
         root.addOrReplaceChild("lower", lower, PartPose.offset(0F, -8F, 10F));
-        return LayerDefinition.create(mesh, 256, 256).bakeRoot();
+        return LayerDefinition.create(mesh, 64, 64).bakeRoot();
     }
 
     private static ModelPart createEyes() {
@@ -59,7 +59,7 @@ public class FoxMawRenderer extends EntityRenderer<FoxMawEntity> {
         mesh.getRoot().addOrReplaceChild("eyes", CubeListBuilder.create()
                 .addBox(-6F, -5F, -10.3F, 3F, 1F, 1F)
                 .addBox(3F, -5F, -10.3F, 3F, 1F, 1F), PartPose.offset(0F, -8F, 10F));
-        return LayerDefinition.create(mesh, 256, 256).bakeRoot();
+        return LayerDefinition.create(mesh, 64, 64).bakeRoot();
     }
 
     @Override

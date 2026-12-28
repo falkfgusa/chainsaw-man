@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "chainsawmanmod:fox_contract"
+    },
+    "title": {
+      "translate": "advancements.chainsawmanmod.price_of_power.title"
+    },
+    "description": {
+      "translate": "advancements.chainsawmanmod.price_of_power.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "chainsawmanmod:root"
+}

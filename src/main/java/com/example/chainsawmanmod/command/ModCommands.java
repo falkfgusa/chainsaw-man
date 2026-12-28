@@ -13,6 +13,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -50,14 +51,34 @@ public final class ModCommands {
                 .then(contract));
     }
 
+    private static Component status(PlayerDevilData data) {
+        MutableComponent contracts = Component.empty();
+        for (DevilContract type : DevilContract.values()) {
+            if (data.hasContract(type)) {
+                if (!contracts.getSiblings().isEmpty()) {
+                    contracts.append(", ");
+                }
+                contracts.append(Component.translatable("item." + ChainsawManMod.MOD_ID + "." + type.id()));
+            }
+        }
+        if (contracts.getSiblings().isEmpty()) {
+            contracts.append(Component.literal("-"));
+        }
+        String prefix = "command." + ChainsawManMod.MOD_ID + ".";
+        return Component.translatable(prefix + "status",
+                Component.translatable(prefix + (data.isHybrid() ? "yes" : "no")),
+                Component.translatable(prefix + (data.isTransformed() ? "yes" : "no")),
+                data.getBlood(), contracts);
+    }
+
     private static int update(CommandContext<CommandSourceStack> ctx, Consumer<PlayerDevilData> change)
             throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).ifPresent(data -> {
             change.accept(data);
             ModNetwork.sync(player);
-            String status = data.serializeNBT().toString();
-            ctx.getSource().sendSuccess(() -> Component.literal(status), false);
+            Component status = status(data);
+            ctx.getSource().sendSuccess(() -> status, false);
         });
         return 1;
     }

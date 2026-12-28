@@ -15,6 +15,12 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> ENGINE_REV = register("engine_rev");
     public static final RegistryObject<SoundEvent> ENGINE_IDLE = register("engine_idle");
 
+    public static final RegistryObject<SoundEvent> DASH = register("dash");
+    public static final RegistryObject<SoundEvent> CHAIN_SHOT = register("chain_shot");
+    public static final RegistryObject<SoundEvent> FOX_ROAR = register("fox_roar");
+    public static final RegistryObject<SoundEvent> FOX_BITE = register("fox_bite");
+    public static final RegistryObject<SoundEvent> HEARTBEAT = register("heartbeat");
+
     private ModSounds() {
     }
 

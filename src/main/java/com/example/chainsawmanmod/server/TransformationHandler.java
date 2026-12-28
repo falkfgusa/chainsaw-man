@@ -1,5 +1,6 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.advancement.ModAdvancements;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
@@ -65,6 +66,9 @@ public final class TransformationHandler {
             particles(player, 40);
         }
         data.setTransformed(transform);
+        if (data.isTransformed()) {
+            ModAdvancements.award(player, ModAdvancements.BLOOD_THIRST);
+        }
         updateModifiers(player, transform);
         ModNetwork.sync(player);
         message(player, transform ? "transformed" : "reverted");

@@ -1,5 +1,6 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.advancement.ModAdvancements;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.DevilContract;
@@ -7,6 +8,7 @@ import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.entity.FoxMawEntity;
 import com.example.chainsawmanmod.network.ModNetwork;
+import com.example.chainsawmanmod.registry.ModSounds;
 import com.example.chainsawmanmod.registry.ModEntities;
 import com.example.chainsawmanmod.registry.ModItems;
 import java.util.UUID;
@@ -55,6 +57,7 @@ public final class ContractHandler {
     }
 
     public static void sign(ServerPlayer player, PlayerDevilData data, DevilContract contract) {
+        ModAdvancements.award(player, ModAdvancements.PRICE_OF_POWER);
         if (!data.hasContract(contract)) {
             data.setContract(contract, true);
             ModNetwork.sync(player);
@@ -99,10 +102,13 @@ public final class ContractHandler {
         maw.moveTo(target.x, target.y, target.z, player.getYRot(), 0F);
         player.level().addFreshEntity(maw);
         player.level().playSound(null, target.x, target.y, target.z,
-                SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, 2.0F, 1.3F);
+                ModSounds.FOX_ROAR.get(), SoundSource.PLAYERS, 2.0F, 1.0F);
+        player.level().playSound(null, target.x, target.y, target.z,
+                SoundEvents.FOX_SCREECH, SoundSource.PLAYERS, 2.0F, 0.5F);
 
         player.getPersistentData().putLong(PRICE_TAG, player.level().getGameTime() + PRICE_TICKS);
         updatePrice(player);
+        ModAdvancements.award(player, ModAdvancements.PRICE_OF_POWER);
     }
 
     public static void bite(FoxMawEntity maw, ServerPlayer owner) {
@@ -115,7 +121,9 @@ public final class ContractHandler {
         owner.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
                 center.x, center.y, center.z, 6, 1.0, 0.5, 1.0, 0);
         maw.level().playSound(null, center.x, center.y, center.z,
-                SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 2.0F, 0.6F);
+                ModSounds.FOX_BITE.get(), SoundSource.PLAYERS, 2.0F, 1.0F);
+        maw.level().playSound(null, center.x, center.y, center.z,
+                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.7F, 1.4F);
     }
 
     /** Временный модификатор не сохраняется, поэтому восстанавливается по метке времени. */

@@ -2,6 +2,7 @@ package com.example.chainsawmanmod.server;
 
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
+import com.example.chainsawmanmod.registry.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -99,7 +100,8 @@ public final class AbilityHandler {
         PULLS.remove(player.getUUID());
         DASHES.put(player.getUUID(), new Dash(direction)); // до траты крови: рывок должен считаться атакой формы
         startCooldown(player, DASH_TAG);
-        play(player, SoundEvents.TRIDENT_RIPTIDE_1, 0.7F);
+        play(player, ModSounds.DASH.get(), 1.0F);
+        play(player, ModSounds.ENGINE_REV.get(), 1.4F); // второй слой: мотор
         TransformationHandler.spend(player, data, DASH_COST);
     }
 
@@ -139,7 +141,8 @@ public final class AbilityHandler {
         PULLS.put(player.getUUID(), pull);
         startCooldown(player, GRAPPLE_TAG);
         chain(player, hook);
-        play(player, SoundEvents.CHAIN_PLACE, 0.6F);
+        play(player, ModSounds.CHAIN_SHOT.get(), 1.0F);
+        play(player, SoundEvents.CHAIN_BREAK, 0.7F);
         TransformationHandler.spend(player, data, GRAPPLE_COST);
     }
 

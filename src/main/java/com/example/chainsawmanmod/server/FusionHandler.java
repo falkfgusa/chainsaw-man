@@ -1,10 +1,12 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.advancement.ModAdvancements;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.entity.DevilPetEntity;
 import com.example.chainsawmanmod.network.ModNetwork;
+import com.example.chainsawmanmod.registry.ModSounds;
 import java.util.ArrayList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -74,9 +76,11 @@ public final class FusionHandler {
         player.serverLevel().sendParticles(CombatHandler.BLOOD_DUST, x, y, z, 80, 0.6, 0.8, 0.6, 0);
         player.serverLevel().sendParticles(ParticleTypes.HEART,
                 pet.getX(), pet.getY() + 0.5, pet.getZ(), 5, 0.3, 0.3, 0.3, 0);
-        player.level().playSound(null, x, y, z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 3.0F, 1.0F);
+        player.level().playSound(null, x, y, z, ModSounds.HEARTBEAT.get(), SoundSource.PLAYERS, 3.0F, 1.0F);
+        player.level().playSound(null, x, y, z, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 0.6F);
         player.displayClientMessage(
                 Component.translatable("message." + ChainsawManMod.MOD_ID + ".fused"), false);
+        ModAdvancements.award(player, ModAdvancements.DEVIL_HEART);
         pet.discard();
         return true;
     }

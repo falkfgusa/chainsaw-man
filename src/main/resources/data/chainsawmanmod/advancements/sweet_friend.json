@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "item": "chainsawmanmod:jam_toast"
+    },
+    "title": {
+      "translate": "advancements.chainsawmanmod.sweet_friend.title"
+    },
+    "description": {
+      "translate": "advancements.chainsawmanmod.sweet_friend.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "chainsawmanmod:jam_toast"
+      }
+    }
+  },
+  "parent": "chainsawmanmod:root"
+}
