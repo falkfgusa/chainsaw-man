@@ -6,6 +6,7 @@ import com.example.chainsawmanmod.client.render.ChainsawLayer;
 import com.example.chainsawmanmod.client.render.DevilPetModel;
 import com.example.chainsawmanmod.client.render.DevilPetRenderer;
 import com.example.chainsawmanmod.client.render.FoxMawRenderer;
+import com.example.chainsawmanmod.client.render.MasterHunterGearLayer;
 import com.example.chainsawmanmod.client.render.MasterHunterRenderer;
 import com.example.chainsawmanmod.registry.ModEntities;
 import com.example.chainsawmanmod.registry.ModMenus;
@@ -35,6 +36,7 @@ public final class ClientSetupEvents {
     @SubscribeEvent
     public static void layerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DevilPetModel.LAYER, DevilPetModel::createLayer);
+        event.registerLayerDefinition(MasterHunterGearLayer.LAYER, MasterHunterGearLayer::createLayer);
     }
 
     @SubscribeEvent
