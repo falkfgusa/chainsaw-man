@@ -56,7 +56,7 @@
   "message.chainsawmanmod.slot_empty": "The contract slot is empty",
   "message.chainsawmanmod.passive_contract": "This contract is passive",
   "message.chainsawmanmod.contract_cooldown": "The ability is still recharging",
-  "message.chainsawmanmod.ability_stage9": "The devil is silent (ability arrives in Stage 9)",
+  "message.chainsawmanmod.ability_stage9": "This ability is not available",
   "tooltip.chainsawmanmod.price": "Price: -%s hearts of max health",
   "tooltip.chainsawmanmod.both_slots": "Takes both contract slots",
   "tooltip.chainsawmanmod.fox_contract": "The white fox maw answers your call",
@@ -74,5 +74,9 @@
   "effect.chainsawmanmod.darkness_contract": "Contract: Darkness Devil",
   "item.chainsawmanmod.darkness_contract": "Darkness Devil Contract",
   "effect.chainsawmanmod.master_hunter_contract": "Contract: First-Class Hunter",
-  "item.chainsawmanmod.master_hunter_contract": "Scroll: First-Class Hunter"
+  "item.chainsawmanmod.master_hunter_contract": "Scroll: First-Class Hunter",
+  "effect.chainsawmanmod.hunter_drive": "Hunter's Drive",
+  "message.chainsawmanmod.curse_mark_1": "Curse: the first needle struck",
+  "message.chainsawmanmod.curse_mark_2": "Curse: the second needle struck",
+  "message.chainsawmanmod.curse_mark_3": "Curse: third needle — snap!"
 }

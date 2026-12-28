@@ -1,0 +1,7 @@
+{
+  "type": "chainsawmanmod:master_hunter",
+  "conditions": [],
+  "item": "chainsawmanmod:master_hunter_contract",
+  "standard_chance": 0.01,
+  "ancient_city_chance": 0.07
+}

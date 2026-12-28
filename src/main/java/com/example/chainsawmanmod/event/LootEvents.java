@@ -23,7 +23,8 @@ public final class LootEvents {
     @SubscribeEvent
     public static void loot(LootTableLoadEvent event) {
         ResourceLocation name = event.getName();
-        if (name.getNamespace().equals("minecraft") && CHESTS.contains(name.getPath())) {
+        if (!name.getNamespace().equals("minecraft")) return;
+        if (CHESTS.contains(name.getPath())) {
             event.getTable().addPool(LootPool.lootPool().name(ChainsawManMod.MOD_ID + "_contracts")
                     .add(LootItem.lootTableItem(ModItems.FOX_CONTRACT.get()).setWeight(1))
                     .add(LootItem.lootTableItem(ModItems.FUTURE_CONTRACT.get()).setWeight(1))

@@ -4,6 +4,7 @@ import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.effect.BleedingEffect;
 import com.example.chainsawmanmod.effect.ContractEffect;
+import com.example.chainsawmanmod.effect.HunterDriveEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -17,6 +18,8 @@ public final class ModEffects {
             DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ChainsawManMod.MOD_ID);
 
     public static final RegistryObject<MobEffect> BLEEDING = EFFECTS.register("bleeding", BleedingEffect::new);
+    public static final RegistryObject<MobEffect> HUNTER_DRIVE =
+            EFFECTS.register("hunter_drive", HunterDriveEffect::new);
 
     public static final RegistryObject<MobEffect> CONTRACT_RECOIL =
             EFFECTS.register("contract_recoil", ContractEffect::recoil);

@@ -56,7 +56,7 @@
   "message.chainsawmanmod.slot_empty": "Слот контракта пуст",
   "message.chainsawmanmod.passive_contract": "Этот контракт действует пассивно",
   "message.chainsawmanmod.contract_cooldown": "Способность ещё перезаряжается",
-  "message.chainsawmanmod.ability_stage9": "Демон пока молчит (способность появится на Этапе 9)",
+  "message.chainsawmanmod.ability_stage9": "Способность пока недоступна",
   "tooltip.chainsawmanmod.price": "Цена: -%s сердца макс. здоровья",
   "tooltip.chainsawmanmod.both_slots": "Занимает оба слота контрактов",
   "tooltip.chainsawmanmod.fox_contract": "Пасть белой лисы придёт на зов",
@@ -74,5 +74,9 @@
   "effect.chainsawmanmod.darkness_contract": "Контракт: Демон Тьмы",
   "item.chainsawmanmod.darkness_contract": "Контракт с Демоном Тьмы",
   "effect.chainsawmanmod.master_hunter_contract": "Контракт: Первоклассный Охотник",
-  "item.chainsawmanmod.master_hunter_contract": "Свиток: Первоклассный Охотник"
+  "item.chainsawmanmod.master_hunter_contract": "Свиток: Первоклассный Охотник",
+  "effect.chainsawmanmod.hunter_drive": "Азарт Охотника",
+  "message.chainsawmanmod.curse_mark_1": "Проклятие: первая игла вонзилась",
+  "message.chainsawmanmod.curse_mark_2": "Проклятие: вторая игла вонзилась",
+  "message.chainsawmanmod.curse_mark_3": "Проклятие: третья игла — щелчок!"
 }

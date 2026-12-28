@@ -4,6 +4,7 @@ import com.example.chainsawmanmod.network.ModNetwork;
 import com.example.chainsawmanmod.registry.ModEffects;
 import com.example.chainsawmanmod.registry.ModEntities;
 import com.example.chainsawmanmod.registry.ModItems;
+import com.example.chainsawmanmod.registry.ModLootModifiers;
 import com.example.chainsawmanmod.registry.ModMenus;
 import com.example.chainsawmanmod.registry.ModSounds;
 import com.example.chainsawmanmod.registry.ModTabs;
@@ -28,6 +29,7 @@ public class ChainsawManMod {
         ModEffects.EFFECTS.register(modBus);
         ModTabs.TABS.register(modBus);
         ModMenus.MENUS.register(modBus);
+        ModLootModifiers.LOOT_MODIFIERS.register(modBus);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
