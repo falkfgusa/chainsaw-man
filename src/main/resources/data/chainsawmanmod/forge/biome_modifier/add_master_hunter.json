@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#chainsawmanmod:master_hunter_biomes",
+  "spawners": {
+    "type": "chainsawmanmod:master_hunter",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
