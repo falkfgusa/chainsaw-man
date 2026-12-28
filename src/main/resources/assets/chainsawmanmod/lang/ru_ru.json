@@ -78,5 +78,13 @@
   "effect.chainsawmanmod.hunter_drive": "Азарт Охотника",
   "message.chainsawmanmod.curse_mark_1": "Проклятие: первая игла вонзилась",
   "message.chainsawmanmod.curse_mark_2": "Проклятие: вторая игла вонзилась",
-  "message.chainsawmanmod.curse_mark_3": "Проклятие: третья игла — щелчок!"
+  "message.chainsawmanmod.curse_mark_3": "Проклятие: третья игла — щелчок!",
+  "item.chainsawmanmod.hunter_knife": "Тактический нож Охотника",
+  "item.chainsawmanmod.veteran_flask": "Фляга Ветерана",
+  "item.chainsawmanmod.bureau_helmet": "Шлем Униформы Бюро",
+  "item.chainsawmanmod.bureau_chestplate": "Пиджак Униформы Бюро",
+  "item.chainsawmanmod.bureau_leggings": "Брюки Униформы Бюро",
+  "item.chainsawmanmod.bureau_boots": "Ботинки Униформы Бюро",
+  "item.chainsawmanmod.master_hunter_spawn_egg": "Яйцо призыва Мастера-Охотника",
+  "entity.chainsawmanmod.master_hunter": "Мастер-Охотник"
 }

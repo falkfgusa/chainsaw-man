@@ -30,7 +30,7 @@ public class BloodPackItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         PlayerDevilData data = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).orElse(null);
-        if (data == null || !BloodRules.usesBlood(player) || data.getBlood() >= PlayerDevilData.MAX_BLOOD) {
+        if (data == null || !BloodRules.usesBlood(player) || data.getBlood() >= data.getMaxBlood()) {
             if (!level.isClientSide && data != null && !BloodRules.usesBlood(player)) {
                 player.displayClientMessage(
                         Component.translatable("message." + ChainsawManMod.MOD_ID + ".not_hybrid"), true);

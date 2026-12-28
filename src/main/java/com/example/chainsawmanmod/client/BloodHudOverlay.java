@@ -28,7 +28,7 @@ public final class BloodHudOverlay {
     }
 
     private static void draw(GuiGraphics graphics, Minecraft mc, PlayerDevilData data, int x, int y) {
-        int filled = (WIDTH - 2) * data.getBlood() / PlayerDevilData.MAX_BLOOD;
+        int filled = (WIDTH - 2) * data.getBlood() / data.getMaxBlood();
         graphics.fill(x, y, x + WIDTH, y + 8, 0xFF140000);
         graphics.fill(x + 1, y + 1, x + 1 + filled, y + 7, 0xFFB00012);
         graphics.fill(x + 1, y + 1, x + 1 + filled, y + 3, 0xFFE0303A);
@@ -36,6 +36,6 @@ public final class BloodHudOverlay {
         String mode = "hud." + ChainsawManMod.MOD_ID + (data.isTransformed() ? ".devil" : ".human");
         graphics.drawString(mc.font, Component.translatable(mode), x, y - 20,
                 data.isTransformed() ? 0xFFFF4040 : 0xFFDDDDDD);
-        graphics.drawString(mc.font, data.getBlood() + "/" + PlayerDevilData.MAX_BLOOD, x, y - 10, 0xFFFFFFFF);
+        graphics.drawString(mc.font, data.getBlood() + "/" + data.getMaxBlood(), x, y - 10, 0xFFFFFFFF);
     }
 }

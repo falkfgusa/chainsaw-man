@@ -78,5 +78,13 @@
   "effect.chainsawmanmod.hunter_drive": "Hunter's Drive",
   "message.chainsawmanmod.curse_mark_1": "Curse: the first needle struck",
   "message.chainsawmanmod.curse_mark_2": "Curse: the second needle struck",
-  "message.chainsawmanmod.curse_mark_3": "Curse: third needle — snap!"
+  "message.chainsawmanmod.curse_mark_3": "Curse: third needle — snap!",
+  "item.chainsawmanmod.hunter_knife": "Hunter's Tactical Knife",
+  "item.chainsawmanmod.veteran_flask": "Veteran Flask",
+  "item.chainsawmanmod.bureau_helmet": "Bureau Uniform Hat",
+  "item.chainsawmanmod.bureau_chestplate": "Bureau Uniform Jacket",
+  "item.chainsawmanmod.bureau_leggings": "Bureau Uniform Trousers",
+  "item.chainsawmanmod.bureau_boots": "Bureau Uniform Boots",
+  "item.chainsawmanmod.master_hunter_spawn_egg": "Master Hunter Spawn Egg",
+  "entity.chainsawmanmod.master_hunter": "Master Hunter"
 }

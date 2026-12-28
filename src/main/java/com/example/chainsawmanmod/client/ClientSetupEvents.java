@@ -6,6 +6,7 @@ import com.example.chainsawmanmod.client.render.ChainsawLayer;
 import com.example.chainsawmanmod.client.render.DevilPetModel;
 import com.example.chainsawmanmod.client.render.DevilPetRenderer;
 import com.example.chainsawmanmod.client.render.FoxMawRenderer;
+import com.example.chainsawmanmod.client.render.MasterHunterRenderer;
 import com.example.chainsawmanmod.registry.ModEntities;
 import com.example.chainsawmanmod.registry.ModMenus;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -28,6 +29,7 @@ public final class ClientSetupEvents {
         event.registerEntityRenderer(ModEntities.BLOOD_ORB.get(), BloodOrbRenderer::new);
         event.registerEntityRenderer(ModEntities.DEVIL_PET.get(), DevilPetRenderer::new);
         event.registerEntityRenderer(ModEntities.FOX_MAW.get(), FoxMawRenderer::new);
+        event.registerEntityRenderer(ModEntities.MASTER_HUNTER.get(), MasterHunterRenderer::new);
     }
 
     @SubscribeEvent

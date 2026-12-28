@@ -50,7 +50,7 @@ public final class ModCommands {
                                 .executes(ctx -> update(ctx, data ->
                                         data.setHybrid(BoolArgumentType.getBool(ctx, "value"))))))
                 .then(Commands.literal("blood")
-                        .then(Commands.argument("amount", IntegerArgumentType.integer(0, PlayerDevilData.MAX_BLOOD))
+                        .then(Commands.argument("amount", IntegerArgumentType.integer(0, 250))
                                 .executes(ctx -> update(ctx, data ->
                                         data.setBlood(IntegerArgumentType.getInteger(ctx, "amount"))))))
                 .then(contract));

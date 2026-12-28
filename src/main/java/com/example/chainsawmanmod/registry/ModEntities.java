@@ -4,6 +4,7 @@ import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.entity.BloodOrbEntity;
 import com.example.chainsawmanmod.entity.DevilPetEntity;
 import com.example.chainsawmanmod.entity.FoxMawEntity;
+import com.example.chainsawmanmod.entity.MasterHunterEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -28,6 +29,9 @@ public final class ModEntities {
             () -> EntityType.Builder.<FoxMawEntity>of(FoxMawEntity::new, MobCategory.MISC)
                     .sized(3.0F, 3.0F).clientTrackingRange(8).updateInterval(2).noSave()
                     .build("fox_maw"));
+
+    public static final RegistryObject<EntityType<MasterHunterEntity>> MASTER_HUNTER = ENTITIES.register("master_hunter",
+            () -> EntityType.Builder.of(MasterHunterEntity::new, MobCategory.MONSTER).sized(.65F, 1.95F).clientTrackingRange(10).build("master_hunter"));
 
     private ModEntities() {
     }

@@ -21,6 +21,7 @@ public class PlayerDevilData {
     private boolean hybrid;
     private boolean transformed;
     private int blood = MAX_BLOOD;
+    private int maxBlood = MAX_BLOOD;
     private final ItemStackHandler slots = new ItemStackHandler(CONTRACT_SLOTS) {
         @Override
         public int getSlotLimit(int slot) {
@@ -56,12 +57,12 @@ public class PlayerDevilData {
         transformed = value && hybrid && blood > 0;
     }
 
-    public int getBlood() {
-        return blood;
-    }
+    public int getBlood() { return blood; }
+    public int getMaxBlood() { return maxBlood; }
+    public void setMaxBlood(int value) { maxBlood = Math.max(MAX_BLOOD, value); if (blood > maxBlood) blood = maxBlood; }
 
     public void setBlood(int value) {
-        blood = Mth.clamp(value, 0, MAX_BLOOD);
+        blood = Mth.clamp(value, 0, maxBlood);
         if (blood == 0) {
             transformed = false;
         }
@@ -160,6 +161,7 @@ public class PlayerDevilData {
         tag.putBoolean("hybrid", hybrid);
         tag.putBoolean("transformed", transformed);
         tag.putInt("blood", blood);
+        tag.putInt("maxBlood", maxBlood);
         tag.put("slots", slots.serializeNBT());
         CompoundTag paidTag = new CompoundTag();
         paid.forEach(c -> paidTag.putBoolean(c.id(), true));
@@ -171,7 +173,8 @@ public class PlayerDevilData {
 
     public void deserializeNBT(CompoundTag tag) {
         hybrid = tag.getBoolean("hybrid");
-        blood = tag.contains("blood") ? Mth.clamp(tag.getInt("blood"), 0, MAX_BLOOD) : MAX_BLOOD;
+        maxBlood = tag.contains("maxBlood") ? Math.max(MAX_BLOOD, tag.getInt("maxBlood")) : MAX_BLOOD;
+        blood = tag.contains("blood") ? Mth.clamp(tag.getInt("blood"), 0, maxBlood) : MAX_BLOOD;
         transformed = tag.getBoolean("transformed") && hybrid && blood > 0;
         for (int i = 0; i < CONTRACT_SLOTS; i++) {
             slots.setStackInSlot(i, ItemStack.EMPTY);

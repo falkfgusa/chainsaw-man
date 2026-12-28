@@ -8,6 +8,7 @@ import com.example.chainsawmanmod.registry.ModLootModifiers;
 import com.example.chainsawmanmod.registry.ModMenus;
 import com.example.chainsawmanmod.registry.ModSounds;
 import com.example.chainsawmanmod.registry.ModTabs;
+import software.bernie.geckolib.GeckoLib;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -22,6 +23,7 @@ public class ChainsawManMod {
 
     public ChainsawManMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
+        GeckoLib.initialize();
         modBus.addListener(this::commonSetup);
         ModSounds.SOUNDS.register(modBus);
         ModItems.ITEMS.register(modBus);
