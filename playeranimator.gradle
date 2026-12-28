@@ -1,0 +1,19 @@
+// Подключается строкой в конце build.gradle: apply from: 'playeranimator.gradle'
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        forRepositories(fg.repository)
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+dependencies {
+    implementation fg.deobf('maven.modrinth:gedNE4y2:xe2EVE6q') // playerAnimator 1.0.2-rc1+1.20 (Forge)
+}

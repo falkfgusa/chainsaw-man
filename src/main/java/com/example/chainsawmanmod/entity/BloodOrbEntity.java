@@ -9,6 +9,8 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +25,9 @@ import java.util.UUID;
 /** Сфера крови: вылетает из жертвы и летит к тому гибриду, который её выбил. */
 public class BloodOrbEntity extends Entity {
     private static final int BLOOD = 15;
-    private static final float HEAL = 2.0F;
+    private static final int REGEN_TICKS = 100;
+    private static final String COMBO_TAG = "chainsawmanmod_orb_combo";
+    private static final String COMBO_TIME_TAG = "chainsawmanmod_orb_combo_time";
     private static final int LIFETIME = 600;
     private static final int PICKUP_DELAY = 10;
     private static final double RANGE = 16.0;
@@ -81,10 +85,28 @@ public class BloodOrbEntity extends Entity {
             data.setBlood(data.getBlood() + BLOOD);
             ModNetwork.sync(player);
         });
-        player.heal(HEAL);
+        addRegeneration(player);
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP,
                 SoundSource.PLAYERS, 0.4F, 0.5F);
         discard();
+    }
+
+    /** Сферы подряд: 1 даёт Регенерацию I, 2-3 даёт II, 4-5 даёт III, от 6 даёт IV. */
+    private static void addRegeneration(ServerPlayer player) {
+        CompoundTag tag = player.getPersistentData();
+        long now = player.level().getGameTime();
+        long passed = now - tag.getLong(COMBO_TIME_TAG);
+        MobEffectInstance current = player.getEffect(MobEffects.REGENERATION);
+        int combo = current != null && passed >= 0 && passed <= REGEN_TICKS ? tag.getInt(COMBO_TAG) + 1 : 1;
+        tag.putInt(COMBO_TAG, combo);
+        tag.putLong(COMBO_TIME_TAG, now);
+
+        int amplifier = Math.min(combo / 2, 3);
+        // Сохраняем фазу лечения: иначе частое обновление сбивало бы ритм регенерации
+        int interval = 50 >> amplifier;
+        int duration = current == null ? REGEN_TICKS
+                : REGEN_TICKS + Math.floorMod(current.getDuration() - REGEN_TICKS, interval);
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, duration, amplifier));
     }
 
     @Override

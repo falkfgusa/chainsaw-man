@@ -5,6 +5,7 @@ import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.entity.BloodOrbEntity;
+import com.example.chainsawmanmod.network.ModNetwork;
 import com.example.chainsawmanmod.registry.ModEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -101,6 +102,7 @@ public final class CombatHandler {
         float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) * (0.2F + charge * charge * 0.8F);
         Vec3 eye = player.getEyePosition();
         Vec3 look = Vec3.directionFromRotation(0F, player.getYRot());
+        ModNetwork.slashToOthers(player);
 
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(SWEEP_RADIUS), e -> e != primary && canTarget(player, e))) {

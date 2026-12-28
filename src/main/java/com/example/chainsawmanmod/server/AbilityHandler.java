@@ -2,8 +2,9 @@ package com.example.chainsawmanmod.server;
 
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
+import com.example.chainsawmanmod.network.EffectPacket;
+import com.example.chainsawmanmod.network.ModNetwork;
 import com.example.chainsawmanmod.registry.ModSounds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -97,9 +98,10 @@ public final class AbilityHandler {
         }
         Vec3 look = player.getLookAngle();
         Vec3 direction = new Vec3(look.x, Mth.clamp(look.y, -0.3, 0.4), look.z).normalize();
-        PULLS.remove(player.getUUID());
+        stopPull(player);
         DASHES.put(player.getUUID(), new Dash(direction)); // до траты крови: рывок должен считаться атакой формы
         startCooldown(player, DASH_TAG);
+        ModNetwork.effect(player, EffectPacket.Type.DASH, -1, Vec3.ZERO);
         play(player, ModSounds.DASH.get(), 1.0F);
         play(player, ModSounds.ENGINE_REV.get(), 1.4F); // второй слой: мотор
         TransformationHandler.spend(player, data, DASH_COST);
@@ -140,7 +142,8 @@ public final class AbilityHandler {
         DASHES.remove(player.getUUID());
         PULLS.put(player.getUUID(), pull);
         startCooldown(player, GRAPPLE_TAG);
-        chain(player, hook);
+        ModNetwork.effect(player, EffectPacket.Type.CHAIN_START,
+                pull.target == null ? -1 : pull.target.getId(), hook);
         play(player, ModSounds.CHAIN_SHOT.get(), 1.0F);
         play(player, SoundEvents.CHAIN_BREAK, 0.7F);
         TransformationHandler.spend(player, data, GRAPPLE_COST);
@@ -161,7 +164,7 @@ public final class AbilityHandler {
         }
         Pull pull = PULLS.get(player.getUUID());
         if (pull != null && !tickPull(player, pull)) {
-            PULLS.remove(player.getUUID());
+            stopPull(player);
         }
     }
 
@@ -203,7 +206,6 @@ public final class AbilityHandler {
             }
             move(target, to.normalize().scale(Math.min(PULL_SPEED, to.length() * 0.4)).add(0, 0.1, 0));
             target.fallDistance = 0;
-            chain(player, target.getBoundingBox().getCenter());
             return true;
         }
 
@@ -217,7 +219,6 @@ public final class AbilityHandler {
             return false;
         }
         move(player, to.normalize().scale(PULL_SPEED));
-        chain(player, pull.anchor);
         return true;
     }
 
@@ -226,13 +227,9 @@ public final class AbilityHandler {
         entity.hurtMarked = true; // отправляет скорость клиентам
     }
 
-    private static void chain(ServerPlayer player, Vec3 to) {
-        Vec3 from = player.position().add(0, 1.1, 0);
-        Vec3 step = to.subtract(from);
-        int points = (int) (step.length() * 2);
-        for (int i = 1; i <= points; i++) {
-            Vec3 p = from.add(step.scale((double) i / points));
-            player.serverLevel().sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 1, 0, 0, 0, 0);
+    private static void stopPull(Player player) {
+        if (PULLS.remove(player.getUUID()) != null && player instanceof ServerPlayer serverPlayer) {
+            ModNetwork.effect(serverPlayer, EffectPacket.Type.CHAIN_STOP, -1, Vec3.ZERO);
         }
     }
 
@@ -265,7 +262,7 @@ public final class AbilityHandler {
 
     private static void clear(Player player) {
         DASHES.remove(player.getUUID());
-        PULLS.remove(player.getUUID());
+        stopPull(player);
     }
 
     private static boolean onCooldown(ServerPlayer player, String tag, int ticks) {

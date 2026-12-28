@@ -2,11 +2,40 @@ package com.example.chainsawmanmod.client;
 
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.network.SyncDevilDataPacket;
+import com.example.chainsawmanmod.client.anim.DevilAnimation;
+import com.example.chainsawmanmod.client.anim.DevilAnimations;
+import com.example.chainsawmanmod.network.EffectPacket;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.player.Player;
 
 public final class ClientPacketHandler {
     private ClientPacketHandler() {
+    }
+
+    public static void handleEffect(EffectPacket packet) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return;
+        }
+        if (packet.type() == EffectPacket.Type.CHAIN_START) {
+            ChainRenderer.start(packet.playerId(), packet.targetId(), packet.anchor());
+        } else if (packet.type() == EffectPacket.Type.CHAIN_STOP) {
+            ChainRenderer.stop(packet.playerId());
+        }
+        if (!(mc.level.getEntity(packet.playerId()) instanceof AbstractClientPlayer player)) {
+            return;
+        }
+        DevilAnimation animation = DevilAnimations.get(player);
+        if (animation == null) {
+            return;
+        }
+        switch (packet.type()) {
+            case SLASH -> animation.slash();
+            case DASH -> animation.dash();
+            case CHAIN_START -> animation.chain(true);
+            case CHAIN_STOP -> animation.chain(false);
+        }
     }
 
     public static void handleSync(SyncDevilDataPacket packet) {

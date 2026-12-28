@@ -6,6 +6,8 @@ import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.network.DevilAction;
 import com.example.chainsawmanmod.network.ModNetwork;
 import net.minecraft.client.KeyMapping;
+import com.example.chainsawmanmod.client.anim.DevilAnimation;
+import com.example.chainsawmanmod.client.anim.DevilAnimations;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.client.event.InputEvent;
@@ -30,16 +32,20 @@ public final class ClientInputEvents {
         send(ModKeyMappings.FOX, DevilAction.FOX_CONTRACT);
     }
 
-    /** ЛКМ не по существу: удар веером. Попадания по существам сервер видит сам. */
+    /** Взмах клинком. ЛКМ не по существу: удар веером. Попадания по существам сервер видит сам. */
     @SubscribeEvent
     public static void attack(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
         if (!event.isAttack() || mc.player == null || mc.hitResult == null
-                || mc.hitResult.getType() == HitResult.Type.ENTITY) {
+                || !mc.player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
+                .map(PlayerDevilData::isTransformed).orElse(false)) {
             return;
         }
-        if (mc.player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .map(PlayerDevilData::isTransformed).orElse(false)) {
+        DevilAnimation animation = DevilAnimations.get(mc.player);
+        if (animation != null) {
+            animation.slash();
+        }
+        if (mc.hitResult.getType() != HitResult.Type.ENTITY) {
             ModNetwork.sendAction(DevilAction.SLASH);
         }
     }
