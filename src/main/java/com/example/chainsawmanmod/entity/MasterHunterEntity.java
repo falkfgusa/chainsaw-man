@@ -1,5 +1,8 @@
 package com.example.chainsawmanmod.entity;
 
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+
 import com.example.chainsawmanmod.registry.ModItems;
 import com.example.chainsawmanmod.ChainsawManMod;
 import software.bernie.geckolib.animatable.GeoEntity;
