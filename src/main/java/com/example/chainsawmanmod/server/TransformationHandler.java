@@ -17,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -29,6 +30,8 @@ public final class TransformationHandler {
     private static final UUID SPEED_ID = UUID.fromString("6f1c2a40-3b1e-4c59-9d0a-1a7b5e2f9c01");
     private static final UUID DAMAGE_ID = UUID.fromString("6f1c2a40-3b1e-4c59-9d0a-1a7b5e2f9c02");
     private static final UUID KNOCKBACK_ID = UUID.fromString("6f1c2a40-3b1e-4c59-9d0a-1a7b5e2f9c03");
+
+    private static final UUID STEP_ID = UUID.fromString("6f1c2a40-3b1e-4c59-9d0a-1a7b5e2f9c05");
 
     private static final String TOGGLE_TAG = ChainsawManMod.MOD_ID + "_toggle";
     private static final int TOGGLE_COOLDOWN = 20;
@@ -82,6 +85,9 @@ public final class TransformationHandler {
         }
         player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).ifPresent(data -> {
             updateModifiers(player, data.isTransformed());
+            // Авто-шаг на целый блок только на спринте в форме
+            update(player, ForgeMod.STEP_HEIGHT_ADDITION.get(), STEP_ID, 0.6, AttributeModifier.Operation.ADDITION,
+                    data.isTransformed() && player.isSprinting());
             if (data.isTransformed()) {
                 tickForm(player, data);
             }

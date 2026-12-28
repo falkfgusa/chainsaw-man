@@ -1,7 +1,7 @@
 {
   "key.categories.chainsawmanmod": "Chainsaw Man: Devil's Heart",
   "key.chainsawmanmod.transform": "Трансформация",
-  "key.chainsawmanmod.dash": "Рывок-мясорубка",
+  "key.chainsawmanmod.dash": "Вихрь-рывок (удерживать)",
   "key.chainsawmanmod.grapple": "Цепной захват",
   "key.chainsawmanmod.fox_contract": "Контракт Лисы",
   "message.chainsawmanmod.not_hybrid": "Вы не гибрид",
@@ -49,5 +49,6 @@
   "advancements.chainsawmanmod.blood_thirst.title": "Жажда крови",
   "advancements.chainsawmanmod.blood_thirst.description": "Впервые примите форму бензопилы",
   "advancements.chainsawmanmod.price_of_power.title": "Цена силы",
-  "advancements.chainsawmanmod.price_of_power.description": "Заключите контракт с Лисой или Будущим"
+  "advancements.chainsawmanmod.price_of_power.description": "Заключите контракт с Лисой или Будущим",
+  "message.chainsawmanmod.chain_dodged": "Цепь сорвалась с цели"
 }

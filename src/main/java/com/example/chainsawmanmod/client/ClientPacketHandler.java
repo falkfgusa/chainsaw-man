@@ -32,7 +32,8 @@ public final class ClientPacketHandler {
         }
         switch (packet.type()) {
             case SLASH -> animation.slash();
-            case DASH -> animation.dash();
+            case VORTEX_START -> animation.vortex(true);
+            case VORTEX_STOP -> animation.vortex(false);
             case CHAIN_START -> animation.chain(true);
             case CHAIN_STOP -> animation.chain(false);
         }

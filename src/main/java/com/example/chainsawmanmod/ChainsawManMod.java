@@ -12,7 +12,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
-import software.bernie.geckolib.GeckoLib;
 
 @Mod(ChainsawManMod.MOD_ID)
 public class ChainsawManMod {
@@ -21,7 +20,6 @@ public class ChainsawManMod {
 
     public ChainsawManMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
-        GeckoLib.initialize();
         modBus.addListener(this::commonSetup);
         ModSounds.SOUNDS.register(modBus);
         ModItems.ITEMS.register(modBus);

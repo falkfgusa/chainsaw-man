@@ -1,7 +1,7 @@
 {
   "key.categories.chainsawmanmod": "Chainsaw Man: Devil's Heart",
   "key.chainsawmanmod.transform": "Transform",
-  "key.chainsawmanmod.dash": "Shredder Dash",
+  "key.chainsawmanmod.dash": "Vortex Dash (hold)",
   "key.chainsawmanmod.grapple": "Chain Grapple",
   "key.chainsawmanmod.fox_contract": "Fox Contract",
   "message.chainsawmanmod.not_hybrid": "You are not a hybrid",
@@ -49,5 +49,6 @@
   "advancements.chainsawmanmod.blood_thirst.title": "Bloodlust",
   "advancements.chainsawmanmod.blood_thirst.description": "Enter the chainsaw form for the first time",
   "advancements.chainsawmanmod.price_of_power.title": "Price of Power",
-  "advancements.chainsawmanmod.price_of_power.description": "Make a contract with the Fox or the Future"
+  "advancements.chainsawmanmod.price_of_power.description": "Make a contract with the Fox or the Future",
+  "message.chainsawmanmod.chain_dodged": "The chain slipped off the target"
 }

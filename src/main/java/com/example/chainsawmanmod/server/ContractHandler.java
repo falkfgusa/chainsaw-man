@@ -20,6 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -41,6 +42,7 @@ public final class ContractHandler {
     private static final double FOX_RANGE = 12.0;
     private static final double BITE_RADIUS = 3.5;
     private static final float BITE_DAMAGE = 30.0F;
+    private static final float BITE_PVP_DAMAGE = 14.0F; // урон игнорирует броню
     private static final double HEALTH_PRICE = 4.0;
     private static final int PRICE_TICKS = 600;
     private static final UUID PRICE_ID = UUID.fromString("6f1c2a40-3b1e-4c59-9d0a-1a7b5e2f9c04");
@@ -115,7 +117,8 @@ public final class ContractHandler {
         Vec3 center = maw.position().add(0, 1.0, 0);
         for (LivingEntity target : maw.level().getEntitiesOfClass(LivingEntity.class,
                 new AABB(center, center).inflate(BITE_RADIUS), e -> CombatHandler.canTarget(owner, e))) {
-            target.hurt(owner.damageSources().indirectMagic(maw, owner), BITE_DAMAGE);
+            target.hurt(owner.damageSources().indirectMagic(maw, owner),
+                    target instanceof Player ? BITE_PVP_DAMAGE : BITE_DAMAGE);
         }
         owner.serverLevel().sendParticles(ParticleTypes.CLOUD, center.x, center.y, center.z, 60, 1.5, 0.8, 1.5, 0.05);
         owner.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,

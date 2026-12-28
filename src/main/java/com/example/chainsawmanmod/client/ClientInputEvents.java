@@ -18,16 +18,22 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = ChainsawManMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientInputEvents {
+    private static boolean dashHeld;
+
     private ClientInputEvents() {
     }
 
     @SubscribeEvent
     public static void clientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || Minecraft.getInstance().player == null) {
+        if (Minecraft.getInstance().player == null) {
+            dashHeld = false;
+            return;
+        }
+        if (event.phase != TickEvent.Phase.END) {
             return;
         }
         send(ModKeyMappings.TRANSFORM, DevilAction.TRANSFORM);
-        send(ModKeyMappings.DASH, DevilAction.DASH);
+        holdDash();
         send(ModKeyMappings.GRAPPLE, DevilAction.GRAPPLE);
         send(ModKeyMappings.FOX, DevilAction.FOX_CONTRACT);
     }
@@ -47,6 +53,18 @@ public final class ClientInputEvents {
         }
         if (mc.hitResult.getType() != HitResult.Type.ENTITY) {
             ModNetwork.sendAction(DevilAction.SLASH);
+        }
+    }
+
+    /** V работает на удержание: сообщаем серверу о нажатии и отпускании. */
+    private static void holdDash() {
+        boolean down = ModKeyMappings.DASH.isDown();
+        if (down != dashHeld) {
+            dashHeld = down;
+            ModNetwork.sendAction(down ? DevilAction.DASH : DevilAction.DASH_STOP);
+        }
+        while (ModKeyMappings.DASH.consumeClick()) {
+            // накопленные нажатия не нужны
         }
     }
 

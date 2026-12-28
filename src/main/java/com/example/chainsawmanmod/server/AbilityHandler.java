@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.server;
 
+import net.minecraft.core.particles.ParticleTypes;
+import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.example.chainsawmanmod.network.EffectPacket;
@@ -31,39 +33,40 @@ import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
-/** Рывок-разрез и цепной захват. Всё считается на сервере. */
+/** Вихрь (удержание V) и цепной захват. Всё считается на сервере. */
 @Mod.EventBusSubscriber(modid = ChainsawManMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class AbilityHandler {
-    private static final int DASH_COST = 20;
-    private static final int DASH_TICKS = 8; // по 1 блоку за тик
-    private static final int DASH_COOLDOWN = 20;
+    private static final double VORTEX_SPEED = 0.7;           // блоков за тик
+    private static final float VORTEX_DRAIN = 0.6F;           // 12 крови в секунду
+    private static final double VORTEX_RADIUS = 3.0;
+    private static final int VORTEX_HIT_INTERVAL = 4;
+    private static final float VORTEX_DAMAGE = 0.5F;          // доля урона атаки за удар
+    private static final float VORTEX_PVP = 0.6F;
+    private static final int VORTEX_MAX_AIR = 60;             // дольше сервер счёл бы это полётом
+    private static final int VORTEX_COOLDOWN = 10;
     private static final int GRAPPLE_COST = 15;
     private static final double GRAPPLE_RANGE = 20.0;
     private static final double PULL_SPEED = 1.2;
     private static final int PULL_TICKS = 30;
     private static final int GRAPPLE_COOLDOWN = 30;
+    private static final float CHAIN_DAMAGE = 4.0F;
+    private static final float CHAIN_PVP_DAMAGE = 3.0F;
     private static final int SAFE_FALL_TICKS = 60;
 
-    private static final String DASH_TAG = ChainsawManMod.MOD_ID + "_dash";
+    private static final String VORTEX_TAG = ChainsawManMod.MOD_ID + "_vortex";
     private static final String GRAPPLE_TAG = ChainsawManMod.MOD_ID + "_grapple";
     private static final String SAFE_FALL_TAG = ChainsawManMod.MOD_ID + "_safe_fall";
 
-    private static final Map<UUID, Dash> DASHES = new HashMap<>();
+    private static final Map<UUID, Vortex> VORTEXES = new HashMap<>();
     private static final Map<UUID, Pull> PULLS = new HashMap<>();
 
-    private static final class Dash {
-        final Vec3 direction;
-        final Set<Integer> hit = new HashSet<>();
-        int ticks = DASH_TICKS;
-
-        Dash(Vec3 direction) {
-            this.direction = direction;
-        }
+    private static final class Vortex {
+        int age;
+        int airTicks;
+        float drain = 1F; // запуск стоит 1 крови, чтобы частые нажатия не были бесплатными
     }
 
     private static final class Pull {
@@ -84,27 +87,94 @@ public final class AbilityHandler {
     private AbilityHandler() {
     }
 
-    static boolean isDashing(Player player) {
-        return !player.level().isClientSide && DASHES.containsKey(player.getUUID());
+    static boolean isSpinning(Player player) {
+        return !player.level().isClientSide && VORTEXES.containsKey(player.getUUID());
     }
 
-    static void dash(ServerPlayer player, PlayerDevilData data) {
-        if (player.isPassenger() || onCooldown(player, DASH_TAG, DASH_COOLDOWN)) {
+    static void startVortex(ServerPlayer player, PlayerDevilData data) {
+        if (player.isPassenger() || isSpinning(player) || onCooldown(player, VORTEX_TAG, VORTEX_COOLDOWN)) {
             return;
         }
-        if (data.getBlood() < DASH_COST) {
+        if (data.getBlood() < 1) {
             message(player, "no_blood");
             return;
         }
-        Vec3 look = player.getLookAngle();
-        Vec3 direction = new Vec3(look.x, Mth.clamp(look.y, -0.3, 0.4), look.z).normalize();
         stopPull(player);
-        DASHES.put(player.getUUID(), new Dash(direction)); // до траты крови: рывок должен считаться атакой формы
-        startCooldown(player, DASH_TAG);
-        ModNetwork.effect(player, EffectPacket.Type.DASH, -1, Vec3.ZERO);
+        VORTEXES.put(player.getUUID(), new Vortex());
+        ModNetwork.effect(player, EffectPacket.Type.VORTEX_START, -1, Vec3.ZERO);
         play(player, ModSounds.DASH.get(), 1.0F);
-        play(player, ModSounds.ENGINE_REV.get(), 1.4F); // второй слой: мотор
-        TransformationHandler.spend(player, data, DASH_COST);
+        play(player, ModSounds.ENGINE_REV.get(), 1.4F);
+    }
+
+    static void stopVortex(Player player) {
+        if (VORTEXES.remove(player.getUUID()) != null && player instanceof ServerPlayer serverPlayer) {
+            startCooldown(serverPlayer, VORTEX_TAG);
+            move(serverPlayer, serverPlayer.getDeltaMovement().scale(0.2));
+            ModNetwork.effect(serverPlayer, EffectPacket.Type.VORTEX_STOP, -1, Vec3.ZERO);
+        }
+    }
+
+    private static void tickVortex(ServerPlayer player, Vortex vortex) {
+        PlayerDevilData data = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).orElse(null);
+        if (data == null || !data.isTransformed() || player.isPassenger()) {
+            stopVortex(player);
+            return;
+        }
+        vortex.drain += VORTEX_DRAIN;
+        int cost = (int) vortex.drain;
+        if (cost > 0) {
+            vortex.drain -= cost;
+            TransformationHandler.spend(player, data, Math.min(cost, data.getBlood()));
+            if (!data.isTransformed()) {
+                stopVortex(player); // кровь кончилась
+                return;
+            }
+        }
+
+        protectFall(player);
+        Vec3 look = player.getLookAngle();
+        double lift = Mth.clamp(look.y, -0.5, 0.35) * VORTEX_SPEED + 0.02;
+        vortex.airTicks = player.onGround() ? 0 : vortex.airTicks + 1;
+        if (vortex.airTicks > VORTEX_MAX_AIR) {
+            lift = Math.min(lift, -0.1);
+        }
+        move(player, new Vec3(look.x * VORTEX_SPEED, lift, look.z * VORTEX_SPEED));
+
+        if (vortex.age % VORTEX_HIT_INTERVAL == 0) {
+            slice(player);
+        }
+        double angle = vortex.age * 1.1;
+        for (int i = 0; i < 3; i++) {
+            double a = angle + i * Math.PI * 2 / 3;
+            player.serverLevel().sendParticles(CombatHandler.BLOOD_DUST,
+                    player.getX() + Math.cos(a) * 1.6, player.getY() + 0.4 + i * 0.5,
+                    player.getZ() + Math.sin(a) * 1.6, 3, 0.15, 0.15, 0.15, 0);
+        }
+        if (vortex.age % 10 == 9) {
+            play(player, ModSounds.ENGINE_REV.get(), 1.6F);
+        }
+        vortex.age++;
+    }
+
+    private static void slice(ServerPlayer player) {
+        float base = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE) * VORTEX_DAMAGE;
+        for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
+                player.getBoundingBox().inflate(VORTEX_RADIUS, 1.5, VORTEX_RADIUS),
+                e -> CombatHandler.canTarget(player, e))) {
+            if (player.distanceTo(target) > VORTEX_RADIUS + target.getBbWidth() * 0.5
+                    || !player.hasLineOfSight(target)) {
+                continue;
+            }
+            target.invulnerableTime = 0; // иначе удар проходил бы только раз в полсекунды
+            float damage = target instanceof Player ? base * VORTEX_PVP : base;
+            if (target.hurt(player.damageSources().playerAttack(player), damage)) {
+                Vec3 motion = target.getDeltaMovement();
+                move(target, new Vec3(motion.x, 0.45, motion.z));
+            }
+        }
+        player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
+                player.getX(), player.getY() + 1.0, player.getZ(), 4, 1.2, 0.3, 1.2, 0);
+        play(player, SoundEvents.PLAYER_ATTACK_SWEEP, 0.8F);
     }
 
     static void grapple(ServerPlayer player, PlayerDevilData data) {
@@ -129,6 +199,16 @@ public final class AbilityHandler {
         Vec3 hook;
         if (entity != null) {
             LivingEntity target = (LivingEntity) entity.getEntity();
+            float damage = target instanceof Player ? CHAIN_PVP_DAMAGE : CHAIN_DAMAGE;
+            boolean wounded = target.hurt(player.damageSources().playerAttack(player), damage);
+            if (target instanceof Player && !wounded) {
+                // Игрок уклонился или неуязвим: цепь сорвалась, но выстрел потрачен
+                startCooldown(player, GRAPPLE_TAG);
+                play(player, ModSounds.CHAIN_SHOT.get(), 1.0F);
+                message(player, "chain_dodged");
+                TransformationHandler.spend(player, data, GRAPPLE_COST);
+                return;
+            }
             target.stopRiding();
             hook = target.getBoundingBox().getCenter();
             pull = new Pull(target, hook);
@@ -139,7 +219,7 @@ public final class AbilityHandler {
             message(player, "no_target"); // промах бесплатный
             return;
         }
-        DASHES.remove(player.getUUID());
+        stopVortex(player);
         PULLS.put(player.getUUID(), pull);
         startCooldown(player, GRAPPLE_TAG);
         ModNetwork.effect(player, EffectPacket.Type.CHAIN_START,
@@ -158,37 +238,13 @@ public final class AbilityHandler {
             clear(player);
             return;
         }
-        Dash dash = DASHES.get(player.getUUID());
-        if (dash != null) {
-            tickDash(player, dash);
+        Vortex vortex = VORTEXES.get(player.getUUID());
+        if (vortex != null) {
+            tickVortex(player, vortex);
         }
         Pull pull = PULLS.get(player.getUUID());
         if (pull != null && !tickPull(player, pull)) {
             stopPull(player);
-        }
-    }
-
-    private static void tickDash(ServerPlayer player, Dash dash) {
-        protectFall(player);
-        AABB area = player.getBoundingBox().expandTowards(dash.direction.scale(1.5)).inflate(0.8);
-        float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class, area,
-                e -> CombatHandler.canTarget(player, e))) {
-            if (player.hasLineOfSight(target) && dash.hit.add(target.getId())
-                    && target.hurt(player.damageSources().playerAttack(player), damage)) {
-                Vec3 motion = target.getDeltaMovement();
-                target.setDeltaMovement(motion.x, 0.8, motion.z);
-                target.hurtMarked = true;
-            }
-        }
-        player.serverLevel().sendParticles(CombatHandler.BLOOD_DUST,
-                player.getX(), player.getY() + 0.9, player.getZ(), 14, 0.25, 0.4, 0.25, 0);
-
-        if (dash.ticks-- > 0) {
-            move(player, dash.direction);
-        } else {
-            move(player, dash.direction.scale(0.2));
-            DASHES.remove(player.getUUID());
         }
     }
 
@@ -261,8 +317,25 @@ public final class AbilityHandler {
     }
 
     private static void clear(Player player) {
-        DASHES.remove(player.getUUID());
+        stopVortex(player);
         stopPull(player);
+    }
+
+    /** Вошедший в зону видимости получает уже идущие вихрь и цепь. */
+    @SubscribeEvent
+    public static void startTracking(PlayerEvent.StartTracking event) {
+        if (!(event.getTarget() instanceof ServerPlayer target)
+                || !(event.getEntity() instanceof ServerPlayer viewer)) {
+            return;
+        }
+        if (isSpinning(target)) {
+            ModNetwork.effectTo(target, viewer, EffectPacket.Type.VORTEX_START, -1, Vec3.ZERO);
+        }
+        Pull pull = PULLS.get(target.getUUID());
+        if (pull != null) {
+            ModNetwork.effectTo(target, viewer, EffectPacket.Type.CHAIN_START,
+                    pull.target == null ? -1 : pull.target.getId(), pull.anchor);
+        }
     }
 
     private static boolean onCooldown(ServerPlayer player, String tag, int ticks) {

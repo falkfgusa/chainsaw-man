@@ -1,170 +1,112 @@
-# 🪚 Chainsaw Man: Devil's Heart
+# Chainsaw Man: Devil's Heart
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
-![Forge](https://img.shields.io/badge/Forge-47.4.10-E04E14)
-![Java](https://img.shields.io/badge/Java-17-007396)
-![Status](https://img.shields.io/badge/status-in%20development-red)
+Фанатский мод для **Minecraft 1.20.1 (Forge)**: превращение в гибрида с клинками, боевая система на крови, питомец-демон и контракты.
 
-**[🇷🇺 Русский](#-русский)** · **[🇬🇧 English](#-english)**
+[English version](#english)
+
+## Что нужно
+
+| Компонент | Версия | Клиент | Сервер |
+|---|---|---|---|
+| Java | 17 | да | да |
+| Minecraft Forge | 1.20.1 (47.x) | да | да |
+| Этот мод | одна и та же сборка | да | да |
+| [playerAnimator](https://modrinth.com/mod/playeranimator/version/xe2EVE6q) | 1.0.2-rc1+1.20 (Forge) | **да** | не требуется |
+
+## Установка
+
+**Клиент:** установите Forge 1.20.1, положите `.jar` мода и playerAnimator в папку `mods`.
+
+**Сервер:** установите Forge Server 1.20.1, положите `.jar` мода в `mods`, перезапустите сервер. PvP включается параметром `pvp=true` в `server.properties`.
+
+## Управление
+
+| Клавиша | Действие |
+|---|---|
+| `R` | Превратиться или вернуться в человеческий облик |
+| `V` (удерживать) | Вихрь-рывок |
+| `G` | Цепной гарпун |
+| `C` | Призвать пасть Демона Лисы |
+| `ЛКМ` в форме | Удары клинками по площади |
+| `Shift` + `ПКМ` по питомцу | Слияние при здоровье ниже 4 ХП |
+
+Клавиши меняются в «Настройки → Управление».
+
+## Как стать гибридом
+
+1. Найдите в лесу Малого демон-питомца (спавнится редко, чаще в новых чанках).
+2. Приручите его тостом с джемом (хлеб + сладкие ягоды) или сырым мясом (шанс 1/3).
+3. Слияние: получите смертельный урон рядом с питомцем (до 16 блоков) или нажмите `Shift` + `ПКМ` по нему при здоровье ниже 4 ХП.
+
+Падение в бездну и `/kill` слияние не отменяет. Тотем бессмертия срабатывает раньше питомца.
+
+## Форма трансформации
+
+- Превращение стоит 1 сердце и расходует 2 крови в секунду.
+- Скорость +40%, урон +6, сопротивление отбрасыванию, прыжок на 2 блока.
+- На спринте авто-шаг на 1 блок без прыжка. Спринт и вихрь срезают траву и дикую листву.
+- Атаки бьют веером (3,5 блока), пробивают щиты и вызывают кровотечение.
+- Когда кровь кончается, форма спадает и наступает истощение на 15 секунд.
+
+## Способности
+
+**Вихрь-рывок (`V`).** Пока клавиша зажата, вы несётесь по направлению взгляда и крутитесь, задевая врагов в радиусе 3 блоков каждые 4 тика. Расход 12 крови в секунду сверх расхода формы. В воздухе можно держаться около 3 секунд, затем вихрь снижается.
+
+**Цепь (`G`).** Дальность 20 блоков, стоит 15 крови. Притягивает вас к блоку или цель к вам (кроме боссов), наносит цели 4 урона (игроку 3). Притягивание к блоку прерывается приседанием.
+
+## Кровь
+
+- При ударе по живым существам (кроме скелетов и големов) и по игрокам вылетают сферы крови.
+- Сфера даёт +15 крови и Регенерацию. Сферы подряд усиливают её с I до IV.
+- Пакет с кровью (пустая бутылка + красный краситель + сырое мясо или гнилая плоть) даёт +35 крови.
+- После смерти остаётся 50 крови.
+
+## Контракты
+
+| Контракт | Эффект | Плата | Рецепт (бесформенный) |
+|---|---|---|---|
+| Демон Лисы | 30 урона по площади (игрокам 14), дальность 12 блоков | -2 сердца на 30 секунд | бумага, незеритовый лом, Око Эндера, сладкие ягоды |
+| Демон Будущего | 25% уклониться от атаки существа | 5 крови за уклонение | бумага, незеритовый лом, Око Эндера, кристалл Края |
+
+Контракты также встречаются в сундуках данжей, крепостей Края и адских крепостей.
+
+## PvP
+
+Урон по игрокам учитывает `pvp` на сервере и настройки команд. Вихрь и пасть Лисы наносят игрокам меньше урона, чем мобам. Из игроков тоже выпадают сферы крови.
+
+## Команды (нужны права оператора)
+
+```
+/chainsawman status
+/chainsawman hybrid <true|false>
+/chainsawman blood <0-100>
+/chainsawman contract <fox_contract|future_contract> <true|false>
+```
+
+## Достижения
+
+Откройте экран достижений клавишей `L`: «Сладкий друг», «Сердце Дьявола», «Жажда крови», «Цена силы».
 
 ---
 
-## 🇷🇺 Русский
+<a name="english"></a>
 
-Атмосферный мод по мотивам аниме и манги «Человек-бензопила»: контракт с демоном-псом, рывок стартера, топливо из крови и сделки с демонами. Работает на чистом Forge, без обязательных зависимостей.
+## English
 
-> ⚠️ Мод в разработке. Ниже описаны **запланированные** механики; готовность смотрите в дорожной карте.
+A fan mod for **Minecraft 1.20.1 (Forge)**: a bladed hybrid form, blood-based combat, a devil pet and devil contracts.
 
-### Механики
+**Requirements:** Java 17, Forge 1.20.1 (47.x), this mod on both sides, and playerAnimator 1.0.2-rc1+1.20 (Forge) on every client. A dedicated server does not need playerAnimator.
 
-**Почита и слияние**
-- Маленький оранжевый демон-пёс редко встречается в лесах или призывается ритуалом.
-- Приручается сырым мясом или тостом с джемом (`jam_toast`).
-- Слияние происходит, когда владелец приручённого Почиты получает смертельный урон, либо при низком здоровье применяет на него «Договор крови».
-- Статус «Гибрид Бензопилы» постоянный и сохраняется после смерти.
+**Install:** put the mod jar into `mods` on the server and on each client; clients also add playerAnimator. Use the same build everywhere.
 
-**Форма бензопилы**
-- Рывок стартера: звук мотора, 2 единицы урона.
-- Пилы на голове и предплечьях, вращающиеся зубья, капли крови.
-- Скорость +40%, прыжок на 2 блока, сопротивление отбрасыванию, усиленный ближний бой.
-- Атака пилами по площади пробивает щиты; на рывке спиливает листву и дерево.
+**Controls:** `R` transform, hold `V` vortex dash, `G` chain harpoon, `C` Fox Devil, left click in form for area slashes.
 
-**Кровь**
-- Шкала от 0 до 100 и индикатор режима на экране.
-- Форма расходует 2 единицы в секунду.
-- При нуле трансформация отключается: «Истощение» (Замедление II, Слабость II, Голод) на 15 секунд, пока не выпьете крови.
-- Сгустки крови из живых существ (не из нежити и големов): +15–25 крови и +2 ХП.
-- Пакет с кровью (`blood_pack`) позволяет носить запас с собой.
+**Becoming a hybrid:** tame the Little Devil Pet from forests with jam toast (bread + sweet berries) or raw meat, then take lethal damage near it, or Shift + right click it below 4 HP.
 
-**Спецприёмы**
-- *Рывок-мясорубка:* 8 блоков вперёд, урон всем на пути, кровотечение и подбрасывание. Цена: 20 крови.
-- *Цепной захват:* до 20 блоков. Притягивает вас к блоку или врага к вам.
+**Form:** drains 2 blood per second; +40% speed, +6 damage, 1-block step while sprinting, bleeding and shield-piercing sweeps.
 
-**Контракты**
-- *Демон Лисы* (`fox_contract`): гигантская белая трёхглазая голова кусает цель. Плата: −4 максимального здоровья (2 сердца) на 30 секунд.
-- *Демон Будущего* (`future_contract`): 25% шанс уклониться от атаки.
+**Abilities:** the vortex drains an extra 12 blood per second and hits everything within 3 blocks. The chain (15 blood, 20 blocks) pulls you to a block or pulls a target to you and deals 4 damage (3 to players).
 
-### Управление
+**Blood:** orbs give +15 blood and stacking Regeneration (I to IV); a blood pack gives +35.
 
-| Действие | Клавиша по умолчанию |
-|---|---|
-| Трансформация | `R` |
-| Атака пилами | `ЛКМ` / удержание `ПКМ` |
-| Рывок-мясорубка | `V` или `Shift` + `ПКМ` |
-| Цепной захват | `G` |
-| Контракт Лисы | `C` |
-
-Клавиши меняются в настройках управления.
-
-### Установка (для игроков)
-
-1. Установите Minecraft Forge 47.4.x для 1.20.1.
-2. Скачайте `.jar` из Releases или артефактов вкладки Actions.
-3. Положите файл в папку `.minecraft/mods`.
-4. Запустите профиль Forge.
-
-### Сборка (для разработчиков)
-
-Нужны JDK 17 и Git.
-
-```bash
-git clone https://github.com/<your-name>/<your-repo>.git
-cd <your-repo>
-./gradlew build        # Windows: gradlew.bat build
-./gradlew runClient    # тестовый клиент
-```
-
-Готовый мод появится в `build/libs/`. Первая сборка долгая: скачиваются Minecraft и Forge.
-
-### Дорожная карта
-
-- [x] **Этап 0:** конфигурация и документация
-- [ ] **Этап 1:** ядро, Capability, сетевые пакеты, клавиши
-- [ ] **Этап 2:** трансформация, рендер пил, HUD, частицы, звуки
-- [ ] **Этап 3:** бой, сгустки крови, рывок, захват
-- [ ] **Этап 4:** Почита и контракты
-- [ ] **Этап 5:** модели, текстуры, `sounds.json`, локализация
-
-### Отказ от ответственности
-
-Неофициальный некоммерческий фанатский проект. Права на «Человек-бензопилу» принадлежат Тацуки Фудзимото, Shueisha и соответствующим правообладателям. Проект не связан с Mojang и Microsoft.
-
----
-
-## 🇬🇧 English
-
-An atmospheric mod inspired by the Chainsaw Man anime and manga: a pact with a devil dog, a starter cord on your chest, blood as fuel and deals with devils. Runs on pure Forge with no required dependencies.
-
-> ⚠️ Work in progress. The mechanics below are **planned**; see the roadmap for status.
-
-### Features
-
-**Pochita and fusion**
-- A small orange devil dog that spawns rarely in forests or can be summoned by a ritual.
-- Tame it with raw meat or jam toast (`jam_toast`).
-- Fusion happens when the owner of a tamed Pochita takes lethal damage, or uses a Blood Pact on it at low health.
-- The Chainsaw Hybrid status is permanent and survives death.
-
-**Chainsaw form**
-- Pull the starter: engine roar, 2 points of damage.
-- Saws on the head and forearms, spinning teeth, dripping blood.
-- +40% speed, 2-block jumps, knockback resistance, stronger melee.
-- Cleave attacks pierce shields; dashing shreds leaves and wood.
-
-**Blood**
-- A 0–100 gauge and mode indicator on screen.
-- The form drains 2 units per second.
-- At zero you revert and get Exhaustion (Slowness II, Weakness II, Hunger) for 15 seconds, until you drink blood.
-- Blood orbs drop from living mobs (not undead or golems): +15–25 blood and +2 HP.
-- Blood packs (`blood_pack`) let you carry a reserve.
-
-**Special moves**
-- *Shredder Dash:* 8 blocks forward, damages everything in the way, applies Bleeding and launches targets. Costs 20 blood.
-- *Chain Grapple:* up to 20 blocks. Pulls you to a block or a mob to you.
-
-**Contracts**
-- *Fox Devil* (`fox_contract`): a giant white three-eyed head bites the target. Price: −4 max health (2 hearts) for 30 seconds.
-- *Future Devil* (`future_contract`): 25% chance to dodge an attack.
-
-### Controls
-
-| Action | Default key |
-|---|---|
-| Transform | `R` |
-| Saw attack | `LMB` / hold `RMB` |
-| Shredder Dash | `V` or `Shift` + `RMB` |
-| Chain Grapple | `G` |
-| Fox contract | `C` |
-
-All keys can be rebound in the Controls menu.
-
-### Installation
-
-1. Install Minecraft Forge 47.4.x for 1.20.1.
-2. Download the `.jar` from Releases or the Actions tab artifacts.
-3. Put it into `.minecraft/mods`.
-4. Launch the Forge profile.
-
-### Building from source
-
-Requires JDK 17 and Git.
-
-```bash
-./gradlew build        # Windows: gradlew.bat build
-./gradlew runClient    # dev client
-```
-
-The jar appears in `build/libs/`. The first build takes a while.
-
-### Roadmap
-
-- [x] **Stage 0:** project setup and docs
-- [ ] **Stage 1:** core, capability, networking, key mappings
-- [ ] **Stage 2:** transformation, saw rendering, HUD, particles, sounds
-- [ ] **Stage 3:** combat, blood orbs, dash, grapple
-- [ ] **Stage 4:** Pochita and contracts
-- [ ] **Stage 5:** models, textures, `sounds.json`, localization
-
-### Disclaimer
-
-Unofficial non-commercial fan project. Chainsaw Man belongs to Tatsuki Fujimoto, Shueisha and the respective rights holders. Not affiliated with Mojang or Microsoft.
+**Contracts:** Fox deals 30 area damage (14 to players) for 2 hearts over 30 seconds. Future gives a 25% chance to dodge an entity attack for 5 blood.

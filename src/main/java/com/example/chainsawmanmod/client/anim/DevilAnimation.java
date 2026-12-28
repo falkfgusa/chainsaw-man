@@ -6,15 +6,17 @@ import dev.kosmx.playerAnim.core.util.Vec3f;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 
-/** Слой анимации одного игрока: удары с двух рук, таран и бросок цепи. */
+/** Слой анимации одного игрока: удары с двух рук, вихрь и бросок цепи. */
 public class DevilAnimation implements IAnimation {
     private static final int SLASH_TICKS = 6;
-    private static final int DASH_TICKS = 11;
+    private static final float SPIN_SPEED = Mth.PI / 3F; // оборот за 6 тиков
+    private static final float LEAN = -0.45F;
 
     private final AbstractClientPlayer player;
     private int slash;
     private boolean slashRight;
-    private int dash;
+    private boolean vortex;
+    private int spinTicks;
     private int chain;
     private float partial;
 
@@ -24,16 +26,28 @@ public class DevilAnimation implements IAnimation {
 
     /** Руки чередуются. Пока взмах не дошёл до середины, новый не начинается. */
     public void slash() {
-        if (slash <= SLASH_TICKS / 2 && dash == 0) {
+        if (slash <= SLASH_TICKS / 2 && !vortex) {
             slash = SLASH_TICKS;
             slashRight = !slashRight;
         }
     }
 
-    public void dash() {
-        dash = DASH_TICKS;
-        slash = 0;
-        chain = 0;
+    public void vortex(boolean active) {
+        vortex = active;
+        spinTicks = 0;
+        if (active) {
+            slash = 0;
+            chain = 0;
+        }
+    }
+
+    public boolean isVortex() {
+        return vortex;
+    }
+
+    /** Угол вращения в радианах. */
+    public float spinAngle(float partialTick) {
+        return (spinTicks + partialTick) * SPIN_SPEED;
     }
 
     public void chain(boolean active) {
@@ -52,13 +66,13 @@ public class DevilAnimation implements IAnimation {
     @Override
     public void tick() {
         if (slash > 0) slash--;
-        if (dash > 0) dash--;
+        if (vortex) spinTicks++;
         if (chain > 0) chain--;
     }
 
     @Override
     public boolean isActive() {
-        return slash > 0 || dash > 0 || chain > 0;
+        return slash > 0 || vortex || chain > 0;
     }
 
     @Override
@@ -71,15 +85,15 @@ public class DevilAnimation implements IAnimation {
         if (type != TransformType.ROTATION) {
             return original;
         }
-        if (dash > 0) {
-            // Быстрый вход и плавный выход
-            float weight = Mth.clamp(Math.min((DASH_TICKS - dash + partial) / 2F, (dash - partial) / 3F), 0F, 1F);
+        if (vortex) {
+            float weight = Mth.clamp((spinTicks + partial) / 3F, 0F, 1F);
             return switch (part) {
-                case "body" -> blend(original, -1.45F, 0F, 0F, weight);
-                case "head" -> blend(original, -1.4F, 0F, 0F, weight); // лезвие лба смотрит вперёд
-                case "rightArm" -> blend(original, 0.3F, 0F, 0.2F, weight);
-                case "leftArm" -> blend(original, 0.3F, 0F, -0.2F, weight);
-                case "rightLeg", "leftLeg" -> blend(original, 0F, 0F, 0F, weight);
+                case "body" -> spin(spinAngle(partial), LEAN * weight);
+                case "rightArm" -> blend(original, -0.2F, 0F, 1.55F, weight); // клинки в стороны
+                case "leftArm" -> blend(original, -0.2F, 0F, -1.55F, weight);
+                case "rightLeg" -> blend(original, 0.2F, 0F, 0.15F, weight);
+                case "leftLeg" -> blend(original, -0.2F, 0F, -0.15F, weight);
+                case "head" -> blend(original, -0.2F, 0F, 0F, weight);
                 default -> original;
             };
         }
@@ -98,6 +112,21 @@ public class DevilAnimation implements IAnimation {
                     headYaw * Mth.DEG_TO_RAD, 0F);
         }
         return original;
+    }
+
+    /**
+     * Наклон вперёд, внутри которого тело крутится вокруг своей оси: Rx(lean) * Ry(spin).
+     * playerAnimator применяет углы в порядке Z, Y, X, поэтому раскладываем заново.
+     */
+    private static Vec3f spin(float spin, float lean) {
+        float cs = Mth.cos(spin);
+        float ss = Mth.sin(spin);
+        float ct = Mth.cos(lean);
+        float st = Mth.sin(lean);
+        float x = (float) Mth.atan2(st, ct * cs);
+        float y = (float) Math.asin(Mth.clamp(ct * ss, -1F, 1F));
+        float z = (float) Mth.atan2(st * ss, cs);
+        return new Vec3f(x, y, z);
     }
 
     private static Vec3f blend(Vec3f from, float x, float y, float z, float weight) {

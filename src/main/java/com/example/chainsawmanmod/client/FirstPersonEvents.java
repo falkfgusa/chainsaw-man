@@ -39,7 +39,14 @@ public final class FirstPersonEvents {
 
         DevilAnimation animation = DevilAnimations.get(player);
         float progress = animation == null ? -1F : animation.slashProgress(event.getPartialTick());
-        if (progress < 0F) {
+        if (animation != null && animation.isVortex()) {
+            // Оба клинка кружат вокруг камеры
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotation(animation.spinAngle(event.getPartialTick())));
+            blade(event, 1F, 0F);
+            blade(event, -1F, 0F);
+            pose.popPose();
+        } else if (progress < 0F) {
             float swing = (float) Math.sin(Math.sqrt(event.getSwingProgress()) * Math.PI);
             pose.pushPose();
             pose.translate(side * 0.55F, -0.45F - swing * 0.1F, -0.2F - swing * 0.25F);

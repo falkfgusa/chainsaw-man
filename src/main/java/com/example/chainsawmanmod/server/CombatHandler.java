@@ -56,9 +56,9 @@ public final class CombatHandler {
     private CombatHandler() {
     }
 
-    /** В форме, либо посреди рывка (рывок мог потратить последнюю кровь). */
+    /** В форме, либо посреди вихря. */
     private static boolean isDevilAttacker(Player player) {
-        return AbilityHandler.isDashing(player) || player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
+        return AbilityHandler.isSpinning(player) || player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
                 .map(PlayerDevilData::isTransformed).orElse(false);
     }
 
@@ -172,7 +172,7 @@ public final class CombatHandler {
     public static void tick(TickEvent.PlayerTickEvent event) {
         if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player
                 && player.isAlive() && !player.isSpectator() && player.mayBuild() && player.tickCount % 2 == 0
-                && (AbilityHandler.isDashing(player) || (player.isSprinting() && isDevilAttacker(player)))) {
+                && (AbilityHandler.isSpinning(player) || (player.isSprinting() && isDevilAttacker(player)))) {
             cutFoliage(player);
         }
     }

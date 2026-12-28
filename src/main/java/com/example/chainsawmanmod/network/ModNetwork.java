@@ -13,7 +13,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class ModNetwork {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ChainsawManMod.MOD_ID, "main"),
@@ -37,6 +37,13 @@ public final class ModNetwork {
 
     public static void effect(ServerPlayer player, EffectPacket.Type type, int targetId, Vec3 anchor) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player),
+                new EffectPacket(player.getId(), type, targetId, anchor));
+    }
+
+    /** Уже идущий эффект для игрока, который только что увидел его владельца. */
+    public static void effectTo(ServerPlayer player, ServerPlayer viewer, EffectPacket.Type type,
+                                int targetId, Vec3 anchor) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> viewer),
                 new EffectPacket(player.getId(), type, targetId, anchor));
     }
 

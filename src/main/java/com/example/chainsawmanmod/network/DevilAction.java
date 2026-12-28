@@ -5,5 +5,6 @@ public enum DevilAction {
     DASH,
     GRAPPLE,
     FOX_CONTRACT,
-    SLASH
+    SLASH,
+    DASH_STOP
 }

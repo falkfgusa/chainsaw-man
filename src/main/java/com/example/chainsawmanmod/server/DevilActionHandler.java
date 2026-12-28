@@ -20,7 +20,7 @@ public final class DevilActionHandler {
                 case TRANSFORM -> TransformationHandler.toggle(player, data);
                 case DASH -> {
                     if (data.isTransformed()) {
-                        AbilityHandler.dash(player, data);
+                        AbilityHandler.startVortex(player, data);
                     } else {
                         message(player, "need_form");
                     }
@@ -33,6 +33,7 @@ public final class DevilActionHandler {
                     }
                 }
                 case SLASH -> CombatHandler.slash(player);
+                case DASH_STOP -> AbilityHandler.stopVortex(player);
                 case FOX_CONTRACT -> ContractHandler.foxKey(player, data);
             }
         });
