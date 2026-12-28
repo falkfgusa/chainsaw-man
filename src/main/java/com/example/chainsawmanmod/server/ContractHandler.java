@@ -1,6 +1,5 @@
 package com.example.chainsawmanmod.server;
 
-import com.example.chainsawmanmod.advancement.ModAdvancements;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.DevilContract;
@@ -10,8 +9,6 @@ import com.example.chainsawmanmod.entity.FoxMawEntity;
 import com.example.chainsawmanmod.network.ModNetwork;
 import com.example.chainsawmanmod.registry.ModSounds;
 import com.example.chainsawmanmod.registry.ModEntities;
-import com.example.chainsawmanmod.registry.ModItems;
-import java.util.UUID;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -21,15 +18,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -43,11 +36,6 @@ public final class ContractHandler {
     private static final double BITE_RADIUS = 3.5;
     private static final float BITE_DAMAGE = 30.0F;
     private static final float BITE_PVP_DAMAGE = 14.0F; // урон игнорирует броню
-    private static final double HEALTH_PRICE = 4.0;
-    private static final int PRICE_TICKS = 600;
-    private static final UUID PRICE_ID = UUID.fromString("6f1c2a40-3b1e-4c59-9d0a-1a7b5e2f9c04");
-    private static final String PRICE_TAG = ChainsawManMod.MOD_ID + "_fox_until";
-
     private static final float DODGE_CHANCE = 0.25F;
     private static final int DODGE_COST = 5;
     private static final int DODGE_WINDOW = 10;
@@ -58,39 +46,33 @@ public final class ContractHandler {
     private ContractHandler() {
     }
 
-    public static void sign(ServerPlayer player, PlayerDevilData data, DevilContract contract) {
-        ModAdvancements.award(player, ModAdvancements.PRICE_OF_POWER);
-        if (!data.hasContract(contract)) {
-            data.setContract(contract, true);
-            ModNetwork.sync(player);
-            message(player, "signed_" + contract.id());
+    /** Клавиша слота (C / X). Все проверки на сервере. */
+    static void activate(ServerPlayer player, PlayerDevilData data, int slot) {
+        if (data.isHybrid()) {
+            ContractSlotHandler.denyHybrid(player);
+            return;
         }
-    }
-
-    /** Клавиша C: подписанный контракт или амулет в инвентаре. */
-    static void foxKey(ServerPlayer player, PlayerDevilData data) {
-        if (data.hasContract(DevilContract.FOX)
-                || player.getInventory().countItem(ModItems.FOX_CONTRACT.get()) > 0) {
+        DevilContract contract = data.contractIn(slot);
+        // Охотник занимает оба слота: обе клавиши ведут к нему
+        if (contract == null && data.hasContract(DevilContract.MASTER_HUNTER)) {
+            contract = DevilContract.MASTER_HUNTER;
+        }
+        if (contract == null) {
+            message(player, "slot_empty");
+        } else if (!contract.active()) {
+            message(player, "passive_contract");
+        } else if (data.cooldownTicks(contract) > 0) {
+            message(player, "contract_cooldown");
+        } else if (contract == DevilContract.FOX) {
             summonFox(player);
+            data.startCooldown(contract);
+            ModNetwork.sync(player);
         } else {
-            message(player, "no_contract");
+            message(player, "ability_stage9");
         }
     }
 
-    public static void summonFox(ServerPlayer player) {
-        if (player.isSpectator()) {
-            return;
-        }
-        long left = player.getPersistentData().getLong(PRICE_TAG) - player.level().getGameTime();
-        if (left > 0 && left <= PRICE_TICKS) {
-            message(player, "fox_cooldown");
-            return;
-        }
-        if (player.getMaxHealth() <= HEALTH_PRICE) {
-            message(player, "fox_too_weak");
-            return;
-        }
-
+    private static void summonFox(ServerPlayer player) {
         Vec3 eye = player.getEyePosition();
         Vec3 end = player.level().clip(new ClipContext(eye, eye.add(player.getLookAngle().scale(FOX_RANGE)),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player)).getLocation();
@@ -108,9 +90,6 @@ public final class ContractHandler {
         player.level().playSound(null, target.x, target.y, target.z,
                 SoundEvents.FOX_SCREECH, SoundSource.PLAYERS, 2.0F, 0.5F);
 
-        player.getPersistentData().putLong(PRICE_TAG, player.level().getGameTime() + PRICE_TICKS);
-        updatePrice(player);
-        ModAdvancements.award(player, ModAdvancements.PRICE_OF_POWER);
     }
 
     public static void bite(FoxMawEntity maw, ServerPlayer owner) {
@@ -127,33 +106,6 @@ public final class ContractHandler {
                 ModSounds.FOX_BITE.get(), SoundSource.PLAYERS, 2.0F, 1.0F);
         maw.level().playSound(null, center.x, center.y, center.z,
                 SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.7F, 1.4F);
-    }
-
-    /** Временный модификатор не сохраняется, поэтому восстанавливается по метке времени. */
-    private static void updatePrice(ServerPlayer player) {
-        AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
-        if (health == null) {
-            return;
-        }
-        long left = player.getPersistentData().getLong(PRICE_TAG) - player.level().getGameTime();
-        boolean active = left > 0 && left <= PRICE_TICKS;
-        boolean present = health.getModifier(PRICE_ID) != null;
-        if (active && !present) {
-            health.addTransientModifier(new AttributeModifier(PRICE_ID, "Fox contract price",
-                    -HEALTH_PRICE, AttributeModifier.Operation.ADDITION));
-            if (player.getHealth() > player.getMaxHealth()) {
-                player.setHealth(player.getMaxHealth());
-            }
-        } else if (!active && present) {
-            health.removeModifier(PRICE_ID);
-        }
-    }
-
-    @SubscribeEvent
-    public static void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer player && player.isAlive()) {
-            updatePrice(player);
-        }
     }
 
     /** 25% уклониться от атаки существа. Падение, огонь и яд не считаются атакой. */

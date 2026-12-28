@@ -42,6 +42,7 @@ public final class PlayerDataEvents {
                     if (event.isWasDeath()) {
                         newData.setTransformed(false);
                         newData.setBlood(BLOOD_AFTER_DEATH);
+                        newData.clearTimers();
                     }
                 }));
         original.invalidateCaps();

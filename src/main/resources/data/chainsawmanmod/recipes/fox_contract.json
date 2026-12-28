@@ -6,13 +6,16 @@
       "item": "minecraft:paper"
     },
     {
-      "item": "minecraft:netherite_scrap"
+      "item": "minecraft:feather"
     },
     {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:ink_sac"
     },
     {
       "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:ghast_tear"
     }
   ],
   "result": {

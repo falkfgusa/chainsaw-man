@@ -14,6 +14,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -34,7 +37,9 @@ public final class ModCommands {
             contract.then(Commands.literal(type.id())
                     .then(Commands.argument("value", BoolArgumentType.bool())
                             .executes(ctx -> update(ctx, data ->
-                                    data.setContract(type, BoolArgumentType.getBool(ctx, "value"))))));
+                                    data.setContract(type, new ItemStack(ForgeRegistries.ITEMS.getValue(
+                                    new ResourceLocation(ChainsawManMod.MOD_ID, type.id()))),
+                                    BoolArgumentType.getBool(ctx, "value"))))));
         }
 
         event.getDispatcher().register(Commands.literal("chainsawman")

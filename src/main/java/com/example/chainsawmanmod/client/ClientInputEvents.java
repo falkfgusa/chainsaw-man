@@ -35,7 +35,9 @@ public final class ClientInputEvents {
         send(ModKeyMappings.TRANSFORM, DevilAction.TRANSFORM);
         holdDash();
         send(ModKeyMappings.GRAPPLE, DevilAction.GRAPPLE);
-        send(ModKeyMappings.FOX, DevilAction.FOX_CONTRACT);
+        send(ModKeyMappings.SLOT_1, DevilAction.CONTRACT_SLOT_1);
+        send(ModKeyMappings.SLOT_2, DevilAction.CONTRACT_SLOT_2);
+        send(ModKeyMappings.SLOTS, DevilAction.OPEN_CONTRACTS);
     }
 
     /** Взмах клинком. ЛКМ не по существу: удар веером. Попадания по существам сервер видит сам. */

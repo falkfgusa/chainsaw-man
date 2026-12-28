@@ -7,6 +7,9 @@ import com.example.chainsawmanmod.client.render.DevilPetModel;
 import com.example.chainsawmanmod.client.render.DevilPetRenderer;
 import com.example.chainsawmanmod.client.render.FoxMawRenderer;
 import com.example.chainsawmanmod.registry.ModEntities;
+import com.example.chainsawmanmod.registry.ModMenus;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -35,6 +38,13 @@ public final class ClientSetupEvents {
     @SubscribeEvent
     public static void overlays(RegisterGuiOverlaysEvent event) {
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "blood_bar", BloodHudOverlay.OVERLAY);
+        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "contract_slots", ContractHudOverlay.SLOTS);
+        event.registerBelowAll("contract_darkness", ContractHudOverlay.DARKNESS);
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> MenuScreens.register(ModMenus.CONTRACTS.get(), ContractScreen::new));
     }
 
     @SubscribeEvent

@@ -17,7 +17,9 @@ public final class ModKeyMappings {
     public static final KeyMapping TRANSFORM = create("transform", GLFW.GLFW_KEY_R);
     public static final KeyMapping DASH = create("dash", GLFW.GLFW_KEY_V);
     public static final KeyMapping GRAPPLE = create("grapple", GLFW.GLFW_KEY_G);
-    public static final KeyMapping FOX = create("fox_contract", GLFW.GLFW_KEY_C);
+    public static final KeyMapping SLOT_1 = create("contract_slot_1", GLFW.GLFW_KEY_C);
+    public static final KeyMapping SLOT_2 = create("contract_slot_2", GLFW.GLFW_KEY_X);
+    public static final KeyMapping SLOTS = create("contract_menu", GLFW.GLFW_KEY_K);
 
     private ModKeyMappings() {
     }
@@ -32,6 +34,8 @@ public final class ModKeyMappings {
         event.register(TRANSFORM);
         event.register(DASH);
         event.register(GRAPPLE);
-        event.register(FOX);
+        event.register(SLOT_1);
+        event.register(SLOT_2);
+        event.register(SLOTS);
     }
 }

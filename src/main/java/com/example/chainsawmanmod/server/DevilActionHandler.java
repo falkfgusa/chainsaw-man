@@ -34,7 +34,9 @@ public final class DevilActionHandler {
                 }
                 case SLASH -> CombatHandler.slash(player);
                 case DASH_STOP -> AbilityHandler.stopVortex(player);
-                case FOX_CONTRACT -> ContractHandler.foxKey(player, data);
+                case CONTRACT_SLOT_1 -> ContractHandler.activate(player, data, 0);
+                case CONTRACT_SLOT_2 -> ContractHandler.activate(player, data, 1);
+                case OPEN_CONTRACTS -> ContractSlotHandler.open(player);
             }
         });
     }

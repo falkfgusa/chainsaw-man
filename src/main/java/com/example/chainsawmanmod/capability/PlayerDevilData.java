@@ -1,21 +1,41 @@
 package com.example.chainsawmanmod.capability;
 
+import com.example.chainsawmanmod.item.ContractItem;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.items.ItemStackHandler;
 
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.Map;
 
 /** Данные игрока. Изменяются только на сервере, затем синхронизируются с клиентами. */
 public class PlayerDevilData {
     public static final int MAX_BLOOD = 100;
+    public static final int CONTRACT_SLOTS = 2;
+    public static final int RECOIL_TICKS = 900; // 45 секунд
 
     private boolean hybrid;
     private boolean transformed;
     private int blood = MAX_BLOOD;
-    private final EnumSet<DevilContract> contracts = EnumSet.noneOf(DevilContract.class);
+    private final ItemStackHandler slots = new ItemStackHandler(CONTRACT_SLOTS) {
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
+            return stack.getItem() instanceof ContractItem item && canEquip(slot, item.contract());
+        }
+    };
+    /** Контракты, за которые цена уже взята: по ним замечаем снятие. */
+    private final EnumSet<DevilContract> paid = EnumSet.noneOf(DevilContract.class);
+    private final EnumMap<DevilContract, Integer> recoil = new EnumMap<>(DevilContract.class);
+    private final EnumMap<DevilContract, Integer> cooldowns = new EnumMap<>(DevilContract.class);
 
     public boolean isHybrid() {
         return hybrid;
@@ -56,16 +76,79 @@ public class PlayerDevilData {
         return true;
     }
 
-    public boolean hasContract(DevilContract contract) {
-        return contracts.contains(contract);
+    public ItemStackHandler slots() {
+        return slots;
     }
 
-    public void setContract(DevilContract contract, boolean value) {
-        if (value) {
-            contracts.add(contract);
-        } else {
-            contracts.remove(contract);
+    @Nullable
+    public DevilContract contractIn(int slot) {
+        return slots.getStackInSlot(slot).getItem() instanceof ContractItem item ? item.contract() : null;
+    }
+
+    public boolean hasContract(DevilContract contract) {
+        for (int i = 0; i < CONTRACT_SLOTS; i++) {
+            if (contractIn(i) == contract) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    /** Можно ли положить контракт в слот (прежнее содержимое этого слота заменяется). */
+    public boolean canEquip(int slot, DevilContract contract) {
+        if (hybrid) {
+            return false;
+        }
+        DevilContract other = contractIn(1 - slot);
+        return other == null || (other != contract && other.slots() == 1 && contract.slots() == 1);
+    }
+
+    /** Для команды: надевает в свободный слот или убирает. */
+    public void setContract(DevilContract contract, ItemStack stack, boolean value) {
+        for (int i = 0; i < CONTRACT_SLOTS; i++) {
+            if (value && !hasContract(contract) && contractIn(i) == null && canEquip(i, contract)) {
+                slots.setStackInSlot(i, stack);
+            } else if (!value && contractIn(i) == contract) {
+                slots.setStackInSlot(i, ItemStack.EMPTY);
+            }
+        }
+    }
+
+    public EnumSet<DevilContract> paid() {
+        return paid;
+    }
+
+    public Map<DevilContract, Integer> recoil() {
+        return recoil;
+    }
+
+    public int recoilTicks(DevilContract contract) {
+        return recoil.getOrDefault(contract, 0);
+    }
+
+    public int cooldownTicks(DevilContract contract) {
+        return cooldowns.getOrDefault(contract, 0);
+    }
+
+    public void startCooldown(DevilContract contract) {
+        if (contract.cooldown() > 0) {
+            cooldowns.put(contract, contract.cooldown());
+        }
+    }
+
+    public void tickTimers() {
+        tickDown(recoil);
+        tickDown(cooldowns);
+    }
+
+    private static void tickDown(EnumMap<DevilContract, Integer> map) {
+        map.replaceAll((contract, ticks) -> ticks - 1);
+        map.values().removeIf(ticks -> ticks <= 0);
+    }
+
+    public void clearTimers() {
+        recoil.clear();
+        cooldowns.clear();
     }
 
     public void copyFrom(PlayerDevilData other) {
@@ -77,9 +160,12 @@ public class PlayerDevilData {
         tag.putBoolean("hybrid", hybrid);
         tag.putBoolean("transformed", transformed);
         tag.putInt("blood", blood);
-        ListTag list = new ListTag();
-        contracts.forEach(c -> list.add(StringTag.valueOf(c.id())));
-        tag.put("contracts", list);
+        tag.put("slots", slots.serializeNBT());
+        CompoundTag paidTag = new CompoundTag();
+        paid.forEach(c -> paidTag.putBoolean(c.id(), true));
+        tag.put("paid", paidTag);
+        tag.put("recoil", write(recoil));
+        tag.put("cooldowns", write(cooldowns));
         return tag;
     }
 
@@ -87,12 +173,34 @@ public class PlayerDevilData {
         hybrid = tag.getBoolean("hybrid");
         blood = tag.contains("blood") ? Mth.clamp(tag.getInt("blood"), 0, MAX_BLOOD) : MAX_BLOOD;
         transformed = tag.getBoolean("transformed") && hybrid && blood > 0;
-        contracts.clear();
-        ListTag list = tag.getList("contracts", Tag.TAG_STRING);
-        for (int i = 0; i < list.size(); i++) {
-            DevilContract contract = DevilContract.byId(list.getString(i));
-            if (contract != null) {
-                contracts.add(contract);
+        for (int i = 0; i < CONTRACT_SLOTS; i++) {
+            slots.setStackInSlot(i, ItemStack.EMPTY);
+        }
+        if (tag.contains("slots")) {
+            slots.deserializeNBT(tag.getCompound("slots"));
+        }
+        paid.clear();
+        for (DevilContract contract : DevilContract.values()) {
+            if (tag.getCompound("paid").getBoolean(contract.id())) {
+                paid.add(contract);
+            }
+        }
+        read(tag.getCompound("recoil"), recoil);
+        read(tag.getCompound("cooldowns"), cooldowns);
+    }
+
+    private static CompoundTag write(Map<DevilContract, Integer> map) {
+        CompoundTag tag = new CompoundTag();
+        map.forEach((contract, ticks) -> tag.putInt(contract.id(), ticks));
+        return tag;
+    }
+
+    private static void read(CompoundTag tag, Map<DevilContract, Integer> map) {
+        map.clear();
+        for (DevilContract contract : DevilContract.values()) {
+            int ticks = tag.getInt(contract.id());
+            if (ticks > 0) {
+                map.put(contract, ticks);
             }
         }
     }

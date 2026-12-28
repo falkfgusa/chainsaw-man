@@ -31,6 +31,18 @@ public final class ModItems {
     public static final RegistryObject<Item> FUTURE_CONTRACT = ITEMS.register("future_contract",
             () -> new ContractItem(DevilContract.FUTURE, new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> CURSE_CONTRACT = ITEMS.register("curse_contract",
+            () -> new ContractItem(DevilContract.CURSE, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> GHOST_CONTRACT = ITEMS.register("ghost_contract",
+            () -> new ContractItem(DevilContract.GHOST, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> DARKNESS_CONTRACT = ITEMS.register("darkness_contract",
+            () -> new ContractItem(DevilContract.DARKNESS, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> MASTER_HUNTER_CONTRACT = ITEMS.register("master_hunter_contract",
+            () -> new ContractItem(DevilContract.MASTER_HUNTER, new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> DEVIL_PET_EGG = ITEMS.register("devil_pet_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.DEVIL_PET, 0x3B3552, 0xB8BEC8, new Item.Properties()));
 
