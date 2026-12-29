@@ -114,20 +114,22 @@ public final class KatanaHandler {
         }
         cancel(player);
         player.getPersistentData().putLong(SPIN_TAG, player.level().getGameTime());
-        for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
-                player.getBoundingBox().inflate(SPIN_RADIUS, 1.0, SPIN_RADIUS),
-                e -> CombatHandler.canTarget(player, e))) {
-            if (player.distanceTo(target) > SPIN_RADIUS + target.getBbWidth() * 0.5 || !player.hasLineOfSight(target)) {
-                continue;
+        FinisherHandler.during(player, () -> {
+            for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
+                    player.getBoundingBox().inflate(SPIN_RADIUS, 1.0, SPIN_RADIUS),
+                    e -> CombatHandler.canTarget(player, e))) {
+                if (player.distanceTo(target) > SPIN_RADIUS + target.getBbWidth() * 0.5 || !player.hasLineOfSight(target)) {
+                    continue;
+                }
+                target.invulnerableTime = 0;
+                if (target.hurt(player.damageSources().playerAttack(player),
+                        target instanceof Player ? SPIN_DAMAGE * PVP : SPIN_DAMAGE)) {
+                    target.addEffect(new MobEffectInstance(ModEffects.BLEEDING.get(), 100, 0));
+                    target.knockback(1.2, player.getX() - target.getX(), player.getZ() - target.getZ());
+                    target.hurtMarked = true;
+                }
             }
-            target.invulnerableTime = 0;
-            if (target.hurt(player.damageSources().playerAttack(player),
-                    target instanceof Player ? SPIN_DAMAGE * PVP : SPIN_DAMAGE)) {
-                target.addEffect(new MobEffectInstance(ModEffects.BLEEDING.get(), 100, 0));
-                target.knockback(1.2, player.getX() - target.getX(), player.getZ() - target.getZ());
-                target.hurtMarked = true;
-            }
-        }
+        });
         for (int i = 0; i < 8; i++) {
             double a = i * Math.PI / 4;
             player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + Math.cos(a) * 2.2,
@@ -167,21 +169,23 @@ public final class KatanaHandler {
         Cut cut = CUTS.get(player.getUUID());
         if (cut != null && --cut.ticks <= 0) {
             CUTS.remove(player.getUUID());
-            for (LivingEntity target : cut.targets) {
-                if (!target.isAlive() || target.level() != player.level()) {
-                    continue;
+            FinisherHandler.during(player, () -> {
+                for (LivingEntity target : cut.targets) {
+                    if (!target.isAlive() || target.level() != player.level()) {
+                        continue;
+                    }
+                    target.invulnerableTime = 0;
+                    target.hurt(player.damageSources().playerAttack(player),
+                            target instanceof Player ? cut.damage * PVP : cut.damage);
+                    double y = target.getY(0.6);
+                    player.serverLevel().sendParticles(ParticleTypes.CRIT,
+                            target.getX(), y, target.getZ(), 24, 0.3, 0.4, 0.3, 0.3);
+                    player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
+                            target.getX(), y, target.getZ(), 2, 0.3, 0.3, 0.3, 0);
+                    player.level().playSound(null, target.getX(), y, target.getZ(),
+                            SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 0.7F);
                 }
-                target.invulnerableTime = 0;
-                target.hurt(player.damageSources().playerAttack(player),
-                        target instanceof Player ? cut.damage * PVP : cut.damage);
-                double y = target.getY(0.6);
-                player.serverLevel().sendParticles(ParticleTypes.CRIT,
-                        target.getX(), y, target.getZ(), 24, 0.3, 0.4, 0.3, 0.3);
-                player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
-                        target.getX(), y, target.getZ(), 2, 0.3, 0.3, 0.3, 0);
-                player.level().playSound(null, target.getX(), y, target.getZ(),
-                        SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 0.7F);
-            }
+            });
         }
     }
 

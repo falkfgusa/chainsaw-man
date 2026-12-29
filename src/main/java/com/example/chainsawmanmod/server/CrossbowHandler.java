@@ -176,7 +176,8 @@ public final class CrossbowHandler {
             for (int i = -1; i <= 1; i++) {
                 float yaw = player.getYRot() + i * 16F + (player.getRandom().nextFloat() - 0.5F) * 14F;
                 float pitch = player.getXRot() + (player.getRandom().nextFloat() - 0.5F) * 8F;
-                bolt(player, Vec3.directionFromRotation(pitch, yaw), BARRAGE_RANGE, BARRAGE_DAMAGE);
+                FinisherHandler.during(player,
+                        () -> bolt(player, Vec3.directionFromRotation(pitch, yaw), BARRAGE_RANGE, BARRAGE_DAMAGE));
             }
             sound(player, SoundEvents.CROSSBOW_SHOOT, 0.6F, 1.8F);
         }
@@ -267,7 +268,7 @@ public final class CrossbowHandler {
         Blitz blitz = BLITZES.get(player.getUUID());
         if (blitz != null && --blitz.ticks <= 0) {
             BLITZES.remove(player.getUUID());
-            slash(player, blitz);
+            FinisherHandler.during(player, () -> slash(player, blitz));
         }
     }
 

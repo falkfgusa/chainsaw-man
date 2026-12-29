@@ -143,7 +143,7 @@ public final class AbilityHandler {
                 forward.z * VORTEX_SPEED));
 
         if (vortex.age % VORTEX_HIT_INTERVAL == 0) {
-            slice(player);
+            FinisherHandler.during(player, () -> slice(player));
         }
         double angle = vortex.age * 1.1;
         for (int i = 0; i < 3; i++) {
@@ -202,7 +202,10 @@ public final class AbilityHandler {
         if (entity != null) {
             LivingEntity target = (LivingEntity) entity.getEntity();
             float damage = target instanceof Player ? CHAIN_PVP_DAMAGE : CHAIN_DAMAGE;
-            boolean wounded = target.hurt(player.damageSources().playerAttack(player), damage);
+            boolean[] result = new boolean[1];
+            FinisherHandler.during(player,
+                    () -> result[0] = target.hurt(player.damageSources().playerAttack(player), damage));
+            boolean wounded = result[0];
             if (target instanceof Player && !wounded) {
                 // Игрок уклонился или неуязвим: цепь сорвалась, но выстрел потрачен
                 startCooldown(player, GRAPPLE_TAG);

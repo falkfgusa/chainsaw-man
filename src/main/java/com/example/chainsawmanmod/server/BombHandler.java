@@ -117,7 +117,7 @@ public final class BombHandler {
             Vec3 point = eye.add(line.scale(i / 12.0));
             player.serverLevel().sendParticles(ParticleTypes.FLAME, point.x, point.y - 0.2, point.z, 1, 0, 0, 0, 0);
         }
-        blast(player, center, SNIPE_RADIUS, SNIPE_DAMAGE, null);
+        FinisherHandler.during(player, () -> blast(player, center, SNIPE_RADIUS, SNIPE_DAMAGE, null));
         TransformationHandler.spend(player, data, SNIPE_COST);
     }
 
@@ -237,7 +237,7 @@ public final class BombHandler {
         for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(1.3), e -> CombatHandler.canTarget(player, e))) {
             if (flight.hit.add(target.getUUID())) {
-                hurt(player, target, FLIGHT_DAMAGE);
+                FinisherHandler.during(player, () -> hurt(player, target, FLIGHT_DAMAGE));
             }
         }
         Vec3 back = player.position().add(0, 1, 0).subtract(look.scale(1.2));

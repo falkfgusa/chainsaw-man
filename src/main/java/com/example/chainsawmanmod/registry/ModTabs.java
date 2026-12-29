@@ -18,7 +18,9 @@ public final class ModTabs {
                     .title(Component.translatable("itemGroup." + ChainsawManMod.MOD_ID))
                     .icon(() -> new ItemStack(ModItems.BLOOD_PACK.get()))
                     .displayItems((parameters, output) ->
-                            ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get())))
+                            ModItems.ITEMS.getEntries().stream()
+                            .filter(item -> item != ModItems.ANGEL_SPEAR) // только призывается
+                            .forEach(item -> output.accept(item.get())))
                     .build());
 
     private ModTabs() {

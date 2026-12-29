@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.registry;
 
+import com.example.chainsawmanmod.item.AngelSpearItem;
+
 import com.example.chainsawmanmod.capability.HybridType;
 import com.example.chainsawmanmod.item.HybridTriggerItem;
 import com.example.chainsawmanmod.item.BloodPurificationItem;
@@ -51,6 +53,15 @@ public final class ModItems {
 
     public static final RegistryObject<Item> MASTER_HUNTER_CONTRACT = ITEMS.register("master_hunter_contract",
             () -> new ContractItem(DevilContract.MASTER_HUNTER, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> ANGEL_CONTRACT = ITEMS.register("angel_contract",
+            () -> new ContractItem(DevilContract.ANGEL, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> FALLING_CONTRACT = ITEMS.register("falling_contract",
+            () -> new ContractItem(DevilContract.FALLING, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> ANGEL_SPEAR = ITEMS.register("angel_spear",
+            () -> new AngelSpearItem(new Item.Properties()));
 
     public static final RegistryObject<Item> DEVIL_PET_EGG = ITEMS.register("devil_pet_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.DEVIL_PET, 0x3B3552, 0xB8BEC8, new Item.Properties()));

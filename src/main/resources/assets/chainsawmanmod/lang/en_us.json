@@ -108,5 +108,15 @@
   "hybrid.chainsawmanmod.katana": "Katana",
   "hud.chainsawmanmod.katana": "Katana",
   "message.chainsawmanmod.transformed_katana": "Katana form activated",
-  "message.chainsawmanmod.became_katana": "You are now the Katana Hybrid!"
+  "message.chainsawmanmod.became_katana": "You are now the Katana Hybrid!",
+  "item.chainsawmanmod.angel_contract": "Angel Devil Contract",
+  "item.chainsawmanmod.falling_contract": "Falling Devil Contract",
+  "item.chainsawmanmod.angel_spear": "Angel Spear",
+  "effect.chainsawmanmod.angel_contract": "Contract: Angel Devil",
+  "effect.chainsawmanmod.falling_contract": "Contract: Falling Devil",
+  "tooltip.chainsawmanmod.angel_contract": "A spear for 3 XP levels. Price: Weakness",
+  "tooltip.chainsawmanmod.falling_contract": "Launches and slams foes. Fall damage +50%",
+  "message.chainsawmanmod.no_xp": "You need 3 experience levels",
+  "message.chainsawmanmod.hand_full": "Free an inventory slot",
+  "death.attack.chainsawmanmod.angel_spear": "%1$s was pierced by %2$s’s angel spear"
 }

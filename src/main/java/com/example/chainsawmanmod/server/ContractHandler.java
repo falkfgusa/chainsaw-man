@@ -65,6 +65,8 @@ public final class ContractHandler {
             case CURSE -> curseNeedle(player);
             case GHOST -> ghostHand(player);
             case DARKNESS -> { darkness(player); yield true; }
+            case ANGEL -> AngelHandler.summon(player);
+            case FALLING -> FallingHandler.launch(player);
             default -> false;
         };
         if (used) {

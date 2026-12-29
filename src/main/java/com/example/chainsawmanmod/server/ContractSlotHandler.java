@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.server;
 
+import net.minecraft.world.effect.MobEffects;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.advancement.ModAdvancements;
 import com.example.chainsawmanmod.capability.DevilContract;
@@ -89,12 +91,30 @@ public final class ContractSlotHandler {
             }
         }
 
+        updateAngelWeakness(player, data.hasContract(DevilContract.ANGEL));
         updateRecoil(player, data);
         if (player.getHealth() > player.getMaxHealth()) {
             player.setHealth(player.getMaxHealth());
         }
         if (changed) {
             ModNetwork.sync(player);
+        }
+    }
+
+    /** Плата Ангелу: Слабость I, пока контракт в слоте. */
+    private static void updateAngelWeakness(ServerPlayer player, boolean equipped) {
+        String tag = ChainsawManMod.MOD_ID + "_angel_weakness";
+        MobEffectInstance current = player.getEffect(MobEffects.WEAKNESS);
+        if (equipped) {
+            if (current == null || !current.isInfiniteDuration()) {
+                player.addEffect(permanent(MobEffects.WEAKNESS, MobEffectInstance.INFINITE_DURATION, 0));
+            }
+            player.getPersistentData().putBoolean(tag, true);
+        } else if (player.getPersistentData().getBoolean(tag)) {
+            player.getPersistentData().remove(tag);
+            if (current != null && current.isInfiniteDuration()) {
+                player.removeEffect(MobEffects.WEAKNESS);
+            }
         }
     }
 

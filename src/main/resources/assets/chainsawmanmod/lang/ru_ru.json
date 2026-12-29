@@ -108,5 +108,15 @@
   "hybrid.chainsawmanmod.katana": "Катана",
   "hud.chainsawmanmod.katana": "Катана",
   "message.chainsawmanmod.transformed_katana": "Форма катаны активирована",
-  "message.chainsawmanmod.became_katana": "Вы стали Гибридом Катаны!"
+  "message.chainsawmanmod.became_katana": "Вы стали Гибридом Катаны!",
+  "item.chainsawmanmod.angel_contract": "Контракт с Демоном Ангела",
+  "item.chainsawmanmod.falling_contract": "Контракт с Демоном Падения",
+  "item.chainsawmanmod.angel_spear": "Копьё Ангела",
+  "effect.chainsawmanmod.angel_contract": "Контракт: Демон Ангела",
+  "effect.chainsawmanmod.falling_contract": "Контракт: Демон Падения",
+  "tooltip.chainsawmanmod.angel_contract": "Копьё за 3 уровня опыта. Плата: Слабость",
+  "tooltip.chainsawmanmod.falling_contract": "Подбрасывает и бьёт врагов об землю. Урон от падения +50%",
+  "message.chainsawmanmod.no_xp": "Нужно 3 уровня опыта",
+  "message.chainsawmanmod.hand_full": "Освободите слот в инвентаре",
+  "death.attack.chainsawmanmod.angel_spear": "%1$s пронзён копьём игрока %2$s"
 }

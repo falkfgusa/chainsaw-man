@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "chainsawmanmod:bolt"
+    "chainsawmanmod:bolt",
+    "chainsawmanmod:angel_spear"
   ]
 }

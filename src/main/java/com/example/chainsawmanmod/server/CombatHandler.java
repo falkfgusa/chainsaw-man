@@ -64,7 +64,7 @@ public final class CombatHandler {
                 .map(d -> d.isTransformedAs(HybridType.CHAINSAW)).orElse(false);
     }
 
-    private static boolean bloodless(LivingEntity entity) {
+    static boolean bloodless(LivingEntity entity) {
         return entity instanceof AbstractSkeleton || entity instanceof SkeletonHorse
                 || entity instanceof AbstractGolem || entity instanceof ArmorStand;
     }
