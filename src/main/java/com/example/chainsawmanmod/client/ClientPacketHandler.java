@@ -43,6 +43,9 @@ public final class ClientPacketHandler {
             case STANCE_START -> animation.stance(true);
             case STANCE_STOP -> animation.stance(false);
             case SPIN -> animation.ring();
+            case VOLLEY_START -> animation.blades(6);
+            case VOLLEY_SHOT -> animation.blades(animation.blades() - 1);
+            case VOLLEY_STOP -> animation.blades(0);
         }
     }
 

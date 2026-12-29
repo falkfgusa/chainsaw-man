@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.item;
 
+import net.minecraft.world.item.Tier;
+
 import net.minecraft.world.item.Item;
 
 import net.minecraft.nbt.CompoundTag;
@@ -17,14 +19,22 @@ public class AngelSpearItem extends SwordItem {
     private static final int LIFETIME = 500; // 25 секунд
 
     public AngelSpearItem(Properties properties) {
-        super(Tiers.NETHERITE, 8, -2.6F, properties);
+        this(Tiers.NETHERITE, 8, -2.6F, properties);
+    }
+
+    protected AngelSpearItem(Tier tier, int damage, float speed, Properties properties) {
+        super(tier, damage, speed, properties);
     }
 
     public static ItemStack create(Item item, Player owner) {
+        return create(item, owner, LIFETIME);
+    }
+
+    public static ItemStack create(Item item, Player owner, int lifetime) {
         ItemStack stack = new ItemStack(item);
         CompoundTag tag = stack.getOrCreateTag();
         tag.putUUID(OWNER, owner.getUUID());
-        tag.putLong(EXPIRE, owner.level().getGameTime() + LIFETIME);
+        tag.putLong(EXPIRE, owner.level().getGameTime() + lifetime);
         return stack;
     }
 

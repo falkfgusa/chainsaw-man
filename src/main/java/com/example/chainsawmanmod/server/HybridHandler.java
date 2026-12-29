@@ -15,6 +15,7 @@ public final class HybridHandler {
         BombHandler.stopFlight(player);
         CrossbowHandler.stopBarrage(player);
         KatanaHandler.cancel(player);
+        WarHandler.stop(player);
         data.setHybridType(type);
         if (type != HybridType.NONE) {
             data.setBlood(data.getMaxBlood());

@@ -1,5 +1,8 @@
 package com.example.chainsawmanmod.client.render;
 
+import com.example.chainsawmanmod.client.anim.DevilAnimation;
+import com.example.chainsawmanmod.client.anim.DevilAnimations;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.HybridType;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -117,6 +120,8 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
             case CROSSBOW -> gauntlet(pose, out, light, arm,
                     right ? (slim ? CB_RIGHT_SLIM : CB_RIGHT_WIDE) : (slim ? CB_LEFT_SLIM : CB_LEFT_WIDE),
                     0x25242B, 0x4A4552, 0xC4C9D0);
+            case WAR -> war(pose, out, light, arm,
+                    right ? (slim ? WAR_RIGHT_SLIM : WAR_RIGHT_WIDE) : (slim ? WAR_LEFT_SLIM : WAR_LEFT_WIDE));
             case KATANA -> draw(pose, out, light, arm,
                     right ? (slim ? KATANA_RIGHT_SLIM : KATANA_RIGHT_WIDE)
                             : (slim ? KATANA_LEFT_SLIM : KATANA_LEFT_WIDE), 0xD8DEE6);
@@ -124,6 +129,38 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
             }
         }
         pose.popPose();
+    }
+
+    // Война: шрамы, ленты, наплечники и призрачные клинки залпа
+    private static final ModelPart SCARS = bake(new float[][]{
+            {-3.6F, -3F, -4.55F, 2F, 0.4F, 0.3F}, {-3.6F, -3F, -4.55F, 0.4F, 1.6F, 0.3F},
+            {-3.2F, -1.8F, -4.55F, 1.2F, 0.4F, 0.3F}, {1.6F, -3F, -4.55F, 2F, 0.4F, 0.3F},
+            {3.2F, -3F, -4.55F, 0.4F, 1.6F, 0.3F}, {2F, -1.8F, -4.55F, 1.2F, 0.4F, 0.3F},
+            {-1.6F, -7.4F, -4.55F, 3.2F, 0.4F, 0.3F}, {1.2F, -7.4F, -4.55F, 0.4F, 1.4F, 0.3F},
+            {-0.4F, -6.4F, -4.55F, 1.8F, 0.4F, 0.3F}});
+    private static final ModelPart[] WAR_RIGHT_WIDE = createWarArm(-3F, 4F, true);
+    private static final ModelPart[] WAR_RIGHT_SLIM = createWarArm(-2F, 3F, true);
+    private static final ModelPart[] WAR_LEFT_WIDE = createWarArm(-1F, 4F, false);
+    private static final ModelPart[] WAR_LEFT_SLIM = createWarArm(-1F, 3F, false);
+    private static final ModelPart GHOST_BLADE = bake(new float[][]{
+            {-0.6F, -5F, -0.3F, 1.2F, 9F, 0.6F}, {-0.3F, 4F, -0.3F, 0.6F, 2F, 0.6F},
+            {-1.8F, -5.8F, -0.4F, 3.6F, 0.8F, 0.8F}, {-0.4F, -8.4F, -0.4F, 0.8F, 2.6F, 0.8F}});
+
+    /** Ленты по спирали вокруг руки и наплечник сверху. */
+    private static ModelPart[] createWarArm(float x, float width, boolean right) {
+        float out = right ? x - 1.2F : x + width - 1.8F;
+        return new ModelPart[]{
+                bake(new float[][]{
+                        {x - 0.45F, 2.5F, -2.45F, width + 0.9F, 0.9F, 4.9F},
+                        {x - 0.45F, 5F, -2.45F, width + 0.9F, 0.9F, 4.9F},
+                        {x - 0.45F, 7.5F, -2.45F, width + 0.9F, 0.9F, 4.9F},
+                        {right ? x - 0.8F : x + width + 0.3F, 8F, 1F, 0.5F, 6F, 1.2F}}),
+                bake(new float[][]{{out, -3F, -3F, 3F, 2.6F, 6F}, {out + 0.5F, -3.8F, -2F, 2F, 0.8F, 4F}})};
+    }
+
+    private static void war(PoseStack pose, VertexConsumer out, int light, ModelPart arm, ModelPart[] parts) {
+        draw(pose, out, light, arm, parts[0], 0x6E0F18);
+        draw(pose, out, light, arm, parts[1], 0x3D0A12);
     }
 
     public HybridLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
@@ -157,8 +194,26 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                 }
                 case KATANA -> draw(pose, out, light, model.leftArm,
                         "slim".equals(player.getModelName()) ? BRACER_SLIM : BRACER, 0x1C1A20);
+                case WAR -> draw(pose, out, light, model.head, SCARS, 0x4A2C2C);
                 default -> {
                 }
+            }
+        } else if (data.getHybridType() == HybridType.WAR) {
+            boolean slim = "slim".equals(player.getModelName());
+            draw(pose, out, FULL_BRIGHT, model.head, SCARS, 0xFF2030);
+            war(pose, out, light, model.rightArm, slim ? WAR_RIGHT_SLIM : WAR_RIGHT_WIDE);
+            war(pose, out, light, model.leftArm, slim ? WAR_LEFT_SLIM : WAR_LEFT_WIDE);
+            DevilAnimation animation = DevilAnimations.get(player);
+            int blades = animation == null ? 0 : animation.blades();
+            // Дуга из клинков за спиной (+Z), слегка покачивается
+            for (int i = 0; i < blades; i++) {
+                double angle = Math.PI * (0.15 + 0.14 * i);
+                pose.pushPose();
+                pose.translate(Math.cos(angle) * 1.1, -Math.sin(angle) * 0.8
+                        + Math.sin((ageInTicks + i * 7) * 0.12) * 0.05, 0.55);
+                pose.scale(1.4F, 1.4F, 1.4F);
+                GHOST_BLADE.render(pose, out, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0.95F, 0.25F, 0.3F, 1F);
+                pose.popPose();
             }
         } else if (data.getHybridType() == HybridType.KATANA) {
             boolean slim = "slim".equals(player.getModelName());

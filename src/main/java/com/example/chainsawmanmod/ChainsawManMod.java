@@ -1,5 +1,8 @@
 package com.example.chainsawmanmod;
 
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
+
 import com.example.chainsawmanmod.network.ModNetwork;
 import com.example.chainsawmanmod.registry.ModEffects;
 import com.example.chainsawmanmod.registry.ModEntities;
@@ -23,6 +26,7 @@ public class ChainsawManMod {
     public ChainsawManMod(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         modBus.addListener(this::commonSetup);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ModConfigs.SPEC);
         ModSounds.SOUNDS.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITIES.register(modBus);

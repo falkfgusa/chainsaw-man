@@ -22,6 +22,7 @@ public class DevilAnimation implements IAnimation {
     private boolean barrage;
     private boolean stance;
     private int ring;
+    private int blades;
     private float partial;
 
     public DevilAnimation(AbstractClientPlayer player) {
@@ -76,6 +77,15 @@ public class DevilAnimation implements IAnimation {
 
     public void ring() {
         ring = 8;
+    }
+
+    /** Призрачные клинки залпа, ещё висящие за спиной. */
+    public int blades() {
+        return blades;
+    }
+
+    public void blades(int count) {
+        blades = Math.max(0, count);
     }
 
     public boolean slashRight() {

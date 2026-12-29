@@ -1,11 +1,13 @@
 package com.example.chainsawmanmod.event;
 
+import com.example.chainsawmanmod.ModConfigs;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.registry.ModItems;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -28,7 +30,7 @@ public final class LootEvents {
             event.getTable().addPool(LootPool.lootPool().name(ChainsawManMod.MOD_ID + "_contracts")
                     .add(LootItem.lootTableItem(ModItems.FOX_CONTRACT.get()).setWeight(1))
                     .add(LootItem.lootTableItem(ModItems.FUTURE_CONTRACT.get()).setWeight(1))
-                    .add(EmptyLootItem.emptyItem().setWeight(18))
+                    .when(LootItemRandomChanceCondition.randomChance(Math.min(1F, 0.1F * ModConfigs.loot())))
                     .build());
         }
     }

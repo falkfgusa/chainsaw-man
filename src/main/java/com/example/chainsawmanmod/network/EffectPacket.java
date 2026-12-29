@@ -14,7 +14,7 @@ import net.minecraftforge.network.NetworkEvent;
  */
 public record EffectPacket(int playerId, Type type, int targetId, Vec3 anchor) {
     public enum Type {
-        SLASH, VORTEX_START, VORTEX_STOP, CHAIN_START, CHAIN_STOP, FLIGHT_START, FLIGHT_STOP, BARRAGE_START, BARRAGE_STOP, STANCE_START, STANCE_STOP, SPIN
+        SLASH, VORTEX_START, VORTEX_STOP, CHAIN_START, CHAIN_STOP, FLIGHT_START, FLIGHT_STOP, BARRAGE_START, BARRAGE_STOP, STANCE_START, STANCE_STOP, SPIN, VOLLEY_START, VOLLEY_SHOT, VOLLEY_STOP
     }
 
     public static void encode(EffectPacket packet, FriendlyByteBuf buf) {

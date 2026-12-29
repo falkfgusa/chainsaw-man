@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.registry;
 
+import com.example.chainsawmanmod.item.AngelSpearItem;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -19,7 +21,7 @@ public final class ModTabs {
                     .icon(() -> new ItemStack(ModItems.BLOOD_PACK.get()))
                     .displayItems((parameters, output) ->
                             ModItems.ITEMS.getEntries().stream()
-                            .filter(item -> item != ModItems.ANGEL_SPEAR) // только призывается
+                            .filter(item -> !(item.get() instanceof AngelSpearItem)) // временное оружие
                             .forEach(item -> output.accept(item.get())))
                     .build());
 

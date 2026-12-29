@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.ModConfigs;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.capability.BloodRules;
@@ -151,7 +153,7 @@ public final class ContractHandler {
             target.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 1));
             target.getPersistentData().putLong(ChainsawManMod.MOD_ID + "_ghost_choke",
                     player.level().getGameTime() + 60);
-            target.hurt(player.damageSources().magic(), 3.0F);
+            target.hurt(player.damageSources().magic(), 3.0F * ModConfigs.damage());
             player.serverLevel().sendParticles(ParticleTypes.SOUL, target.getX(), target.getY() + 1, target.getZ(),
                     35, 0.5, 0.8, 0.5, 0.03);
         } else {
@@ -160,7 +162,7 @@ public final class ContractHandler {
                 Vec3 away = target.position().subtract(player.position()).normalize();
                 target.setDeltaMovement(away.scale(1.65).add(0, 0.45, 0));
                 target.hurtMarked = true;
-                target.hurt(player.damageSources().magic(), 5.0F);
+                target.hurt(player.damageSources().magic(), 5.0F * ModConfigs.damage());
             }
             player.serverLevel().sendParticles(ParticleTypes.POOF, player.getX(), player.getY() + 1, player.getZ(),
                     70, 2.0, 0.8, 2.0, 0.12);
@@ -262,7 +264,7 @@ public final class ContractHandler {
             return;
         }
         if (entity.tickCount % 10 == 0) {
-            entity.hurt(entity.damageSources().magic(), 1.0F);
+            entity.hurt(entity.damageSources().magic(), ModConfigs.damage());
             if (entity.level() instanceof net.minecraft.server.level.ServerLevel level) {
                 level.sendParticles(ParticleTypes.SOUL, entity.getX(), entity.getY() + 1, entity.getZ(),
                         5, 0.25, 0.35, 0.25, 0.02);

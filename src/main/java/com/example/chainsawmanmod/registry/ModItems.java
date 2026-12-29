@@ -1,5 +1,9 @@
 package com.example.chainsawmanmod.registry;
 
+import com.example.chainsawmanmod.item.WarWeaponItem;
+import com.example.chainsawmanmod.item.BureauGuideItem;
+import net.minecraft.world.item.Tiers;
+
 import com.example.chainsawmanmod.item.AngelSpearItem;
 
 import com.example.chainsawmanmod.capability.HybridType;
@@ -59,6 +63,19 @@ public final class ModItems {
 
     public static final RegistryObject<Item> FALLING_CONTRACT = ITEMS.register("falling_contract",
             () -> new ContractItem(DevilContract.FALLING, new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> WAR_SHARD = ITEMS.register("war_shard",
+            () -> new HybridTriggerItem(HybridType.WAR, false, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BUREAU_GUIDE = ITEMS.register("bureau_guide",
+            () -> new BureauGuideItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> WAR_CLUB = ITEMS.register("war_club",
+            () -> new WarWeaponItem(1, Tiers.STONE, 4, -2.8F, new Item.Properties()));
+    public static final RegistryObject<Item> WAR_SPEAR = ITEMS.register("war_spear",
+            () -> new WarWeaponItem(2, Tiers.IRON, 5, -2.4F, new Item.Properties()));
+    public static final RegistryObject<Item> WAR_GREATSWORD = ITEMS.register("war_greatsword",
+            () -> new WarWeaponItem(3, Tiers.DIAMOND, 7, -2.8F, new Item.Properties()));
+    public static final RegistryObject<Item> APOCALYPSE_BLADE = ITEMS.register("apocalypse_blade",
+            () -> new WarWeaponItem(4, Tiers.NETHERITE, 9, -2.6F, new Item.Properties()));
 
     public static final RegistryObject<Item> ANGEL_SPEAR = ITEMS.register("angel_spear",
             () -> new AngelSpearItem(new Item.Properties()));

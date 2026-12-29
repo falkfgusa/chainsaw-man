@@ -91,6 +91,10 @@ public final class TransformationHandler {
                 play(player, SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.6F);
                 player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
                         player.getX(), player.getY() + 1.2, player.getZ(), 6, 0.6, 0.6, 0.6, 0);
+            } else if (data.getHybridType() == HybridType.WAR) {
+                play(player, SoundEvents.ARMOR_EQUIP_NETHERITE, 1.2F, 0.5F);
+                player.serverLevel().sendParticles(CombatHandler.BLOOD_DUST,
+                        player.getX(), player.getY() + 1.2, player.getZ(), 80, 0.5, 0.8, 0.5, 0);
             } else {
                 play(player, ModSounds.STARTER_PULL.get(), 1.0F, 0.8F);
                 particles(player, 40);
@@ -105,7 +109,8 @@ public final class TransformationHandler {
         message(player, !transform ? "reverted"
                 : data.getHybridType() == HybridType.BOMB ? "transformed_bomb"
                 : data.getHybridType() == HybridType.CROSSBOW ? "transformed_crossbow"
-                : data.getHybridType() == HybridType.KATANA ? "transformed_katana" : "transformed");
+                : data.getHybridType() == HybridType.KATANA ? "transformed_katana"
+                : data.getHybridType() == HybridType.WAR ? "transformed_war" : "transformed");
     }
 
     @SubscribeEvent

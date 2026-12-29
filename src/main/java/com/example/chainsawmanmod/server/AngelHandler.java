@@ -72,7 +72,8 @@ public final class AngelHandler {
 
     @SubscribeEvent
     public static void attack(AttackEntityEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !isSpear(player.getMainHandItem())
+        if (!(event.getEntity() instanceof ServerPlayer player)
+                || !player.getMainHandItem().is(ModItems.ANGEL_SPEAR.get())
                 || !(event.getTarget() instanceof LivingEntity target)) {
             return;
         }

@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.item.WarWeaponItem;
+
 import com.example.chainsawmanmod.client.render.HybridLayer;
 
 import com.example.chainsawmanmod.capability.HybridType;
@@ -35,6 +37,11 @@ public final class FirstPersonEvents {
         }
         PlayerDevilData data = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).orElse(null);
         if (data == null || !data.isTransformed()) {
+            return;
+        }
+        // Оружие Войны в правой руке и есть оружие формы: его рисует ваниль
+        if (data.getHybridType() == HybridType.WAR && event.getHand() == InteractionHand.MAIN_HAND
+                && event.getItemStack().getItem() instanceof WarWeaponItem) {
             return;
         }
         // В форме не видно ни предметов, ни ванильных рук в обеих руках: только оружие формы

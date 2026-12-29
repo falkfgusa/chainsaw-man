@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.loot;
 
+import com.example.chainsawmanmod.ModConfigs;
+
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -37,7 +39,7 @@ public class AddItemLootModifier extends LootModifier {
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         if (tables.contains(context.getQueriedLootTableId().toString())
-                && context.getRandom().nextFloat() < chance) {
+                && context.getRandom().nextFloat() < chance * ModConfigs.loot()) {
             generatedLoot.add(new ItemStack(item));
         }
         return generatedLoot;

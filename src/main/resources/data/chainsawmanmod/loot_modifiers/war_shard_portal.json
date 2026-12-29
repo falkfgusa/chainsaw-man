@@ -1,0 +1,9 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:war_shard",
+  "chance": 0.08,
+  "tables": [
+    "minecraft:chests/ruined_portal"
+  ]
+}

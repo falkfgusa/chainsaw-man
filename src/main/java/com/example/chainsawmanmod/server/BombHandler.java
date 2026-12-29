@@ -118,6 +118,7 @@ public final class BombHandler {
             player.serverLevel().sendParticles(ParticleTypes.FLAME, point.x, point.y - 0.2, point.z, 1, 0, 0, 0, 0);
         }
         FinisherHandler.during(player, () -> blast(player, center, SNIPE_RADIUS, SNIPE_DAMAGE, null));
+        ExplosionRules.breakBlocks(player, center, 2.5F);
         TransformationHandler.spend(player, data, SNIPE_COST);
     }
 

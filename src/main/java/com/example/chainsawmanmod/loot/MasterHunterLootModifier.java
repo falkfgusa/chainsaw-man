@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.loot;
 
+import com.example.chainsawmanmod.ModConfigs;
+
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -47,7 +49,7 @@ public class MasterHunterLootModifier extends LootModifier {
         if (!"minecraft".equals(table.getNamespace())) return generatedLoot;
         float chance = "chests/ancient_city".equals(table.getPath()) ? ancientCityChance
                 : STANDARD_TABLES.contains(table.getPath()) ? standardChance : 0.0F;
-        if (chance > 0.0F && context.getRandom().nextFloat() < chance) {
+        if (chance > 0.0F && context.getRandom().nextFloat() < chance * ModConfigs.loot()) {
             generatedLoot.add(new ItemStack(item));
         }
         return generatedLoot;

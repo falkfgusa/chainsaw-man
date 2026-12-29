@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.ModConfigs;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -105,7 +107,7 @@ public final class FallingHandler {
         LivingEntity target = slam.target;
         target.setLastHurtByPlayer(slam.owner);
         target.invulnerableTime = 0;
-        target.hurt(target.damageSources().fall(), target instanceof Player ? PVP_DAMAGE : DAMAGE);
+        target.hurt(target.damageSources().fall(), (target instanceof Player ? PVP_DAMAGE : DAMAGE) * ModConfigs.damage());
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
         if (target.level() instanceof net.minecraft.server.level.ServerLevel level) {
             level.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY(), target.getZ(), 1, 0, 0, 0, 0);

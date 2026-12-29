@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "chainsawmanmod:item/apocalypse_blade"
+  }
+}
