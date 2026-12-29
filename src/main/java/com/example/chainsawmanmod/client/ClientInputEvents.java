@@ -1,5 +1,8 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.capability.HybridType;
+import net.minecraft.world.InteractionHand;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
@@ -44,6 +47,9 @@ public final class ClientInputEvents {
     @SubscribeEvent
     public static void attack(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.hitResult != null && shootBolt(event, mc)) {
+            return;
+        }
         if (!event.isAttack() || mc.player == null || mc.hitResult == null
                 || !mc.player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
                 .map(PlayerDevilData::isTransformed).orElse(false)) {
@@ -56,6 +62,21 @@ public final class ClientInputEvents {
         if (mc.hitResult.getType() != HitResult.Type.ENTITY) {
             ModNetwork.sendAction(DevilAction.SLASH);
         }
+    }
+
+    /** Арбалет с пустой рукой: ЛКМ/ПКМ стреляют. Блоки по-прежнему ломаются и открываются. */
+    private static boolean shootBolt(InputEvent.InteractionKeyMappingTriggered event, Minecraft mc) {
+        if ((!event.isAttack() && !event.isUseItem()) || event.getHand() != InteractionHand.MAIN_HAND
+                || mc.hitResult.getType() == HitResult.Type.BLOCK || !mc.player.getMainHandItem().isEmpty()
+                || (event.isUseItem() && !mc.player.getOffhandItem().isEmpty())
+                || !mc.player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
+                .map(d -> d.isTransformedAs(HybridType.CROSSBOW)).orElse(false)) {
+            return false;
+        }
+        event.setCanceled(true);
+        event.setSwingHand(false);
+        ModNetwork.sendAction(DevilAction.SHOOT);
+        return true;
     }
 
     /** V работает на удержание: сообщаем серверу о нажатии и отпускании. */

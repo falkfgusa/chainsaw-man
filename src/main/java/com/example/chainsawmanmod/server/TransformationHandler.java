@@ -1,5 +1,6 @@
 package com.example.chainsawmanmod.server;
 
+
 import com.example.chainsawmanmod.capability.HybridType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -80,6 +81,11 @@ public final class TransformationHandler {
                 player.serverLevel().sendParticles(ParticleTypes.FLAME,
                         player.getX(), player.getY() + 1.2, player.getZ(), 50, 0.3, 0.6, 0.3, 0.1);
                 play(player, SoundEvents.GENERIC_EXPLODE, 1.0F, 1.0F);
+            } else if (data.getHybridType() == HybridType.CROSSBOW) {
+                play(player, SoundEvents.CROSSBOW_LOADING_END, 1.2F, 0.6F);
+                play(player, SoundEvents.IRON_TRAPDOOR_CLOSE, 0.8F, 1.6F);
+                player.serverLevel().sendParticles(ParticleTypes.CRIT,
+                        player.getX(), player.getY() + 1.2, player.getZ(), 40, 0.4, 0.6, 0.4, 0.2);
             } else {
                 play(player, ModSounds.STARTER_PULL.get(), 1.0F, 0.8F);
                 particles(player, 40);
@@ -92,7 +98,8 @@ public final class TransformationHandler {
         updateModifiers(player, transform);
         ModNetwork.sync(player);
         message(player, !transform ? "reverted"
-                : data.getHybridType() == HybridType.BOMB ? "transformed_bomb" : "transformed");
+                : data.getHybridType() == HybridType.BOMB ? "transformed_bomb"
+                : data.getHybridType() == HybridType.CROSSBOW ? "transformed_crossbow" : "transformed");
     }
 
     @SubscribeEvent
@@ -162,7 +169,10 @@ public final class TransformationHandler {
     }
 
     private static void updateModifiers(ServerPlayer player, boolean active) {
-        update(player, Attributes.MOVEMENT_SPEED, SPEED_ID, 0.4, AttributeModifier.Operation.MULTIPLY_TOTAL, active);
+        boolean crossbow = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
+                .map(d -> d.getHybridType() == HybridType.CROSSBOW).orElse(false);
+        update(player, Attributes.MOVEMENT_SPEED, SPEED_ID, crossbow ? 0.5 : 0.4,
+                AttributeModifier.Operation.MULTIPLY_TOTAL, active);
         update(player, Attributes.ATTACK_DAMAGE, DAMAGE_ID, 6.0, AttributeModifier.Operation.ADDITION, active);
         update(player, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_ID, 0.6, AttributeModifier.Operation.ADDITION, active);
     }

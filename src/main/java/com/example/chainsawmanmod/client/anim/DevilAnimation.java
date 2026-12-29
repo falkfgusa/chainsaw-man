@@ -19,6 +19,7 @@ public class DevilAnimation implements IAnimation {
     private int spinTicks;
     private int chain;
     private boolean flight;
+    private boolean barrage;
     private float partial;
 
     public DevilAnimation(AbstractClientPlayer player) {
@@ -63,6 +64,10 @@ public class DevilAnimation implements IAnimation {
         }
     }
 
+    public void barrage(boolean active) {
+        barrage = active;
+    }
+
     public boolean slashRight() {
         return slashRight;
     }
@@ -81,7 +86,7 @@ public class DevilAnimation implements IAnimation {
 
     @Override
     public boolean isActive() {
-        return slash > 0 || vortex || chain > 0 || flight;
+        return slash > 0 || vortex || chain > 0 || flight || barrage;
     }
 
     @Override
@@ -103,6 +108,16 @@ public class DevilAnimation implements IAnimation {
                 case "rightLeg" -> blend(original, 0.2F, 0F, 0.15F, weight);
                 case "leftLeg" -> blend(original, -0.2F, 0F, -0.15F, weight);
                 case "head" -> blend(original, -0.2F, 0F, 0F, weight);
+                default -> original;
+            };
+        }
+        if (barrage) {
+            float shake = Mth.sin((player.tickCount + partial) * 2.5F) * 0.08F;
+            return switch (part) {
+                case "rightArm" -> new Vec3f(-0.5F + shake, 0F, 1.4F);
+                case "leftArm" -> new Vec3f(-0.5F - shake, 0F, -1.4F);
+                case "rightLeg" -> new Vec3f(0.15F, 0F, 0.15F);
+                case "leftLeg" -> new Vec3f(-0.1F, 0F, -0.15F);
                 default -> original;
             };
         }

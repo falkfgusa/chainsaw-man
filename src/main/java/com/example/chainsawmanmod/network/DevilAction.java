@@ -8,5 +8,6 @@ public enum DevilAction {
     CONTRACT_SLOT_2,
     OPEN_CONTRACTS,
     SLASH,
-    DASH_STOP
+    DASH_STOP,
+    SHOOT
 }

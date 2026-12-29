@@ -10,9 +10,9 @@ public enum HybridType {
         return name().toLowerCase(Locale.ROOT);
     }
 
-    /** Есть ли у класса боевая форма (арбалет пока без неё). */
+    /** Есть ли у класса боевая форма. */
     public boolean hasForm() {
-        return this == CHAINSAW || this == BOMB;
+        return this != NONE;
     }
 
     public static HybridType byId(String id) {

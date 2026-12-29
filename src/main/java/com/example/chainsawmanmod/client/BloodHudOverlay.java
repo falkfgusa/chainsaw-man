@@ -36,7 +36,8 @@ public final class BloodHudOverlay {
         graphics.fill(x + 1, y + 1, x + 1 + filled, y + 3, 0xFFE0303A);
 
         String mode = "hud." + ChainsawManMod.MOD_ID + (!data.isTransformed() ? ".human"
-                : data.getHybridType() == HybridType.BOMB ? ".bomb" : ".devil");
+                : data.getHybridType() == HybridType.BOMB ? ".bomb"
+                : data.getHybridType() == HybridType.CROSSBOW ? ".crossbow" : ".devil");
         graphics.drawString(mc.font, Component.translatable(mode), x, y - 20,
                 data.isTransformed() ? 0xFFFF4040 : 0xFFDDDDDD);
         graphics.drawString(mc.font, data.getBlood() + "/" + data.getMaxBlood(), x, y - 10, 0xFFFFFFFF);

@@ -96,9 +96,12 @@
   "hybrid.chainsawmanmod.crossbow": "Арбалет",
   "hud.chainsawmanmod.bomb": "Бомба",
   "message.chainsawmanmod.transformed_bomb": "Форма бомбы активирована",
-  "message.chainsawmanmod.form_unavailable": "У этого гибрида пока нет боевой формы",
   "message.chainsawmanmod.already_hybrid": "Вы уже гибрид",
   "message.chainsawmanmod.pin_condition": "Выдерните чеку с Shift или при ХП не выше 6",
   "message.chainsawmanmod.became_bomb": "Вы стали Взрывным гибридом!",
-  "message.chainsawmanmod.became_crossbow": "Вы стали Арбалетным гибридом!"
+  "message.chainsawmanmod.became_crossbow": "Вы стали Арбалетным гибридом!",
+  "hud.chainsawmanmod.crossbow": "Арбалет",
+  "message.chainsawmanmod.transformed_crossbow": "Форма арбалета активирована",
+  "death.attack.chainsawmanmod.bolt": "%1$s пронзён болтом игрока %2$s",
+  "message.chainsawmanmod.form_unavailable": "Нет боевой формы"
 }

@@ -38,6 +38,8 @@ public final class ClientPacketHandler {
             case CHAIN_STOP -> animation.chain(false);
             case FLIGHT_START -> animation.flight(true);
             case FLIGHT_STOP -> animation.flight(false);
+            case BARRAGE_START -> animation.barrage(true);
+            case BARRAGE_STOP -> animation.barrage(false);
         }
     }
 

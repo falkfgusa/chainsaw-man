@@ -96,9 +96,12 @@
   "hybrid.chainsawmanmod.crossbow": "Crossbow",
   "hud.chainsawmanmod.bomb": "Bomb",
   "message.chainsawmanmod.transformed_bomb": "Bomb form activated",
-  "message.chainsawmanmod.form_unavailable": "This hybrid has no combat form yet",
   "message.chainsawmanmod.already_hybrid": "You are already a hybrid",
   "message.chainsawmanmod.pin_condition": "Pull the pin while sneaking or at 6 HP or less",
   "message.chainsawmanmod.became_bomb": "You are now the Bomb Hybrid!",
-  "message.chainsawmanmod.became_crossbow": "You are now the Crossbow Hybrid!"
+  "message.chainsawmanmod.became_crossbow": "You are now the Crossbow Hybrid!",
+  "hud.chainsawmanmod.crossbow": "Crossbow",
+  "message.chainsawmanmod.transformed_crossbow": "Crossbow form activated",
+  "death.attack.chainsawmanmod.bolt": "%1$s was pierced by %2$s’s bolt",
+  "message.chainsawmanmod.form_unavailable": "No combat form"
 }

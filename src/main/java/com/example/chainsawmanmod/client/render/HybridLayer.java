@@ -63,6 +63,19 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
     private static final ModelPart[] LEFT_WIDE = createGauntlet(-1F, 4F, false);
     private static final ModelPart[] LEFT_SLIM = createGauntlet(-1F, 3F, false);
 
+    // Форма арбалета: направляющие и болты на голове
+    private static final ModelPart HEAD_RAILS = bake(new float[][]{
+            {-5.2F, -7F, -8F, 1.2F, 1.6F, 12F}, {4F, -7F, -8F, 1.2F, 1.6F, 12F},
+            {-7F, -9F, -5F, 14F, 1.2F, 1.2F}, {-8F, -9F, -4F, 1.2F, 1.2F, 2F},
+            {6.8F, -9F, -4F, 1.2F, 1.2F, 2F}, {-1F, -9.4F, -5F, 2F, 1.2F, 6F}});
+    private static final ModelPart HEAD_BOLTS = bake(new float[][]{
+            {-4.9F, -6.5F, -11F, 0.6F, 0.6F, 3F}, {4.3F, -6.5F, -11F, 0.6F, 0.6F, 3F},
+            {-0.3F, -9.2F, -8F, 0.6F, 0.6F, 3F}});
+    private static final ModelPart[] CB_RIGHT_WIDE = createCrossbow(-3F, true);
+    private static final ModelPart[] CB_RIGHT_SLIM = createCrossbow(-2F, true);
+    private static final ModelPart[] CB_LEFT_WIDE = createCrossbow(3F, false);
+    private static final ModelPart[] CB_LEFT_SLIM = createCrossbow(2F, false);
+
     public HybridLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
     }
@@ -95,6 +108,12 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                 default -> {
                 }
             }
+        } else if (data.getHybridType() == HybridType.CROSSBOW) {
+            draw(pose, out, light, model.head, HEAD_RAILS, 0x25242B);
+            draw(pose, out, light, model.head, HEAD_BOLTS, 0xC4C9D0);
+            boolean slim = "slim".equals(player.getModelName());
+            gauntlet(pose, out, light, model.rightArm, slim ? CB_RIGHT_SLIM : CB_RIGHT_WIDE, 0x25242B, 0x4A4552, 0xC4C9D0);
+            gauntlet(pose, out, light, model.leftArm, slim ? CB_LEFT_SLIM : CB_LEFT_WIDE, 0x25242B, 0x4A4552, 0xC4C9D0);
         } else if (data.getHybridType() == HybridType.BOMB) {
             draw(pose, out, light, model.head, HELMET, 0x2B2E34);
             draw(pose, out, light, model.head, BANDS, 0x6D737C);
@@ -102,8 +121,8 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
             boolean flicker = (player.tickCount / 3) % 2 == 0;
             draw(pose, out, FULL_BRIGHT, model.head, SPARK, flicker ? 0xFFB020 : 0xFF5A10);
             boolean slim = "slim".equals(player.getModelName());
-            gauntlet(pose, out, light, model.rightArm, slim ? RIGHT_SLIM : RIGHT_WIDE);
-            gauntlet(pose, out, light, model.leftArm, slim ? LEFT_SLIM : LEFT_WIDE);
+            gauntlet(pose, out, light, model.rightArm, slim ? RIGHT_SLIM : RIGHT_WIDE, 0x2B2E34, 0x6D737C, 0xA8321E);
+            gauntlet(pose, out, light, model.leftArm, slim ? LEFT_SLIM : LEFT_WIDE, 0x2B2E34, 0x6D737C, 0xA8321E);
         }
     }
 
@@ -120,10 +139,26 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                         {side, 4.6F, 0.8F, 1F, 3.8F, 1F}})};
     }
 
-    private static void gauntlet(PoseStack pose, VertexConsumer out, int light, ModelPart arm, ModelPart[] parts) {
-        draw(pose, out, light, arm, parts[0], 0x2B2E34);
-        draw(pose, out, light, arm, parts[1], 0x6D737C);
-        draw(pose, out, light, arm, parts[2], 0xA8321E);
+    private static void gauntlet(PoseStack pose, VertexConsumer out, int light, ModelPart arm, ModelPart[] parts,
+                                 int base, int trim, int accent) {
+        draw(pose, out, light, arm, parts[0], base);
+        draw(pose, out, light, arm, parts[1], trim);
+        draw(pose, out, light, arm, parts[2], accent);
+    }
+
+    /** edge: наружная грань руки. Направляющая, плечи арбалета и болты вдоль предплечья. */
+    private static ModelPart[] createCrossbow(float edge, boolean right) {
+        float out = right ? -1F : 1F;
+        float rail = right ? edge - 1.4F : edge;
+        return new ModelPart[]{
+                bake(new float[][]{{rail, 1F, -1F, 1.4F, 12F, 2F}}),
+                bake(new float[][]{
+                        {rail + out * 0.3F, 9F, -5F, 0.8F, 1.2F, 10F},
+                        {rail + out * 0.3F, 7.5F, -6F, 0.8F, 1.5F, 1.2F},
+                        {rail + out * 0.3F, 7.5F, 4.8F, 0.8F, 1.5F, 1.2F}}),
+                bake(new float[][]{
+                        {rail + out * 1F, 4F, -0.3F, 0.6F, 11F, 0.6F},
+                        {rail + out * 1F, 13F, -0.8F, 0.6F, 1F, 1.6F}})};
     }
 
     private static void draw(PoseStack pose, VertexConsumer out, int light, ModelPart anchor,

@@ -13,6 +13,7 @@ public final class HybridHandler {
     public static void change(ServerPlayer player, PlayerDevilData data, HybridType type) {
         AbilityHandler.stopVortex(player);
         BombHandler.stopFlight(player);
+        CrossbowHandler.stopBarrage(player);
         data.setHybridType(type);
         if (type != HybridType.NONE) {
             data.setBlood(data.getMaxBlood());
