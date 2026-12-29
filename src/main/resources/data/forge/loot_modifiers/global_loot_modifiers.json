@@ -1,6 +1,10 @@
 {
   "replace": false,
   "entries": [
-    "chainsawmanmod:master_hunter"
+    "chainsawmanmod:master_hunter",
+    "chainsawmanmod:grenade_pin_chests",
+    "chainsawmanmod:grenade_pin_creeper",
+    "chainsawmanmod:ancient_bolt_chests",
+    "chainsawmanmod:ancient_bolt_city"
   ]
 }

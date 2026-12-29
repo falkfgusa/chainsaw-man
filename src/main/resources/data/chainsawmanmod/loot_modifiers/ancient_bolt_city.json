@@ -1,0 +1,9 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:ancient_bolt",
+  "chance": 0.12,
+  "tables": [
+    "minecraft:chests/ancient_city"
+  ]
+}

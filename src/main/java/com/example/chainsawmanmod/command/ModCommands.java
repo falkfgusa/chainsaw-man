@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.command;
 
+import com.example.chainsawmanmod.capability.HybridType;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -42,13 +44,18 @@ public final class ModCommands {
                                     BoolArgumentType.getBool(ctx, "value"))))));
         }
 
+        LiteralArgumentBuilder<CommandSourceStack> hybrid = Commands.literal("hybrid");
+        for (HybridType type : HybridType.values()) {
+            hybrid.then(Commands.literal(type.id())
+                    .executes(ctx -> update(ctx, data -> data.setHybridType(type))));
+        }
+        hybrid.then(Commands.literal("true").executes(ctx -> update(ctx, data -> data.setHybrid(true))));
+        hybrid.then(Commands.literal("false").executes(ctx -> update(ctx, data -> data.setHybrid(false))));
+
         event.getDispatcher().register(Commands.literal("chainsawman")
                 .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("status").executes(ctx -> update(ctx, data -> {})))
-                .then(Commands.literal("hybrid")
-                        .then(Commands.argument("value", BoolArgumentType.bool())
-                                .executes(ctx -> update(ctx, data ->
-                                        data.setHybrid(BoolArgumentType.getBool(ctx, "value"))))))
+                .then(hybrid)
                 .then(Commands.literal("blood")
                         .then(Commands.argument("amount", IntegerArgumentType.integer(0, 250))
                                 .executes(ctx -> update(ctx, data ->
@@ -71,7 +78,7 @@ public final class ModCommands {
         }
         String prefix = "command." + ChainsawManMod.MOD_ID + ".";
         return Component.translatable(prefix + "status",
-                Component.translatable(prefix + (data.isHybrid() ? "yes" : "no")),
+                Component.translatable("hybrid." + ChainsawManMod.MOD_ID + "." + data.getHybridType().id()),
                 Component.translatable(prefix + (data.isTransformed() ? "yes" : "no")),
                 data.getBlood(), contracts);
     }

@@ -36,6 +36,8 @@ public final class ClientPacketHandler {
             case VORTEX_STOP -> animation.vortex(false);
             case CHAIN_START -> animation.chain(true);
             case CHAIN_STOP -> animation.chain(false);
+            case FLIGHT_START -> animation.flight(true);
+            case FLIGHT_STOP -> animation.flight(false);
         }
     }
 

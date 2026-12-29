@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.capability.HybridType;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -59,7 +61,7 @@ public final class CombatHandler {
     /** В форме, либо посреди вихря. */
     private static boolean isDevilAttacker(Player player) {
         return AbilityHandler.isSpinning(player) || player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .map(PlayerDevilData::isTransformed).orElse(false);
+                .map(d -> d.isTransformedAs(HybridType.CHAINSAW)).orElse(false);
     }
 
     private static boolean bloodless(LivingEntity entity) {
@@ -89,7 +91,9 @@ public final class CombatHandler {
 
     /** ЛКМ мимо существ (приходит пакетом SLASH). */
     static void slash(ServerPlayer player) {
-        if (isDevilAttacker(player)) {
+        if (BombHandler.isBomb(player)) {
+            BombHandler.punch(player, null);
+        } else if (isDevilAttacker(player)) {
             sweep(player, null);
         }
     }
@@ -140,6 +144,11 @@ public final class CombatHandler {
             player.level().playSound(null, victim.getX(), victim.getY(), victim.getZ(),
                     SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 0.6F);
         }
+        orb(player, victim);
+    }
+
+    /** Сфера крови за попадание, не чаще раза в ORB_COOLDOWN на цель. */
+    static void orb(ServerPlayer player, LivingEntity victim) {
         long now = victim.level().getGameTime();
         if (BloodRules.usesBlood(player) && !bloodless(victim)
                 && now - victim.getPersistentData().getLong(ORB_TAG) >= ORB_COOLDOWN) {

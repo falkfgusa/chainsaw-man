@@ -86,5 +86,19 @@
   "item.chainsawmanmod.bureau_leggings": "Брюки Униформы Бюро",
   "item.chainsawmanmod.bureau_boots": "Ботинки Униформы Бюро",
   "item.chainsawmanmod.master_hunter_spawn_egg": "Яйцо призыва Мастера-Охотника",
-  "entity.chainsawmanmod.master_hunter": "Мастер-Охотник"
+  "entity.chainsawmanmod.master_hunter": "Мастер-Охотник",
+  "item.chainsawmanmod.grenade_pin": "Чека от гранаты",
+  "item.chainsawmanmod.ancient_bolt": "Древний болт",
+  "item.chainsawmanmod.blood_purification": "Очищение крови",
+  "hybrid.chainsawmanmod.none": "нет",
+  "hybrid.chainsawmanmod.chainsaw": "Бензопила",
+  "hybrid.chainsawmanmod.bomb": "Бомба",
+  "hybrid.chainsawmanmod.crossbow": "Арбалет",
+  "hud.chainsawmanmod.bomb": "Бомба",
+  "message.chainsawmanmod.transformed_bomb": "Форма бомбы активирована",
+  "message.chainsawmanmod.form_unavailable": "У этого гибрида пока нет боевой формы",
+  "message.chainsawmanmod.already_hybrid": "Вы уже гибрид",
+  "message.chainsawmanmod.pin_condition": "Выдерните чеку с Shift или при ХП не выше 6",
+  "message.chainsawmanmod.became_bomb": "Вы стали Взрывным гибридом!",
+  "message.chainsawmanmod.became_crossbow": "Вы стали Арбалетным гибридом!"
 }

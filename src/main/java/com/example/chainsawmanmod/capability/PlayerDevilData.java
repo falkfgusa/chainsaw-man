@@ -18,7 +18,7 @@ public class PlayerDevilData {
     public static final int CONTRACT_SLOTS = 2;
     public static final int RECOIL_TICKS = 900; // 45 секунд
 
-    private boolean hybrid;
+    private HybridType hybridType = HybridType.NONE;
     private boolean transformed;
     private int blood = MAX_BLOOD;
     private int maxBlood = MAX_BLOOD;
@@ -39,13 +39,27 @@ public class PlayerDevilData {
     private final EnumMap<DevilContract, Integer> cooldowns = new EnumMap<>(DevilContract.class);
 
     public boolean isHybrid() {
-        return hybrid;
+        return hybridType != HybridType.NONE;
     }
 
-    public void setHybrid(boolean value) {
-        hybrid = value;
-        if (!value) {
+    public HybridType getHybridType() {
+        return hybridType;
+    }
+
+    /** Смена класса всегда возвращает в человеческий облик. */
+    public void setHybridType(HybridType type) {
+        if (hybridType != type) {
+            hybridType = type;
             transformed = false;
+        }
+    }
+
+    /** Совместимость: true делает человека Бензопилой, false снимает любой класс. */
+    public void setHybrid(boolean value) {
+        if (!value) {
+            setHybridType(HybridType.NONE);
+        } else if (!isHybrid()) {
+            setHybridType(HybridType.CHAINSAW);
         }
     }
 
@@ -53,8 +67,12 @@ public class PlayerDevilData {
         return transformed;
     }
 
+    public boolean isTransformedAs(HybridType type) {
+        return transformed && hybridType == type;
+    }
+
     public void setTransformed(boolean value) {
-        transformed = value && hybrid && blood > 0;
+        transformed = value && hybridType.hasForm() && blood > 0;
     }
 
     public int getBlood() { return blood; }
@@ -97,7 +115,7 @@ public class PlayerDevilData {
 
     /** Можно ли положить контракт в слот (прежнее содержимое этого слота заменяется). */
     public boolean canEquip(int slot, DevilContract contract) {
-        if (hybrid) {
+        if (isHybrid()) {
             return false;
         }
         DevilContract other = contractIn(1 - slot);
@@ -158,7 +176,7 @@ public class PlayerDevilData {
 
     public CompoundTag serializeNBT() {
         CompoundTag tag = new CompoundTag();
-        tag.putBoolean("hybrid", hybrid);
+        tag.putString("hybridType", hybridType.id());
         tag.putBoolean("transformed", transformed);
         tag.putInt("blood", blood);
         tag.putInt("maxBlood", maxBlood);
@@ -172,10 +190,12 @@ public class PlayerDevilData {
     }
 
     public void deserializeNBT(CompoundTag tag) {
-        hybrid = tag.getBoolean("hybrid");
+        // Старые миры хранили только флаг "hybrid"
+        hybridType = tag.contains("hybridType") ? HybridType.byId(tag.getString("hybridType"))
+                : tag.getBoolean("hybrid") ? HybridType.CHAINSAW : HybridType.NONE;
         maxBlood = tag.contains("maxBlood") ? Math.max(MAX_BLOOD, tag.getInt("maxBlood")) : MAX_BLOOD;
         blood = tag.contains("blood") ? Mth.clamp(tag.getInt("blood"), 0, maxBlood) : MAX_BLOOD;
-        transformed = tag.getBoolean("transformed") && hybrid && blood > 0;
+        transformed = tag.getBoolean("transformed") && hybridType.hasForm() && blood > 0;
         for (int i = 0; i < CONTRACT_SLOTS; i++) {
             slots.setStackInSlot(i, ItemStack.EMPTY);
         }

@@ -1,0 +1,13 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:grenade_pin",
+  "chance": 0.08,
+  "tables": [
+    "minecraft:chests/nether_bridge",
+    "minecraft:chests/bastion_treasure",
+    "minecraft:chests/bastion_other",
+    "minecraft:chests/bastion_bridge",
+    "minecraft:chests/bastion_hoglin_stable"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:grenade_pin",
+  "chance": 0.05,
+  "tables": [
+    "minecraft:entities/creeper"
+  ]
+}

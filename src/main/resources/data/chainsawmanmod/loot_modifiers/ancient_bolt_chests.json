@@ -1,0 +1,10 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:ancient_bolt",
+  "chance": 0.1,
+  "tables": [
+    "minecraft:chests/woodland_mansion",
+    "minecraft:chests/pillager_outpost"
+  ]
+}

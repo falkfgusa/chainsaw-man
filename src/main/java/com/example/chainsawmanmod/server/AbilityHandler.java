@@ -289,7 +289,7 @@ public final class AbilityHandler {
         }
     }
 
-    private static void protectFall(ServerPlayer player) {
+    static void protectFall(ServerPlayer player) {
         player.fallDistance = 0;
         player.getPersistentData().putLong(SAFE_FALL_TAG, player.level().getGameTime() + SAFE_FALL_TICKS);
     }

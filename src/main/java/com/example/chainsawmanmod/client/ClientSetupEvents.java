@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.client.render.HybridLayer;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.client.render.BloodOrbRenderer;
 import com.example.chainsawmanmod.client.render.ChainsawLayer;
@@ -57,6 +59,7 @@ public final class ClientSetupEvents {
             PlayerRenderer renderer = event.getSkin(skin);
             if (renderer != null) {
                 renderer.addLayer(new ChainsawLayer(renderer));
+                renderer.addLayer(new HybridLayer(renderer));
             }
         }
     }

@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.capability.HybridType;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
@@ -30,7 +32,7 @@ public final class FirstPersonEvents {
             return;
         }
         boolean active = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .map(PlayerDevilData::isTransformed).orElse(false);
+                .map(d -> d.isTransformedAs(HybridType.CHAINSAW)).orElse(false);
         if (!active) {
             return;
         }

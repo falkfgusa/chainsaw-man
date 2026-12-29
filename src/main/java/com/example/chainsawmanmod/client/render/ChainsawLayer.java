@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client.render;
 
+import com.example.chainsawmanmod.capability.HybridType;
+
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.capability.PlayerDevilData;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -21,7 +23,7 @@ public class ChainsawLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
                        float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
                        float netHeadYaw, float headPitch) {
         boolean active = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .map(PlayerDevilData::isTransformed).orElse(false);
+                .map(d -> d.isTransformedAs(HybridType.CHAINSAW)).orElse(false);
         if (!active || player.isInvisible()) {
             return;
         }

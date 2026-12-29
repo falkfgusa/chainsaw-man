@@ -86,5 +86,19 @@
   "item.chainsawmanmod.bureau_leggings": "Bureau Uniform Trousers",
   "item.chainsawmanmod.bureau_boots": "Bureau Uniform Boots",
   "item.chainsawmanmod.master_hunter_spawn_egg": "Master Hunter Spawn Egg",
-  "entity.chainsawmanmod.master_hunter": "Master Hunter"
+  "entity.chainsawmanmod.master_hunter": "Master Hunter",
+  "item.chainsawmanmod.grenade_pin": "Grenade Pin",
+  "item.chainsawmanmod.ancient_bolt": "Ancient Bolt",
+  "item.chainsawmanmod.blood_purification": "Blood Purification",
+  "hybrid.chainsawmanmod.none": "none",
+  "hybrid.chainsawmanmod.chainsaw": "Chainsaw",
+  "hybrid.chainsawmanmod.bomb": "Bomb",
+  "hybrid.chainsawmanmod.crossbow": "Crossbow",
+  "hud.chainsawmanmod.bomb": "Bomb",
+  "message.chainsawmanmod.transformed_bomb": "Bomb form activated",
+  "message.chainsawmanmod.form_unavailable": "This hybrid has no combat form yet",
+  "message.chainsawmanmod.already_hybrid": "You are already a hybrid",
+  "message.chainsawmanmod.pin_condition": "Pull the pin while sneaking or at 6 HP or less",
+  "message.chainsawmanmod.became_bomb": "You are now the Bomb Hybrid!",
+  "message.chainsawmanmod.became_crossbow": "You are now the Crossbow Hybrid!"
 }

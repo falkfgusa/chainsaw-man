@@ -1,5 +1,9 @@
 package com.example.chainsawmanmod.registry;
 
+import com.example.chainsawmanmod.capability.HybridType;
+import com.example.chainsawmanmod.item.HybridTriggerItem;
+import com.example.chainsawmanmod.item.BloodPurificationItem;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.item.BloodPackItem;
@@ -60,6 +64,13 @@ public final class ModItems {
     public static final RegistryObject<Item> BUREAU_BOOTS = ITEMS.register("bureau_boots", () -> new BureauArmorItem(BUREAU, ArmorItem.Type.BOOTS, new Item.Properties()));
 
     public static final RegistryObject<Item> MASTER_HUNTER_EGG = ITEMS.register("master_hunter_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.MASTER_HUNTER, 0x242326, 0xA6A6A6, new Item.Properties()));
+
+    public static final RegistryObject<Item> GRENADE_PIN = ITEMS.register("grenade_pin",
+            () -> new HybridTriggerItem(HybridType.BOMB, true, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> ANCIENT_BOLT = ITEMS.register("ancient_bolt",
+            () -> new HybridTriggerItem(HybridType.CROSSBOW, false, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BLOOD_PURIFICATION = ITEMS.register("blood_purification",
+            () -> new BloodPurificationItem(new Item.Properties().stacksTo(1)));
 
     public static final TagKey<Item> RAW_MEAT =
             ItemTags.create(new ResourceLocation(ChainsawManMod.MOD_ID, "raw_meat"));

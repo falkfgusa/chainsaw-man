@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.capability.HybridType;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.BloodRules;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -33,7 +35,8 @@ public final class BloodHudOverlay {
         graphics.fill(x + 1, y + 1, x + 1 + filled, y + 7, 0xFFB00012);
         graphics.fill(x + 1, y + 1, x + 1 + filled, y + 3, 0xFFE0303A);
 
-        String mode = "hud." + ChainsawManMod.MOD_ID + (data.isTransformed() ? ".devil" : ".human");
+        String mode = "hud." + ChainsawManMod.MOD_ID + (!data.isTransformed() ? ".human"
+                : data.getHybridType() == HybridType.BOMB ? ".bomb" : ".devil");
         graphics.drawString(mc.font, Component.translatable(mode), x, y - 20,
                 data.isTransformed() ? 0xFFFF4040 : 0xFFDDDDDD);
         graphics.drawString(mc.font, data.getBlood() + "/" + data.getMaxBlood(), x, y - 10, 0xFFFFFFFF);

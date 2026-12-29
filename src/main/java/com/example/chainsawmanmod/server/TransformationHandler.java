@@ -1,5 +1,9 @@
 package com.example.chainsawmanmod.server;
 
+import com.example.chainsawmanmod.capability.HybridType;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+
 import com.example.chainsawmanmod.advancement.ModAdvancements;
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -53,6 +57,10 @@ public final class TransformationHandler {
         if (now >= last && now - last < TOGGLE_COOLDOWN) {
             return;
         }
+        if (!data.getHybridType().hasForm()) {
+            message(player, "form_unavailable");
+            return;
+        }
         if (!data.isTransformed() && data.getBlood() == 0) {
             message(player, "no_blood");
             return;
@@ -65,8 +73,17 @@ public final class TransformationHandler {
             if (player.getHealth() > 2.0F) {
                 player.hurt(player.damageSources().generic(), 2.0F);
             }
-            play(player, ModSounds.STARTER_PULL.get(), 1.0F, 0.8F);
-            particles(player, 40);
+            if (data.getHybridType() == HybridType.BOMB) {
+                // Только частицы и звук: ни урона, ни разрушений
+                player.serverLevel().sendParticles(ParticleTypes.EXPLOSION,
+                        player.getX(), player.getY() + 1.2, player.getZ(), 6, 0.6, 0.6, 0.6, 0);
+                player.serverLevel().sendParticles(ParticleTypes.FLAME,
+                        player.getX(), player.getY() + 1.2, player.getZ(), 50, 0.3, 0.6, 0.3, 0.1);
+                play(player, SoundEvents.GENERIC_EXPLODE, 1.0F, 1.0F);
+            } else {
+                play(player, ModSounds.STARTER_PULL.get(), 1.0F, 0.8F);
+                particles(player, 40);
+            }
         }
         data.setTransformed(transform);
         if (data.isTransformed()) {
@@ -74,7 +91,8 @@ public final class TransformationHandler {
         }
         updateModifiers(player, transform);
         ModNetwork.sync(player);
-        message(player, transform ? "transformed" : "reverted");
+        message(player, !transform ? "reverted"
+                : data.getHybridType() == HybridType.BOMB ? "transformed_bomb" : "transformed");
     }
 
     @SubscribeEvent
@@ -114,15 +132,17 @@ public final class TransformationHandler {
             player.addEffect(new MobEffectInstance(MobEffects.JUMP, 30, 1, false, false, false));
         }
 
-        long sinceToggle = player.level().getGameTime() - player.getPersistentData().getLong(TOGGLE_TAG);
-        if (sinceToggle == 8) {
-            play(player, ModSounds.ENGINE_REV.get(), 1.0F, 0.6F);
-        }
-        if (player.tickCount % 25 == 0) {
-            play(player, ModSounds.ENGINE_IDLE.get(), 0.25F, 0.5F);
-        }
-        if (player.tickCount % 6 == 0) {
-            particles(player, 3);
+        if (data.getHybridType() == HybridType.CHAINSAW) {
+            long sinceToggle = player.level().getGameTime() - player.getPersistentData().getLong(TOGGLE_TAG);
+            if (sinceToggle == 8) {
+                play(player, ModSounds.ENGINE_REV.get(), 1.0F, 0.6F);
+            }
+            if (player.tickCount % 25 == 0) {
+                play(player, ModSounds.ENGINE_IDLE.get(), 0.25F, 0.5F);
+            }
+            if (player.tickCount % 6 == 0) {
+                particles(player, 3);
+            }
         }
         if (player.tickCount % DRAIN_INTERVAL == 0) {
             data.setBlood(data.getBlood() - 1); // при нуле форма отключается сама

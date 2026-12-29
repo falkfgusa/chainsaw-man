@@ -18,6 +18,7 @@ public class DevilAnimation implements IAnimation {
     private boolean vortex;
     private int spinTicks;
     private int chain;
+    private boolean flight;
     private float partial;
 
     public DevilAnimation(AbstractClientPlayer player) {
@@ -54,6 +55,14 @@ public class DevilAnimation implements IAnimation {
         chain = active ? 40 : 0;
     }
 
+    public void flight(boolean active) {
+        flight = active;
+        if (active) {
+            slash = 0;
+            chain = 0;
+        }
+    }
+
     public boolean slashRight() {
         return slashRight;
     }
@@ -72,7 +81,7 @@ public class DevilAnimation implements IAnimation {
 
     @Override
     public boolean isActive() {
-        return slash > 0 || vortex || chain > 0;
+        return slash > 0 || vortex || chain > 0 || flight;
     }
 
     @Override
@@ -94,6 +103,18 @@ public class DevilAnimation implements IAnimation {
                 case "rightLeg" -> blend(original, 0.2F, 0F, 0.15F, weight);
                 case "leftLeg" -> blend(original, -0.2F, 0F, -0.15F, weight);
                 case "head" -> blend(original, -0.2F, 0F, 0F, weight);
+                default -> original;
+            };
+        }
+        if (flight) {
+            // Наклон по взгляду: горизонтально летим почти лёжа
+            float lean = -Mth.clamp(1.2F + player.getViewXRot(partial) * Mth.DEG_TO_RAD, 0.2F, 2.0F);
+            return switch (part) {
+                case "body" -> new Vec3f(lean, 0F, 0F);
+                case "head" -> new Vec3f(-0.9F, original.getY(), 0F);
+                case "rightArm" -> new Vec3f(0.5F, 0F, 0.2F);
+                case "leftArm" -> new Vec3f(0.5F, 0F, -0.2F);
+                case "rightLeg", "leftLeg" -> new Vec3f(0.15F, 0F, 0F);
                 default -> original;
             };
         }
