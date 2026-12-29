@@ -20,7 +20,29 @@ public class BureauArmorEvents {
  if(speed!=null){speed.removeModifier(SPEED); if(hunter)speed.addTransientModifier(new AttributeModifier(SPEED,"Hunter speed",set?.30:.25,AttributeModifier.Operation.MULTIPLY_TOTAL)); else if(set&&!hybrid)speed.addTransientModifier(new AttributeModifier(SPEED,"Bureau speed",.15,AttributeModifier.Operation.MULTIPLY_TOTAL));}
  if(attackSpeed!=null){attackSpeed.removeModifier(ATTACK_SPEED); if(hunter)attackSpeed.addTransientModifier(new AttributeModifier(ATTACK_SPEED,"Hunter attack speed",.20,AttributeModifier.Operation.MULTIPLY_TOTAL));}
  if(hp!=null){hp.removeModifier(HEALTH); if(set&&hunter)hp.addTransientModifier(new AttributeModifier(HEALTH,"Bureau hunter heart",2,AttributeModifier.Operation.ADDITION));}
- if(attack!=null){attack.removeModifier(DAMAGE); if(hunter)attack.addTransientModifier(new AttributeModifier(DAMAGE,"Hunter damage",p.getMainHandItem().is(ModItems.HUNTER_KNIFE.get())?8:4,AttributeModifier.Operation.ADDITION)); if(set&&hunter)attack.addTransientModifier(new AttributeModifier(UUID.fromString("afaf4a10-1100-4a10-9000-000000000006"),"Bureau hunter power",.10,AttributeModifier.Operation.MULTIPLY_TOTAL));}
+ if (attack != null) {
+    UUID hunterPowerUuid = UUID.fromString("afaf4a10-1100-4a10-9000-000000000006");
+    attack.removeModifier(DAMAGE);
+    attack.removeModifier(hunterPowerUuid);
+
+    if (hunter) {
+        attack.addTransientModifier(new AttributeModifier(
+            DAMAGE,
+            "Hunter damage",
+            p.getMainHandItem().is(ModItems.HUNTER_KNIFE.get()) ? 8 : 4,
+            AttributeModifier.Operation.ADDITION
+        ));
+    }
+    if (set && hunter) {
+        attack.addTransientModifier(new AttributeModifier(
+            hunterPowerUuid,
+            "Bureau hunter power",
+            0.10,
+            AttributeModifier.Operation.MULTIPLY_TOTAL
+        ));
+    }
+}
+
  if(set&&hunter&&p.tickCount%20==0)p.heal(.1F);
  }
  @SubscribeEvent public static void hurt(LivingHurtEvent e){if(e.getEntity() instanceof Player p&&full(p)){boolean special=p.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).map(d->d.hasContract(DevilContract.MASTER_HUNTER)).orElse(false); boolean hybrid=p.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).map(PlayerDevilData::isHybrid).orElse(false); if(!special&&!hybrid)e.setAmount(e.getAmount()*.9F);}}
