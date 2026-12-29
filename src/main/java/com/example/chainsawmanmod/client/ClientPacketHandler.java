@@ -46,6 +46,8 @@ public final class ClientPacketHandler {
             case VOLLEY_START -> animation.blades(6);
             case VOLLEY_SHOT -> animation.blades(animation.blades() - 1);
             case VOLLEY_STOP -> animation.blades(0);
+            case BLITZ -> animation.lunge(12);
+            case IAIDO -> animation.iaido();
         }
     }
 

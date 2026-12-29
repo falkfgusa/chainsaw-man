@@ -13,7 +13,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class ModNetwork {
-    private static final String VERSION = "9";
+    private static final String VERSION = "10";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ChainsawManMod.MOD_ID, "main"),
@@ -29,6 +29,9 @@ public final class ModNetwork {
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(id++, SyncDevilDataPacket.class,
                 SyncDevilDataPacket::encode, SyncDevilDataPacket::decode, SyncDevilDataPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(id++, AbilityHudPacket.class,
+                AbilityHudPacket::encode, AbilityHudPacket::decode, AbilityHudPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(id++, EffectPacket.class,
                 EffectPacket::encode, EffectPacket::decode, EffectPacket::handle,

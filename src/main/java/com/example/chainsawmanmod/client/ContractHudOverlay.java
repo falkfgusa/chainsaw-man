@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.capability.HybridType;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.DevilContract;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -22,6 +24,15 @@ public final class ContractHudOverlay {
             return;
         }
         mc.player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).ifPresent(data -> {
+            if (data.isHybrid()) {
+                int left = width / 2 - 91 - 74;
+                String type = data.getHybridType().id();
+                ability(graphics, mc, type + "_v", ModKeyMappings.DASH, left, height - 20,
+                        ClientAbilityState.vTicks(), data.getHybridType() == HybridType.CHAINSAW ? 60 : data.getHybridType() == HybridType.KATANA ? 20 : 10, -1);
+                ability(graphics, mc, type + "_g", ModKeyMappings.GRAPPLE, left + 22, height - 20,
+                        ClientAbilityState.gTicks(), gCooldown(data.getHybridType()), ClientAbilityState.charges());
+                return;
+            }
             if (data.contractIn(0) == null && data.contractIn(1) == null) {
                 return;
             }
@@ -55,6 +66,37 @@ public final class ContractHudOverlay {
     };
 
     private ContractHudOverlay() {
+    }
+
+    private static int gCooldown(HybridType type) {
+        return switch (type) {
+            case CHAINSAW -> 30;
+            case CROSSBOW -> 80;
+            case WAR -> 100;
+            default -> 60;
+        };
+    }
+
+    /** Значок способности гибрида: та же рамка, что у контрактов. */
+    private static void ability(GuiGraphics graphics, Minecraft mc, String icon, KeyMapping key, int x, int y,
+                                int left, int cooldown, int charges) {
+        graphics.fill(x - 2, y - 2, x + 18, y + 18, 0xFFB08A3C);
+        graphics.fill(x - 1, y - 1, x + 17, y + 17, 0xE0140A0C);
+        graphics.blit(new ResourceLocation(ChainsawManMod.MOD_ID, "textures/gui/ability/" + icon + ".png"),
+                x, y, 0F, 0F, 16, 16, 16, 16);
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, 200);
+        // При оставшемся заряде значок не затемняется
+        if (left > 0 && charges <= 0) {
+            int shade = Math.min(16, 16 * left / cooldown);
+            graphics.fill(x, y + 16 - shade, x + 16, y + 16, 0xB0000000);
+            graphics.drawCenteredString(mc.font, String.valueOf((left + 19) / 20), x + 8, y + 4, 0xFFFFFF);
+        }
+        if (charges >= 0) {
+            graphics.drawString(mc.font, charges + "/2", x + 1, y + 9, 0xFFE070, true);
+        }
+        graphics.drawCenteredString(mc.font, key.getTranslatedKeyMessage(), x + 8, y - 11, 0xE8D8B0);
+        graphics.pose().popPose();
     }
 
     private static void slot(GuiGraphics graphics, Minecraft mc, PlayerDevilData data, int index,

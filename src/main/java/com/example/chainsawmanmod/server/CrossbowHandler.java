@@ -1,5 +1,8 @@
 package com.example.chainsawmanmod.server;
 
+import java.util.EnumSet;
+import net.minecraft.world.entity.RelativeMovement;
+
 import net.minecraft.core.particles.SimpleParticleType;
 
 import com.example.chainsawmanmod.ChainsawManMod;
@@ -79,6 +82,18 @@ public final class CrossbowHandler {
 
         Blitz(List<LivingEntity> targets) {
             this.targets = targets;
+        }
+    }
+
+    private static final int GLIDE_TICKS = 4;
+    private static final Map<UUID, Glide> GLIDES = new HashMap<>();
+
+    private static final class Glide {
+        final List<Vec3> path;
+        int tick;
+
+        Glide(List<Vec3> path) {
+            this.path = path;
         }
     }
 
@@ -199,6 +214,7 @@ public final class CrossbowHandler {
         }
         startCooldown(player, BLITZ_TAG);
         BLITZES.put(player.getUUID(), new Blitz(new ArrayList<>(targets)));
+        ModNetwork.effect(player, EffectPacket.Type.BLITZ, -1, Vec3.ZERO);
         sound(player, SoundEvents.TRIDENT_RIPTIDE_3, 1.0F, 1.6F);
         TransformationHandler.spend(player, data, BLITZ_COST);
     }
@@ -209,6 +225,8 @@ public final class CrossbowHandler {
         Vec3 start = player.position();
         Vec3 position = start;
         Set<LivingEntity> targets = new LinkedHashSet<>();
+        List<Vec3> path = new ArrayList<>();
+        path.add(start);
         for (int i = 0; i < BLITZ_DISTANCE * 2; i++) {
             Vec3 next = position.add(step);
             if (!fits(player, next)) {
@@ -218,6 +236,7 @@ public final class CrossbowHandler {
                 }
             }
             position = next;
+            path.add(position);
             AABB box = player.getBoundingBox().move(position.subtract(start)).inflate(0.9, 0.4, 0.9);
             targets.addAll(player.level().getEntitiesOfClass(LivingEntity.class, box,
                     e -> CombatHandler.canTarget(player, e)));
@@ -227,9 +246,23 @@ public final class CrossbowHandler {
         if (position.equals(start)) {
             return null;
         }
-        player.teleportTo(position.x, position.y, position.z);
+        GLIDES.put(player.getUUID(), new Glide(path));
         AbilityHandler.protectFall(player);
         return targets;
+    }
+
+    /** Перемещает по пути рывка за несколько тиков, не трогая поворот камеры. */
+    private static void glide(ServerPlayer player, Glide glide) {
+        glide.tick++;
+        Vec3 point = glide.path.get((glide.path.size() - 1) * glide.tick / GLIDE_TICKS);
+        player.connection.teleport(point.x, point.y, point.z, player.getYRot(), player.getXRot(),
+                EnumSet.of(RelativeMovement.X_ROT, RelativeMovement.Y_ROT));
+        player.setDeltaMovement(Vec3.ZERO);
+        player.hurtMarked = true;
+        AbilityHandler.protectFall(player);
+        if (glide.tick >= GLIDE_TICKS) {
+            GLIDES.remove(player.getUUID());
+        }
     }
 
     private static boolean fits(ServerPlayer player, Vec3 position) {
@@ -261,6 +294,10 @@ public final class CrossbowHandler {
             clear(player);
             return;
         }
+        Glide moving = GLIDES.get(player.getUUID());
+        if (moving != null) {
+            glide(player, moving);
+        }
         Barrage barrage = BARRAGES.get(player.getUUID());
         if (barrage != null) {
             barrage(player, barrage);
@@ -283,6 +320,7 @@ public final class CrossbowHandler {
     private static void clear(Player player) {
         stopBarrage(player);
         BLITZES.remove(player.getUUID());
+        GLIDES.remove(player.getUUID());
     }
 
     @SubscribeEvent

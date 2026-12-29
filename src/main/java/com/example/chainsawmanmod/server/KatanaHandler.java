@@ -34,7 +34,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class KatanaHandler {
     private static final int STANCE_MAX = 40;        // 2 секунды
     private static final int IAIDO_COST = 20;
-    private static final int IAIDO_DELAY = 4;        // 0.2 секунды
+    private static final int IAIDO_DELAY = 6;        // разрез в конце выпада
     private static final float IAIDO_DAMAGE = 12.0F; // +8 при полной зарядке
     private static final int SPIN_COST = 15;
     private static final int SPIN_COOLDOWN = 60;
@@ -93,6 +93,7 @@ public final class KatanaHandler {
         }
         float damage = IAIDO_DAMAGE + 8.0F * charge / STANCE_MAX;
         CUTS.put(player.getUUID(), new Cut(new ArrayList<>(targets), damage));
+        ModNetwork.effect(player, EffectPacket.Type.IAIDO, -1, Vec3.ZERO);
         sound(player, SoundEvents.TRIDENT_RIPTIDE_1, 1.8F);
         TransformationHandler.spend(player, data, IAIDO_COST);
     }
@@ -105,7 +106,8 @@ public final class KatanaHandler {
     }
 
     static void spin(ServerPlayer player, PlayerDevilData data) {
-        if (onCooldown(player, SPIN_TAG, SPIN_COOLDOWN)) {
+        int slot = readySlot(player);
+        if (slot < 0) {
             return;
         }
         if (data.getBlood() < SPIN_COST) {
@@ -113,7 +115,7 @@ public final class KatanaHandler {
             return;
         }
         cancel(player);
-        player.getPersistentData().putLong(SPIN_TAG, player.level().getGameTime());
+        player.getPersistentData().putLong(SPIN_TAG + slot, player.level().getGameTime());
         FinisherHandler.during(player, () -> {
             for (LivingEntity target : player.level().getEntitiesOfClass(LivingEntity.class,
                     player.getBoundingBox().inflate(SPIN_RADIUS, 1.0, SPIN_RADIUS),
@@ -169,6 +171,12 @@ public final class KatanaHandler {
         Cut cut = CUTS.get(player.getUUID());
         if (cut != null && --cut.ticks <= 0) {
             CUTS.remove(player.getUUID());
+            // Дуга финального разреза перед игроком
+            for (int i = -4; i <= 4; i++) {
+                Vec3 point = player.position().add(Vec3.directionFromRotation(0F, player.getYRot() + i * 20F).scale(2.0));
+                player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
+                        point.x, point.y + 1.1 + i * 0.08, point.z, 1, 0, 0, 0, 0);
+            }
             FinisherHandler.during(player, () -> {
                 for (LivingEntity target : cut.targets) {
                     if (!target.isAlive() || target.level() != player.level()) {
@@ -210,6 +218,27 @@ public final class KatanaHandler {
                 && STANCES.containsKey(target.getUUID())) {
             ModNetwork.effectTo(target, viewer, EffectPacket.Type.STANCE_START, -1, Vec3.ZERO);
         }
+    }
+
+    /** Тики до восстановления заряда; 0, если заряд готов. */
+    private static int chargeLeft(ServerPlayer player, int slot) {
+        long last = player.getPersistentData().getLong(SPIN_TAG + slot);
+        long passed = player.level().getGameTime() - last;
+        return last > 0 && passed >= 0 && passed < SPIN_COOLDOWN ? (int) (SPIN_COOLDOWN - passed) : 0;
+    }
+
+    private static int readySlot(ServerPlayer player) {
+        return chargeLeft(player, 0) == 0 ? 0 : chargeLeft(player, 1) == 0 ? 1 : -1;
+    }
+
+    static int charges(ServerPlayer player) {
+        return (chargeLeft(player, 0) == 0 ? 1 : 0) + (chargeLeft(player, 1) == 0 ? 1 : 0);
+    }
+
+    static int nextCharge(ServerPlayer player) {
+        int a = chargeLeft(player, 0);
+        int b = chargeLeft(player, 1);
+        return a == 0 ? b : b == 0 ? a : Math.min(a, b);
     }
 
     private static boolean onCooldown(ServerPlayer player, String tag, int ticks) {

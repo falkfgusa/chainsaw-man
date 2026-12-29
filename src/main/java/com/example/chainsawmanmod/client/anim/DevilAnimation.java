@@ -23,6 +23,11 @@ public class DevilAnimation implements IAnimation {
     private boolean stance;
     private int ring;
     private int blades;
+    private static final int FINISH_TICKS = 6;  // 0,3 с
+    private int lunge;
+    private int lungeTotal;
+    private int finish;
+    private boolean iaido;
     private float partial;
 
     public DevilAnimation(AbstractClientPlayer player) {
@@ -75,6 +80,17 @@ public class DevilAnimation implements IAnimation {
         stance = active;
     }
 
+    public void lunge(int ticks) {
+        lunge = lungeTotal = ticks;
+    }
+
+    /** Выпад, затем широкий замах. */
+    public void iaido() {
+        stance = false;
+        lunge(6);
+        iaido = true;
+    }
+
     public void ring() {
         ring = 8;
     }
@@ -101,13 +117,18 @@ public class DevilAnimation implements IAnimation {
     public void tick() {
         if (slash > 0) slash--;
         if (ring > 0) ring--;
+        if (finish > 0) finish--;
+        if (lunge > 0 && --lunge == 0 && iaido) {
+            iaido = false;
+            finish = FINISH_TICKS;
+        }
         if (vortex) spinTicks++;
         if (chain > 0) chain--;
     }
 
     @Override
     public boolean isActive() {
-        return slash > 0 || vortex || chain > 0 || flight || barrage || stance || ring > 0;
+        return slash > 0 || vortex || chain > 0 || flight || barrage || stance || ring > 0 || lunge > 0 || finish > 0;
     }
 
     @Override
@@ -117,8 +138,37 @@ public class DevilAnimation implements IAnimation {
 
     @Override
     public Vec3f get3DTransform(String part, TransformType type, float tickDelta, Vec3f original) {
+        if (type == TransformType.POSITION && stance && part.equals("body")) {
+            return new Vec3f(original.getX(), original.getY() - 0.28F, original.getZ());
+        }
         if (type != TransformType.ROTATION) {
             return original;
+        }
+        if (lunge > 0) {
+            // Плавный вход и выход из горизонтального выпада
+            float done = lungeTotal - lunge + partial;
+            float w = Mth.clamp(Math.min(done / 2F, (lungeTotal - done) / 3F + (iaido ? 1F : 0F)), 0F, 1F);
+            return switch (part) {
+                case "body" -> blend(original, -1.4F, 0F, 0F, w);
+                case "head" -> blend(original, -1.1F, 0F, 0F, w);
+                case "rightArm" -> blend(original, 0.15F, 0F, 0.12F, w);
+                case "leftArm" -> blend(original, 0.15F, 0F, -0.12F, w);
+                case "rightLeg" -> blend(original, 0.25F, 0F, 0F, w);
+                case "leftLeg" -> blend(original, -0.1F, 0F, 0F, w);
+                default -> original;
+            };
+        }
+        if (finish > 0) {
+            float p = Mth.clamp((FINISH_TICKS - finish + partial) / FINISH_TICKS, 0F, 1F);
+            float e = 1F - (1F - p) * (1F - p) * (1F - p);
+            return switch (part) {
+                case "body" -> new Vec3f(-0.3F, Mth.lerp(e, 0.9F, -0.9F), 0F);
+                case "rightArm" -> new Vec3f(-1.55F, Mth.lerp(e, -1.3F, 1.5F), 0.3F);
+                case "leftArm" -> new Vec3f(0.6F, 0F, -0.5F);
+                case "rightLeg" -> new Vec3f(-0.7F, 0F, 0.1F);
+                case "leftLeg" -> new Vec3f(0.6F, 0F, -0.1F);
+                default -> original;
+            };
         }
         if (vortex) {
             float weight = Mth.clamp((spinTicks + partial) / 3F, 0F, 1F);
@@ -142,13 +192,14 @@ public class DevilAnimation implements IAnimation {
             };
         }
         if (stance) {
-            // Иайдо: клинок заведён к левому бедру, корпус подался вперёд
+            // Низкий присед, правая рука на рукояти у левого бедра
             return switch (part) {
-                case "body" -> new Vec3f(-0.25F, 0.35F, 0F);
-                case "rightArm" -> new Vec3f(-0.7F, -0.9F, 0F);
-                case "leftArm" -> new Vec3f(0.4F, 0F, -0.25F);
-                case "rightLeg" -> new Vec3f(-0.5F, 0F, 0F);
-                case "leftLeg" -> new Vec3f(0.5F, 0F, 0F);
+                case "body" -> new Vec3f(-0.45F, 0.4F, 0F);
+                case "head" -> new Vec3f(0.1F, -0.3F, 0F);
+                case "rightArm" -> new Vec3f(-0.6F, -0.95F, -0.1F);
+                case "leftArm" -> new Vec3f(0.5F, 0.2F, -0.3F);
+                case "rightLeg" -> new Vec3f(-0.95F, 0.15F, 0.1F);
+                case "leftLeg" -> new Vec3f(0.85F, 0F, -0.15F);
                 default -> original;
             };
         }

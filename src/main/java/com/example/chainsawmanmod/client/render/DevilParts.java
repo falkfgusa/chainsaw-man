@@ -80,12 +80,12 @@ public final class DevilParts {
         PartDefinition root = mesh.getRoot();
 
         root.addOrReplaceChild("blade", CubeListBuilder.create()
-                .texOffs(36, 0).addBox(-0.5F, 3F, -1.5F, 1F, 16F, 3F)
-                .texOffs(0, 32).addBox(-0.5F, 19F, -0.5F, 1F, 1F, 1F), PartPose.ZERO);
+                .texOffs(36, 0).addBox(-0.5F, 5F, -1.5F, 1F, 16F, 3F)
+                .texOffs(0, 32).addBox(-0.5F, 21F, -0.5F, 1F, 1F, 1F), PartPose.ZERO);
 
         CubeListBuilder teeth = CubeListBuilder.create().texOffs(0, 32);
-        for (int i = 0; i < 7; i++) {
-            float y = 3F + i * 2F;
+        for (int i = 0; i < 5; i++) {
+            float y = 10F + i * 2F; // зубцы только за кулаком
             teeth.addBox(-0.5F, y, -2.5F, 1F, 1F, 1F);
             teeth.addBox(-0.5F, y, 1.5F, 1F, 1F, 1F);
         }

@@ -82,7 +82,7 @@ public final class FirstPersonEvents {
             pose.translate(side * 0.55F, -0.45F - swing * 0.1F, -0.2F - swing * 0.25F);
             pose.mulPose(Axis.XP.rotationDegrees(90F - swing * 20F));
             pose.scale(0.8F, 0.8F, 0.8F);
-            DevilParts.arm(pose, event.getMultiBufferSource(), event.getPackedLight(), -2.75F);
+            DevilParts.arm(pose, event.getMultiBufferSource(), event.getPackedLight(), 0F);
             pose.popPose();
         } else {
             float slashSide = animation.slashRight() ? 1F : -1F;
@@ -103,7 +103,7 @@ public final class FirstPersonEvents {
         pose.mulPose(Axis.YP.rotationDegrees(side * weight * (-40F + 100F * progress)));
         pose.mulPose(Axis.XP.rotationDegrees(90F - weight * 10F));
         pose.scale(0.8F, 0.8F, 0.8F);
-        DevilParts.arm(pose, event.getMultiBufferSource(), event.getPackedLight(), -2.75F * side);
+        DevilParts.arm(pose, event.getMultiBufferSource(), event.getPackedLight(), 0F);
         pose.popPose();
     }
 }
