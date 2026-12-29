@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.server;
 
+import net.minecraft.core.particles.SimpleParticleType;
+
 import com.example.chainsawmanmod.ChainsawManMod;
 import com.example.chainsawmanmod.capability.HybridType;
 import com.example.chainsawmanmod.capability.ModCapabilities;
@@ -190,6 +192,18 @@ public final class CrossbowHandler {
             return;
         }
         stopBarrage(player);
+        Set<LivingEntity> targets = dash(player, ParticleTypes.END_ROD);
+        if (targets == null) {
+            return; // впереди стена: кровь и КД не тратятся
+        }
+        startCooldown(player, BLITZ_TAG);
+        BLITZES.put(player.getUUID(), new Blitz(new ArrayList<>(targets)));
+        sound(player, SoundEvents.TRIDENT_RIPTIDE_3, 1.0F, 1.6F);
+        TransformationHandler.spend(player, data, BLITZ_COST);
+    }
+
+    /** Рывок на 12 блоков вперёд; возвращает задетых или null, если путь закрыт сразу. */
+    static Set<LivingEntity> dash(ServerPlayer player, SimpleParticleType trail) {
         Vec3 step = Vec3.directionFromRotation(0F, player.getYRot()).scale(0.5);
         Vec3 start = player.position();
         Vec3 position = start;
@@ -206,18 +220,15 @@ public final class CrossbowHandler {
             AABB box = player.getBoundingBox().move(position.subtract(start)).inflate(0.9, 0.4, 0.9);
             targets.addAll(player.level().getEntitiesOfClass(LivingEntity.class, box,
                     e -> CombatHandler.canTarget(player, e)));
-            player.serverLevel().sendParticles(ParticleTypes.END_ROD,
+            player.serverLevel().sendParticles(trail,
                     position.x, position.y + 1.0, position.z, 3, 0.15, 0.4, 0.15, 0.01);
         }
         if (position.equals(start)) {
-            return; // впереди стена: кровь и КД не тратятся
+            return null;
         }
-        startCooldown(player, BLITZ_TAG);
         player.teleportTo(position.x, position.y, position.z);
         AbilityHandler.protectFall(player);
-        BLITZES.put(player.getUUID(), new Blitz(new ArrayList<>(targets)));
-        sound(player, SoundEvents.TRIDENT_RIPTIDE_3, 1.0F, 1.6F);
-        TransformationHandler.spend(player, data, BLITZ_COST);
+        return targets;
     }
 
     private static boolean fits(ServerPlayer player, Vec3 position) {

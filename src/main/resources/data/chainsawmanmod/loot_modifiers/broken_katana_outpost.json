@@ -1,0 +1,9 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:broken_katana",
+  "chance": 0.1,
+  "tables": [
+    "minecraft:chests/pillager_outpost"
+  ]
+}

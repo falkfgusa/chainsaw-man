@@ -86,6 +86,11 @@ public final class TransformationHandler {
                 play(player, SoundEvents.IRON_TRAPDOOR_CLOSE, 0.8F, 1.6F);
                 player.serverLevel().sendParticles(ParticleTypes.CRIT,
                         player.getX(), player.getY() + 1.2, player.getZ(), 40, 0.4, 0.6, 0.4, 0.2);
+            } else if (data.getHybridType() == HybridType.KATANA) {
+                play(player, SoundEvents.ARMOR_EQUIP_NETHERITE, 1.2F, 0.7F);
+                play(player, SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.6F);
+                player.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK,
+                        player.getX(), player.getY() + 1.2, player.getZ(), 6, 0.6, 0.6, 0.6, 0);
             } else {
                 play(player, ModSounds.STARTER_PULL.get(), 1.0F, 0.8F);
                 particles(player, 40);
@@ -99,7 +104,8 @@ public final class TransformationHandler {
         ModNetwork.sync(player);
         message(player, !transform ? "reverted"
                 : data.getHybridType() == HybridType.BOMB ? "transformed_bomb"
-                : data.getHybridType() == HybridType.CROSSBOW ? "transformed_crossbow" : "transformed");
+                : data.getHybridType() == HybridType.CROSSBOW ? "transformed_crossbow"
+                : data.getHybridType() == HybridType.KATANA ? "transformed_katana" : "transformed");
     }
 
     @SubscribeEvent
@@ -112,7 +118,7 @@ public final class TransformationHandler {
             updateModifiers(player, data.isTransformed());
             // Авто-шаг на целый блок только на спринте в форме
             update(player, ForgeMod.STEP_HEIGHT_ADDITION.get(), STEP_ID, 0.6, AttributeModifier.Operation.ADDITION,
-                    data.isTransformed() && player.isSprinting());
+                    data.isTransformed() && (player.isSprinting() || AbilityHandler.isSpinning(player)));
             if (data.isTransformed()) {
                 tickForm(player, data);
             }

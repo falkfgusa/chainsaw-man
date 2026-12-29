@@ -45,8 +45,8 @@ public final class AbilityHandler {
     private static final int VORTEX_HIT_INTERVAL = 4;
     private static final float VORTEX_DAMAGE = 0.5F;          // доля урона атаки за удар
     private static final float VORTEX_PVP = 0.6F;
-    private static final int VORTEX_MAX_AIR = 60;             // дольше сервер счёл бы это полётом
-    private static final int VORTEX_COOLDOWN = 10;
+    private static final int VORTEX_MAX_TICKS = 100;
+    private static final int VORTEX_COOLDOWN = 60;
     private static final int GRAPPLE_COST = 15;
     private static final double GRAPPLE_RANGE = 20.0;
     private static final double PULL_SPEED = 1.2;
@@ -65,7 +65,7 @@ public final class AbilityHandler {
 
     private static final class Vortex {
         int age;
-        int airTicks;
+        double fall;
         float drain = 1F; // запуск стоит 1 крови, чтобы частые нажатия не были бесплатными
     }
 
@@ -109,7 +109,8 @@ public final class AbilityHandler {
     static void stopVortex(Player player) {
         if (VORTEXES.remove(player.getUUID()) != null && player instanceof ServerPlayer serverPlayer) {
             startCooldown(serverPlayer, VORTEX_TAG);
-            move(serverPlayer, serverPlayer.getDeltaMovement().scale(0.2));
+            Vec3 motion = serverPlayer.getDeltaMovement();
+            move(serverPlayer, new Vec3(motion.x * 0.2, Math.min(motion.y, 0), motion.z * 0.2));
             ModNetwork.effect(serverPlayer, EffectPacket.Type.VORTEX_STOP, -1, Vec3.ZERO);
         }
     }
@@ -131,14 +132,15 @@ public final class AbilityHandler {
             }
         }
 
-        protectFall(player);
-        Vec3 look = player.getLookAngle();
-        double lift = Mth.clamp(look.y, -0.5, 0.35) * VORTEX_SPEED + 0.02;
-        vortex.airTicks = player.onGround() ? 0 : vortex.airTicks + 1;
-        if (vortex.airTicks > VORTEX_MAX_AIR) {
-            lift = Math.min(lift, -0.1);
+        if (vortex.age >= VORTEX_MAX_TICKS) {
+            stopVortex(player);
+            return;
         }
-        move(player, new Vec3(look.x * VORTEX_SPEED, lift, look.z * VORTEX_SPEED));
+        // Строго горизонтально; вертикаль только вниз (гравитация считается здесь)
+        Vec3 forward = Vec3.directionFromRotation(0F, player.getYRot());
+        vortex.fall = player.onGround() ? 0 : (vortex.fall - 0.08) * 0.98;
+        move(player, new Vec3(forward.x * VORTEX_SPEED, player.onGround() ? -0.08 : vortex.fall,
+                forward.z * VORTEX_SPEED));
 
         if (vortex.age % VORTEX_HIT_INTERVAL == 0) {
             slice(player);

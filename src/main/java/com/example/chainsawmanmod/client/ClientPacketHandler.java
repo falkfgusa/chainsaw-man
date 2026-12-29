@@ -40,6 +40,9 @@ public final class ClientPacketHandler {
             case FLIGHT_STOP -> animation.flight(false);
             case BARRAGE_START -> animation.barrage(true);
             case BARRAGE_STOP -> animation.barrage(false);
+            case STANCE_START -> animation.stance(true);
+            case STANCE_STOP -> animation.stance(false);
+            case SPIN -> animation.ring();
         }
     }
 

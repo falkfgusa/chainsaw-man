@@ -5,6 +5,8 @@
     "chainsawmanmod:grenade_pin_chests",
     "chainsawmanmod:grenade_pin_creeper",
     "chainsawmanmod:ancient_bolt_chests",
-    "chainsawmanmod:ancient_bolt_city"
+    "chainsawmanmod:ancient_bolt_city",
+    "chainsawmanmod:broken_katana_outpost",
+    "chainsawmanmod:broken_katana_wither_skeleton"
   ]
 }

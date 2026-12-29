@@ -1,5 +1,7 @@
 package com.example.chainsawmanmod.client;
 
+import com.example.chainsawmanmod.client.render.HybridLayer;
+
 import com.example.chainsawmanmod.capability.HybridType;
 
 import com.example.chainsawmanmod.ChainsawManMod;
@@ -28,12 +30,31 @@ public final class FirstPersonEvents {
     @SubscribeEvent
     public static void renderHand(RenderHandEvent event) {
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || event.getHand() != InteractionHand.MAIN_HAND || player.isInvisible()) {
+        if (player == null) {
             return;
         }
-        boolean active = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
-                .map(d -> d.isTransformedAs(HybridType.CHAINSAW)).orElse(false);
-        if (!active) {
+        PlayerDevilData data = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).orElse(null);
+        if (data == null || !data.isTransformed()) {
+            return;
+        }
+        // В форме не видно ни предметов, ни ванильных рук в обеих руках: только оружие формы
+        event.setCanceled(true);
+        if (event.getHand() != InteractionHand.MAIN_HAND || player.isInvisible()) {
+            return;
+        }
+        if (data.getHybridType() != HybridType.CHAINSAW) {
+            float swing = (float) Math.sin(Math.sqrt(event.getSwingProgress()) * Math.PI);
+            boolean mainRight = player.getMainArm() == HumanoidArm.RIGHT;
+            for (boolean right : new boolean[]{true, false}) {
+                float lunge = right == mainRight ? swing : 0F;
+                PoseStack stack = event.getPoseStack();
+                stack.pushPose();
+                stack.translate((right ? 0.55F : -0.55F) * (1F - lunge * 0.6F), -0.45F, -0.2F - lunge * 0.3F);
+                stack.mulPose(Axis.XP.rotationDegrees(90F - lunge * 15F));
+                stack.scale(0.8F, 0.8F, 0.8F);
+                HybridLayer.firstPerson(stack, event.getMultiBufferSource(), event.getPackedLight(), player, right);
+                stack.popPose();
+            }
             return;
         }
         float side = player.getMainArm() == HumanoidArm.RIGHT ? 1F : -1F;
@@ -62,10 +83,6 @@ public final class FirstPersonEvents {
                 blade(event, side, 0F); // ведущая рука остаётся на месте
             }
             blade(event, slashSide, progress);
-        }
-
-        if (event.getItemStack().isEmpty()) {
-            event.setCanceled(true); // не рисовать вторую, ванильную руку
         }
     }
 

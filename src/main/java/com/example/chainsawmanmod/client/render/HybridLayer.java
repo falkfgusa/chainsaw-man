@@ -76,6 +76,56 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
     private static final ModelPart[] CB_LEFT_WIDE = createCrossbow(3F, false);
     private static final ModelPart[] CB_LEFT_SLIM = createCrossbow(2F, false);
 
+    // Катана: накладка до формы, клинок из лба, фуражка, изогнутые клинки
+    private static final ModelPart BRACER = bake(new float[][]{{-1.4F, 4F, -2.5F, 4.8F, 5F, 5F}});
+    private static final ModelPart BRACER_SLIM = bake(new float[][]{{-1.4F, 4F, -2.5F, 3.8F, 5F, 5F}});
+    private static final ModelPart CAP = bake(new float[][]{
+            {-4.7F, -9.6F, -4.7F, 9.4F, 2.2F, 9.4F}, {-4.2F, -7.6F, -7.2F, 8.4F, 0.6F, 2.6F}});
+    private static final ModelPart CAP_BADGE = bake(new float[][]{{-1F, -9.2F, -4.9F, 2F, 1.4F, 0.3F}});
+    private static final ModelPart HEAD_BLADE = bake(new float[][]{
+            {-0.3F, -6.2F, -17F, 0.6F, 1.6F, 13F}, {-0.3F, -6.2F, -18.5F, 0.6F, 0.9F, 1.5F}});
+    private static final ModelPart KATANA_RIGHT_WIDE = curved(-3.9F);
+    private static final ModelPart KATANA_RIGHT_SLIM = curved(-2.9F);
+    private static final ModelPart KATANA_LEFT_WIDE = curved(3.3F);
+    private static final ModelPart KATANA_LEFT_SLIM = curved(2.3F);
+
+    /** Изогнутый клинок из ступенчатых сегментов вдоль внешней стороны предплечья. */
+    private static ModelPart curved(float x) {
+        return bake(new float[][]{
+                {x, 3F, -0.8F, 0.6F, 5F, 1.8F}, {x, 8F, -1.3F, 0.6F, 4F, 1.8F},
+                {x, 12F, -2.1F, 0.6F, 4F, 1.7F}, {x, 16F, -3.1F, 0.6F, 3F, 1.6F},
+                {x, 19F, -3.8F, 0.6F, 2F, 1F}});
+    }
+
+    /** Оружие формы от первого лица в координатах руки (кроме пилы). */
+    public static void firstPerson(PoseStack pose, MultiBufferSource buffers, int light,
+                                   AbstractClientPlayer player, boolean right) {
+        PlayerDevilData data = player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).orElse(null);
+        if (data == null) {
+            return;
+        }
+        VertexConsumer out = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
+        boolean slim = "slim".equals(player.getModelName());
+        ModelPart arm = new ModelPart(java.util.List.of(), java.util.Map.of());
+        pose.pushPose();
+        pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180F));
+        pose.translate((right ? 1F : -1F) / 16F, 0F, 0F);
+        switch (data.getHybridType()) {
+            case BOMB -> gauntlet(pose, out, light, arm,
+                    right ? (slim ? RIGHT_SLIM : RIGHT_WIDE) : (slim ? LEFT_SLIM : LEFT_WIDE),
+                    0x2B2E34, 0x6D737C, 0xA8321E);
+            case CROSSBOW -> gauntlet(pose, out, light, arm,
+                    right ? (slim ? CB_RIGHT_SLIM : CB_RIGHT_WIDE) : (slim ? CB_LEFT_SLIM : CB_LEFT_WIDE),
+                    0x25242B, 0x4A4552, 0xC4C9D0);
+            case KATANA -> draw(pose, out, light, arm,
+                    right ? (slim ? KATANA_RIGHT_SLIM : KATANA_RIGHT_WIDE)
+                            : (slim ? KATANA_LEFT_SLIM : KATANA_LEFT_WIDE), 0xD8DEE6);
+            default -> {
+            }
+        }
+        pose.popPose();
+    }
+
     public HybridLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
     }
@@ -105,9 +155,18 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                     draw(pose, out, light, model.head, BOLT, 0x6B4A2B);
                     draw(pose, out, light, model.head, FLETCHING, 0x8C1C1C);
                 }
+                case KATANA -> draw(pose, out, light, model.leftArm,
+                        "slim".equals(player.getModelName()) ? BRACER_SLIM : BRACER, 0x1C1A20);
                 default -> {
                 }
             }
+        } else if (data.getHybridType() == HybridType.KATANA) {
+            boolean slim = "slim".equals(player.getModelName());
+            draw(pose, out, light, model.head, CAP, 0x17161B);
+            draw(pose, out, light, model.head, CAP_BADGE, 0xC9B458);
+            draw(pose, out, light, model.head, HEAD_BLADE, 0xD8DEE6);
+            draw(pose, out, light, model.rightArm, slim ? KATANA_RIGHT_SLIM : KATANA_RIGHT_WIDE, 0xD8DEE6);
+            draw(pose, out, light, model.leftArm, slim ? KATANA_LEFT_SLIM : KATANA_LEFT_WIDE, 0xD8DEE6);
         } else if (data.getHybridType() == HybridType.CROSSBOW) {
             draw(pose, out, light, model.head, HEAD_RAILS, 0x25242B);
             draw(pose, out, light, model.head, HEAD_BOLTS, 0xC4C9D0);

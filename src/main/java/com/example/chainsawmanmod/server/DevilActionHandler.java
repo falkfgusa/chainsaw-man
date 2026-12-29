@@ -21,7 +21,9 @@ public final class DevilActionHandler {
             switch (action) {
                 case TRANSFORM -> TransformationHandler.toggle(player, data);
                 case DASH -> {
-                    if (data.isTransformedAs(HybridType.CROSSBOW)) {
+                    if (data.isTransformedAs(HybridType.KATANA)) {
+                        KatanaHandler.startStance(player, data);
+                    } else if (data.isTransformedAs(HybridType.CROSSBOW)) {
                         CrossbowHandler.startBarrage(player, data);
                     } else if (data.isTransformedAs(HybridType.BOMB)) {
                         BombHandler.startFlight(player, data);
@@ -32,7 +34,9 @@ public final class DevilActionHandler {
                     }
                 }
                 case GRAPPLE -> {
-                    if (data.isTransformedAs(HybridType.CROSSBOW)) {
+                    if (data.isTransformedAs(HybridType.KATANA)) {
+                        KatanaHandler.spin(player, data);
+                    } else if (data.isTransformedAs(HybridType.CROSSBOW)) {
                         CrossbowHandler.blitz(player, data);
                     } else if (data.isTransformedAs(HybridType.BOMB)) {
                         BombHandler.snipe(player, data);
@@ -48,6 +52,7 @@ public final class DevilActionHandler {
                     AbilityHandler.stopVortex(player);
                     BombHandler.stopFlight(player);
                     CrossbowHandler.stopBarrage(player);
+                    KatanaHandler.release(player);
                 }
                 case CONTRACT_SLOT_1 -> ContractHandler.activate(player, data, 0);
                 case CONTRACT_SLOT_2 -> ContractHandler.activate(player, data, 1);
