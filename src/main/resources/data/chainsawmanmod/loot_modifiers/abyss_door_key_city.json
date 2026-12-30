@@ -1,0 +1,10 @@
+{
+  "type": "chainsawmanmod:add_item",
+  "conditions": [],
+  "item": "chainsawmanmod:abyss_door_key",
+  "chance": 0.15,
+  "tables": [
+    "minecraft:chests/ancient_city",
+    "minecraft:chests/ancient_city_ice_box"
+  ]
+}

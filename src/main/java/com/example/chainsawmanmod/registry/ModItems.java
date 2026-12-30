@@ -101,6 +101,9 @@ public final class ModItems {
             () -> new HybridTriggerItem(HybridType.KATANA, true, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> BLOOD_HORN = ITEMS.register("blood_horn",
             () -> new HybridTriggerItem(HybridType.BLOOD, false, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> ABYSS_DOOR_KEY = ITEMS.register("abyss_door_key",
+            () -> new com.example.chainsawmanmod.item.AbyssDoorKeyItem(
+                    new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final RegistryObject<Item> BLOOD_PURIFICATION = ITEMS.register("blood_purification",
             () -> new BloodPurificationItem(new Item.Properties().stacksTo(1)));
 

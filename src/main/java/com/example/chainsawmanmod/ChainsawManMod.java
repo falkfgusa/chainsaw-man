@@ -28,6 +28,7 @@ public class ChainsawManMod {
         modBus.addListener(this::commonSetup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ModConfigs.SPEC);
         ModSounds.SOUNDS.register(modBus);
+        com.example.chainsawmanmod.registry.ModFeatures.FEATURES.register(modBus);
         ModItems.ITEMS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModEffects.EFFECTS.register(modBus);

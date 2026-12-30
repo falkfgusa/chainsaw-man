@@ -149,5 +149,8 @@
   "item.chainsawmanmod.blood_horn": "Scarlet Horn",
   "hybrid.chainsawmanmod.blood": "Blood",
   "message.chainsawmanmod.transformed_blood": "Blood form activated",
-  "message.chainsawmanmod.became_blood": "You became the Blood Hybrid!"
+  "message.chainsawmanmod.became_blood": "You became the Blood Hybrid!",
+  "item.chainsawmanmod.abyss_door_key": "Abyss Door Key",
+  "tooltip.chainsawmanmod.abyss_door_key": "Right-click: enter or leave the Abyss",
+  "message.chainsawmanmod.abyss_wrong_dimension": "The key only works in the Overworld and the Abyss"
 }

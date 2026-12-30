@@ -149,5 +149,8 @@
   "item.chainsawmanmod.blood_horn": "Алый рог",
   "hybrid.chainsawmanmod.blood": "Кровь",
   "message.chainsawmanmod.transformed_blood": "Форма крови активирована",
-  "message.chainsawmanmod.became_blood": "Вы стали Гибридом Крови!"
+  "message.chainsawmanmod.became_blood": "Вы стали Гибридом Крови!",
+  "item.chainsawmanmod.abyss_door_key": "Ключ от Двери Бездны",
+  "tooltip.chainsawmanmod.abyss_door_key": "ПКМ: в Бездну и обратно",
+  "message.chainsawmanmod.abyss_wrong_dimension": "Ключ работает только в Обычном мире и Бездне"
 }
