@@ -95,6 +95,11 @@ public final class TransformationHandler {
                 play(player, SoundEvents.ARMOR_EQUIP_NETHERITE, 1.2F, 0.5F);
                 player.serverLevel().sendParticles(CombatHandler.BLOOD_DUST,
                         player.getX(), player.getY() + 1.2, player.getZ(), 80, 0.5, 0.8, 0.5, 0);
+            } else if (data.getHybridType() == HybridType.BLOOD) {
+                play(player, SoundEvents.HONEY_BLOCK_BREAK, 1.2F, 0.6F);
+                play(player, SoundEvents.WARDEN_HEARTBEAT, 1.5F, 1.0F);
+                player.serverLevel().sendParticles(CombatHandler.BLOOD_DUST,
+                        player.getX(), player.getY() + 1.2, player.getZ(), 90, 0.4, 0.8, 0.4, 0);
             } else {
                 play(player, ModSounds.STARTER_PULL.get(), 1.0F, 0.8F);
                 particles(player, 40);
@@ -110,7 +115,8 @@ public final class TransformationHandler {
                 : data.getHybridType() == HybridType.BOMB ? "transformed_bomb"
                 : data.getHybridType() == HybridType.CROSSBOW ? "transformed_crossbow"
                 : data.getHybridType() == HybridType.KATANA ? "transformed_katana"
-                : data.getHybridType() == HybridType.WAR ? "transformed_war" : "transformed");
+                : data.getHybridType() == HybridType.WAR ? "transformed_war"
+                : data.getHybridType() == HybridType.BLOOD ? "transformed_blood" : "transformed");
     }
 
     @SubscribeEvent

@@ -4,7 +4,7 @@ import java.util.Locale;
 
 /** Класс гибрида. NONE: обычный человек. */
 public enum HybridType {
-    NONE, CHAINSAW, BOMB, CROSSBOW, KATANA, WAR;
+    NONE, CHAINSAW, BOMB, CROSSBOW, KATANA, WAR, BLOOD;
 
     public String id() {
         return name().toLowerCase(Locale.ROOT);

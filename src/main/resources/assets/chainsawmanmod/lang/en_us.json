@@ -145,5 +145,9 @@
   "guide.chainsawmanmod.page5.title": "Controls",
   "guide.chainsawmanmod.page5": "R: transform\nV: special ability\nG: second ability\nC, X: contracts in slots 1 and 2\nK: contract menu\nKeys can be rebound in settings.",
   "message.chainsawmanmod.hunter_stance_on": "Combat Focus: ON",
-  "message.chainsawmanmod.hunter_stance_off": "Combat Focus: OFF"
+  "message.chainsawmanmod.hunter_stance_off": "Combat Focus: OFF",
+  "item.chainsawmanmod.blood_horn": "Scarlet Horn",
+  "hybrid.chainsawmanmod.blood": "Blood",
+  "message.chainsawmanmod.transformed_blood": "Blood form activated",
+  "message.chainsawmanmod.became_blood": "You became the Blood Hybrid!"
 }

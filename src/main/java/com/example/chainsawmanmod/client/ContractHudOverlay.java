@@ -28,7 +28,7 @@ public final class ContractHudOverlay {
                 int left = width / 2 - 91 - 74;
                 String type = data.getHybridType().id();
                 ability(graphics, mc, type + "_v", ModKeyMappings.DASH, left, height - 20,
-                        ClientAbilityState.vTicks(), data.getHybridType() == HybridType.CHAINSAW ? 60 : data.getHybridType() == HybridType.KATANA ? 20 : 10, -1);
+                        ClientAbilityState.vTicks(), data.getHybridType() == HybridType.CHAINSAW ? 60 : data.getHybridType() == HybridType.KATANA ? 20 : data.getHybridType() == HybridType.BLOOD ? 80 : 10, -1);
                 ability(graphics, mc, type + "_g", ModKeyMappings.GRAPPLE, left + 22, height - 20,
                         ClientAbilityState.gTicks(), gCooldown(data.getHybridType()), ClientAbilityState.charges());
                 return;
@@ -73,6 +73,7 @@ public final class ContractHudOverlay {
             case CHAINSAW -> 30;
             case CROSSBOW -> 80;
             case WAR -> 100;
+            case BLOOD -> 120;
             default -> 60;
         };
     }

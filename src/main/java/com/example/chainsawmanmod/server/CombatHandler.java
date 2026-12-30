@@ -145,6 +145,12 @@ public final class CombatHandler {
                     SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 0.6F);
         }
         orb(player, victim);
+        // Гибрид Крови: дополнительный шанс выбить сферу ударом в форме
+        if (!BloodHandler.isSmashing() && !bloodless(victim) && player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
+                .map(d -> d.isTransformedAs(HybridType.BLOOD)).orElse(false)
+                && player.getRandom().nextFloat() < 0.35F) {
+            BloodOrbEntity.spawn(victim, player);
+        }
     }
 
     /** Сфера крови за попадание, не чаще раза в ORB_COOLDOWN на цель. */

@@ -99,6 +99,8 @@ public final class ModItems {
             () -> new HybridTriggerItem(HybridType.CROSSBOW, false, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> BROKEN_KATANA = ITEMS.register("broken_katana",
             () -> new HybridTriggerItem(HybridType.KATANA, true, new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BLOOD_HORN = ITEMS.register("blood_horn",
+            () -> new HybridTriggerItem(HybridType.BLOOD, false, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> BLOOD_PURIFICATION = ITEMS.register("blood_purification",
             () -> new BloodPurificationItem(new Item.Properties().stacksTo(1)));
 

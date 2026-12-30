@@ -38,6 +38,8 @@ public final class HudSync {
             case KATANA -> new AbilityHudPacket(left(player, "_iaido", 20),
                     KatanaHandler.nextCharge(player), KatanaHandler.charges(player));
             case WAR -> new AbilityHudPacket(0, left(player, "_war_volley", 100), -1);
+            case BLOOD -> new AbilityHudPacket(left(player, "_blood_hammer", BloodHandler.HAMMER_COOLDOWN),
+                    left(player, "_blood_rain", BloodHandler.RAIN_COOLDOWN), -1);
             default -> new AbilityHudPacket(0, 0, -1);
         };
         if (!packet.equals(SENT.put(player, packet))) {

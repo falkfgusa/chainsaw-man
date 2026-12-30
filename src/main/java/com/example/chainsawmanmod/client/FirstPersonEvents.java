@@ -44,6 +44,11 @@ public final class FirstPersonEvents {
                 && event.getItemStack().getItem() instanceof WarWeaponItem) {
             return;
         }
+        // У Крови нет ручного оружия: пустая рука остаётся ванильной, предметы скрыты
+        if (data.getHybridType() == HybridType.BLOOD && event.getHand() == InteractionHand.MAIN_HAND
+                && event.getItemStack().isEmpty()) {
+            return;
+        }
         // В форме не видно ни предметов, ни ванильных рук в обеих руках: только оружие формы
         event.setCanceled(true);
         if (event.getHand() != InteractionHand.MAIN_HAND || player.isInvisible()) {

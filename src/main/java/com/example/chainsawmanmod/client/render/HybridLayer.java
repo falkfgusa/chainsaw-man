@@ -71,6 +71,43 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
     private static final ModelPart SPARK = bake(new float[][]{
             {-0.8F, -12.3F, 3.6F, 1.6F, 1.6F, 1.4F}, {-0.3F, -13.2F, 4F, 0.6F, 1F, 0.6F}});
 
+    // Кровь: два рожка до формы, в форме четыре крупных рога и шипы на плечах
+    private static final ModelPart SMALL_HORNS = bake(mirrored(new float[][]{
+            {-3F, -9.2F, -4.3F, 1.4F, 1.6F, 1.4F}, {-2.8F, -10.2F, -4.5F, 1F, 1F, 1F}}));
+    private static final ModelPart BIG_HORNS = bake(mirrored(new float[][]{
+            // передняя пара: вверх и вперёд
+            {-3.6F, -10F, -4.6F, 2F, 2.4F, 2F}, {-3.9F, -11.8F, -5.2F, 1.7F, 2F, 1.7F},
+            {-4F, -13.4F, -6.2F, 1.3F, 1.8F, 1.4F},
+            // боковая пара: в стороны и вверх
+            {-6F, -7.6F, -1F, 2F, 2.2F, 2.2F}, {-7.4F, -9.2F, -0.8F, 1.8F, 2.2F, 1.8F},
+            {-8F, -11.4F, -0.8F, 1.4F, 2.4F, 1.4F}}));
+    private static final ModelPart HORN_TIPS = bake(mirrored(new float[][]{
+            {-3.9F, -14.4F, -7F, 0.9F, 1.2F, 1F}, {-7.8F, -13F, -0.6F, 0.9F, 1.6F, 0.9F}}));
+    private static final ModelPart SPIKES_RIGHT_WIDE = spikes(-3F, 4F, -1F);
+    private static final ModelPart SPIKES_RIGHT_SLIM = spikes(-2F, 3F, -1F);
+    private static final ModelPart SPIKES_LEFT_WIDE = spikes(-1F, 4F, 1F);
+    private static final ModelPart SPIKES_LEFT_SLIM = spikes(-1F, 3F, 1F);
+
+    /** Каждый куб плюс его отражение по оси X. */
+    private static float[][] mirrored(float[][] half) {
+        float[][] boxes = new float[half.length * 2][];
+        for (int i = 0; i < half.length; i++) {
+            float[] b = half[i];
+            boxes[i * 2] = b;
+            boxes[i * 2 + 1] = new float[]{-b[0] - b[3], b[1], b[2], b[3], b[4], b[5]};
+        }
+        return boxes;
+    }
+
+    /** Наплечник с двумя шипами; side: наружная сторона руки. */
+    private static ModelPart spikes(float x, float width, float side) {
+        float outer = side < 0 ? x - 0.6F : x + width - 1.4F;
+        return bake(new float[][]{
+                {x - 0.4F, -2.8F, -2.5F, width + 0.8F, 1.6F, 5F},
+                {outer, -4.6F, -1.6F, 2F, 1.8F, 1.4F}, {outer + side * 0.7F, -6.4F, -1.3F, 1F, 2F, 0.8F},
+                {outer, -4F, 0.6F, 2F, 1.2F, 1.4F}, {outer + side * 0.7F, -5.4F, 0.9F, 1F, 1.6F, 0.8F}});
+    }
+
     /** Заклёпки по стыкам секций боеголовки. */
     private static float[][] bombRivets() {
         float[][] rings = {{4.75F, -4.6F}, {4F, -6.6F}, {3F, -8.6F}}; // полуширина, z
@@ -251,6 +288,7 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                 case KATANA -> draw(pose, out, light, model.leftArm,
                         "slim".equals(player.getModelName()) ? BRACER_SLIM : BRACER, 0x1C1A20);
                 case WAR -> draw(pose, out, light, model.head, SCARS, 0x4A2C2C);
+                case BLOOD -> draw(pose, out, light, model.head, SMALL_HORNS, 0xB0101E);
                 default -> {
                 }
             }
@@ -271,6 +309,12 @@ public class HybridLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<A
                 GHOST_BLADE.render(pose, out, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0.95F, 0.25F, 0.3F, 1F);
                 pose.popPose();
             }
+        } else if (data.getHybridType() == HybridType.BLOOD) {
+            boolean slim = "slim".equals(player.getModelName());
+            draw(pose, out, light, model.head, BIG_HORNS, 0xB0101E);
+            draw(pose, out, light, model.head, HORN_TIPS, 0x4A0008);
+            draw(pose, out, light, model.rightArm, slim ? SPIKES_RIGHT_SLIM : SPIKES_RIGHT_WIDE, 0x8A0814);
+            draw(pose, out, light, model.leftArm, slim ? SPIKES_LEFT_SLIM : SPIKES_LEFT_WIDE, 0x8A0814);
         } else if (data.getHybridType() == HybridType.KATANA) {
             boolean slim = "slim".equals(player.getModelName());
             draw(pose, out, light, model.head, CAP, 0x17161B);

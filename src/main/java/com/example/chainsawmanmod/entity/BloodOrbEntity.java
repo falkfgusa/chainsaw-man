@@ -1,5 +1,6 @@
 package com.example.chainsawmanmod.entity;
 
+import com.example.chainsawmanmod.capability.HybridType;
 import com.example.chainsawmanmod.capability.ModCapabilities;
 import com.example.chainsawmanmod.network.ModNetwork;
 import com.example.chainsawmanmod.registry.ModEntities;
@@ -58,8 +59,9 @@ public class BloodOrbEntity extends Entity {
             return;
         }
         ServerPlayer player = owner == null ? null : (ServerPlayer) level().getPlayerByUUID(owner);
+        double range = player != null && isBloodHybrid(player) ? RANGE * 1.5 : RANGE;
         boolean homing = tickCount > PICKUP_DELAY && player != null && player.isAlive()
-                && !player.isSpectator() && distanceToSqr(player) < RANGE * RANGE;
+                && !player.isSpectator() && distanceToSqr(player) < range * range;
 
         Vec3 motion = getDeltaMovement();
         noPhysics = homing; // летящая к игроку сфера не застревает в блоках
@@ -80,9 +82,15 @@ public class BloodOrbEntity extends Entity {
         }
     }
 
+    private static boolean isBloodHybrid(ServerPlayer player) {
+        return player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA)
+                .map(d -> d.getHybridType() == HybridType.BLOOD).orElse(false);
+    }
+
     private void pickUp(ServerPlayer player) {
         player.getCapability(ModCapabilities.PLAYER_DEVIL_DATA).ifPresent(data -> {
-            data.setBlood(data.getBlood() + BLOOD);
+            data.setBlood(data.getBlood()
+                    + (data.getHybridType() == HybridType.BLOOD ? Math.round(BLOOD * 1.5F) : BLOOD));
             ModNetwork.sync(player);
         });
         addRegeneration(player);

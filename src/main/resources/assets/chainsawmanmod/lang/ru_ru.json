@@ -145,5 +145,9 @@
   "guide.chainsawmanmod.page5.title": "Управление",
   "guide.chainsawmanmod.page5": "R: форма\nV: особый приём\nG: второй приём\nC, X: контракты в слотах 1 и 2\nK: меню контрактов\nКлавиши меняются в настройках.",
   "message.chainsawmanmod.hunter_stance_on": "Боевая концентрация: ВКЛ",
-  "message.chainsawmanmod.hunter_stance_off": "Боевая концентрация: ВЫКЛ"
+  "message.chainsawmanmod.hunter_stance_off": "Боевая концентрация: ВЫКЛ",
+  "item.chainsawmanmod.blood_horn": "Алый рог",
+  "hybrid.chainsawmanmod.blood": "Кровь",
+  "message.chainsawmanmod.transformed_blood": "Форма крови активирована",
+  "message.chainsawmanmod.became_blood": "Вы стали Гибридом Крови!"
 }

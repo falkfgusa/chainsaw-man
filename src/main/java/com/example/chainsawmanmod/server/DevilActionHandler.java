@@ -21,7 +21,9 @@ public final class DevilActionHandler {
             switch (action) {
                 case TRANSFORM -> TransformationHandler.toggle(player, data);
                 case DASH -> {
-                    if (data.isTransformedAs(HybridType.WAR)) {
+                    if (data.isTransformedAs(HybridType.BLOOD)) {
+                        BloodHandler.hammer(player, data);
+                    } else if (data.isTransformedAs(HybridType.WAR)) {
                         WarHandler.convert(player, data);
                     } else if (data.isTransformedAs(HybridType.KATANA)) {
                         KatanaHandler.startStance(player, data);
@@ -36,7 +38,9 @@ public final class DevilActionHandler {
                     }
                 }
                 case GRAPPLE -> {
-                    if (data.isTransformedAs(HybridType.WAR)) {
+                    if (data.isTransformedAs(HybridType.BLOOD)) {
+                        BloodHandler.rain(player, data);
+                    } else if (data.isTransformedAs(HybridType.WAR)) {
                         WarHandler.volley(player, data);
                     } else if (data.isTransformedAs(HybridType.KATANA)) {
                         KatanaHandler.spin(player, data);
