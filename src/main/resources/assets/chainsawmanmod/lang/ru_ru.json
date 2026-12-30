@@ -64,7 +64,7 @@
   "tooltip.chainsawmanmod.curse_contract": "Три укола — и проклятие щёлкнет",
   "tooltip.chainsawmanmod.ghost_contract": "Невидимая рука всегда рядом",
   "tooltip.chainsawmanmod.darkness_contract": "Из этой тьмы не все возвращаются",
-  "tooltip.chainsawmanmod.master_hunter_contract": "Путь ветерана, который не полагается на силы демонов — только на холодную сталь, рефлексы и опыт",
+  "tooltip.chainsawmanmod.master_hunter_contract": "C — шквал клинков, X — боевая концентрация. Защита 40% действует всегда",
   "effect.chainsawmanmod.fox_contract": "Контракт: Демон Лисы",
   "effect.chainsawmanmod.future_contract": "Контракт: Демон Будущего",
   "effect.chainsawmanmod.curse_contract": "Контракт: Демон Проклятий",
@@ -143,5 +143,7 @@
   "guide.chainsawmanmod.page4.title": "Контракты: часть 2",
   "guide.chainsawmanmod.page4": "Ангел: копьё за 3 уровня опыта, плата: Слабость.\nПадение: подброс и удар об землю, плата: урон от падения +50%.\nПервоклассный Охотник: пассивный, занимает оба слота.",
   "guide.chainsawmanmod.page5.title": "Управление",
-  "guide.chainsawmanmod.page5": "R: форма\nV: особый приём\nG: второй приём\nC, X: контракты в слотах 1 и 2\nK: меню контрактов\nКлавиши меняются в настройках."
+  "guide.chainsawmanmod.page5": "R: форма\nV: особый приём\nG: второй приём\nC, X: контракты в слотах 1 и 2\nK: меню контрактов\nКлавиши меняются в настройках.",
+  "message.chainsawmanmod.hunter_stance_on": "Боевая концентрация: ВКЛ",
+  "message.chainsawmanmod.hunter_stance_off": "Боевая концентрация: ВЫКЛ"
 }

@@ -20,6 +20,7 @@ public class PlayerDevilData {
 
     private HybridType hybridType = HybridType.NONE;
     private boolean transformed;
+    private boolean isHunterStanceActive;
     private int blood = MAX_BLOOD;
     private int maxBlood = MAX_BLOOD;
     private final ItemStackHandler slots = new ItemStackHandler(CONTRACT_SLOTS) {
@@ -61,6 +62,14 @@ public class PlayerDevilData {
         } else if (!isHybrid()) {
             setHybridType(HybridType.CHAINSAW);
         }
+    }
+
+    public boolean isHunterStanceActive() {
+        return isHunterStanceActive;
+    }
+
+    public void setHunterStanceActive(boolean value) {
+        isHunterStanceActive = value;
     }
 
     public boolean isTransformed() {
@@ -179,6 +188,7 @@ public class PlayerDevilData {
         tag.putString("hybridType", hybridType.id());
         tag.putBoolean("transformed", transformed);
         tag.putInt("blood", blood);
+        tag.putBoolean("hunterStance", isHunterStanceActive);
         tag.putInt("maxBlood", maxBlood);
         tag.put("slots", slots.serializeNBT());
         CompoundTag paidTag = new CompoundTag();
@@ -202,6 +212,7 @@ public class PlayerDevilData {
         if (tag.contains("slots")) {
             slots.deserializeNBT(tag.getCompound("slots"));
         }
+        isHunterStanceActive = tag.getBoolean("hunterStance");
         paid.clear();
         for (DevilContract contract : DevilContract.values()) {
             if (tag.getCompound("paid").getBoolean(contract.id())) {

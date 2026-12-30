@@ -64,7 +64,7 @@
   "tooltip.chainsawmanmod.curse_contract": "Three stings and the curse snaps",
   "tooltip.chainsawmanmod.ghost_contract": "An unseen hand is always near",
   "tooltip.chainsawmanmod.darkness_contract": "Not everyone returns from this dark",
-  "tooltip.chainsawmanmod.master_hunter_contract": "A veteran's way: no devil powers, only cold steel, reflexes and experience",
+  "tooltip.chainsawmanmod.master_hunter_contract": "C — Blade Flurry, X — Combat Focus. 40% resistance is always on",
   "effect.chainsawmanmod.fox_contract": "Contract: Fox Devil",
   "effect.chainsawmanmod.future_contract": "Contract: Future Devil",
   "effect.chainsawmanmod.curse_contract": "Contract: Curse Devil",
@@ -143,5 +143,7 @@
   "guide.chainsawmanmod.page4.title": "Contracts: part 2",
   "guide.chainsawmanmod.page4": "Angel: a spear for 3 XP levels, price: Weakness.\nFalling: launch and slam, price: +50% fall damage.\nFirst-Class Hunter: passive, takes both slots.",
   "guide.chainsawmanmod.page5.title": "Controls",
-  "guide.chainsawmanmod.page5": "R: transform\nV: special ability\nG: second ability\nC, X: contracts in slots 1 and 2\nK: contract menu\nKeys can be rebound in settings."
+  "guide.chainsawmanmod.page5": "R: transform\nV: special ability\nG: second ability\nC, X: contracts in slots 1 and 2\nK: contract menu\nKeys can be rebound in settings.",
+  "message.chainsawmanmod.hunter_stance_on": "Combat Focus: ON",
+  "message.chainsawmanmod.hunter_stance_off": "Combat Focus: OFF"
 }

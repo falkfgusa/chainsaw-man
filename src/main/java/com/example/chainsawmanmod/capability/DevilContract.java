@@ -9,7 +9,7 @@ public enum DevilContract {
     CURSE("curse_contract", 6, 1, 300, true),
     GHOST("ghost_contract", 4, 1, 200, true),
     DARKNESS("darkness_contract", 6, 1, 500, true),
-    MASTER_HUNTER("master_hunter_contract", 6, 2, 0, false),
+    MASTER_HUNTER("master_hunter_contract", 6, 2, 160, true),
     ANGEL("angel_contract", 4, 1, 400, true),
     FALLING("falling_contract", 4, 1, 280, true);
 

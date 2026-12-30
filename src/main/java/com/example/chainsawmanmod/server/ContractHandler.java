@@ -56,8 +56,12 @@ public final class ContractHandler {
             ContractSlotHandler.denyHybrid(player);
             return;
         }
+        // Охотник занимает оба слота: C — шквал клинков, X — боевая концентрация
+        if (data.hasContract(DevilContract.MASTER_HUNTER)) {
+            HunterContractHandler.use(player, data, slot);
+            return;
+        }
         DevilContract contract = data.contractIn(slot);
-        if (contract == null && data.hasContract(DevilContract.MASTER_HUNTER)) contract = DevilContract.MASTER_HUNTER;
         if (contract == null) { message(player, "slot_empty"); return; }
         if (!contract.active()) { message(player, "passive_contract"); return; }
         if (data.cooldownTicks(contract) > 0) { message(player, "contract_cooldown"); return; }

@@ -21,17 +21,6 @@ public class ContractEffect extends MobEffect {
         super(MobEffectCategory.NEUTRAL, color);
         UUID id = UUID.nameUUIDFromBytes(("chainsawmanmod:" + key).getBytes(StandardCharsets.UTF_8));
         addAttributeModifier(Attributes.MAX_HEALTH, id.toString(), health, AttributeModifier.Operation.ADDITION);
-        if ("master_hunter_contract".equals(key)) {
-            addAttributeModifier(Attributes.MOVEMENT_SPEED,
-                    UUID.nameUUIDFromBytes("chainsawmanmod:master_speed".getBytes(StandardCharsets.UTF_8)).toString(),
-                    0.25, AttributeModifier.Operation.MULTIPLY_TOTAL);
-            addAttributeModifier(Attributes.ATTACK_SPEED,
-                    UUID.nameUUIDFromBytes("chainsawmanmod:master_attack_speed".getBytes(StandardCharsets.UTF_8)).toString(),
-                    0.20, AttributeModifier.Operation.MULTIPLY_TOTAL);
-            addAttributeModifier(Attributes.ATTACK_DAMAGE,
-                    UUID.nameUUIDFromBytes("chainsawmanmod:master_damage".getBytes(StandardCharsets.UTF_8)).toString(),
-                    4.0, AttributeModifier.Operation.ADDITION);
-        }
     }
 
     public static ContractEffect of(DevilContract contract) {
